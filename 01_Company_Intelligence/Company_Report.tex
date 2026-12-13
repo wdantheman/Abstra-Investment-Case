@@ -1,0 +1,253 @@
+\documentclass[10pt,a4paper]{article}
+
+% D01 -- Company Intelligence Report
+% Ubicación: 01_Company_Intelligence/Company_Report.tex
+% Compilador: pdfLaTeX (dos pasadas).
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,margin=2.1cm]{geometry}
+\usepackage[compact]{titlesec}
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+\usepackage[table]{xcolor}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{fancyhdr}
+\usepackage{xurl}
+\usepackage{hyperref}
+\definecolor{Navy}{HTML}{24435D}
+\definecolor{Slate}{HTML}{527A9B}
+\definecolor{Pale}{HTML}{EDF3F7}
+\definecolor{Ink}{HTML}{28313A}
+\hypersetup{colorlinks=true,linkcolor=Navy,urlcolor=Slate,citecolor=Navy,pdftitle={Abstra -- Company Intelligence Report}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\headheight}{14pt}
+\renewcommand{\arraystretch}{1.12}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textsc{Abstra | Investment Research}}
+\rhead{\small\textsc{D01 -- Company Intelligence}}
+\cfoot{\small\thepage}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+% Etiquetas de calidad de evidencia
+\newcommand{\ev}[1]{\textsf{\footnotesize\textbf{[#1]}}}
+\tikzset{
+  ms/.style={draw=Slate,fill=Pale,rounded corners=3pt,align=center,text width=2.55cm,minimum height=1.35cm,inner sep=3pt,font=\scriptsize},
+  msh/.style={ms,fill=Navy,draw=Navy,text=white},
+  arr/.style={-{Latex[length=2mm]},draw=Navy,semithick}}
+
+\begin{document}
+
+% ------------------------------------------------------------
+% Encabezado
+% ------------------------------------------------------------
+{\color{Slate}\small\textsc{Venture Capital | Investment Analyst \quad·\quad Entregable D01 \quad·\quad Semana 1}}\par
+\vspace{0.15cm}
+{\color{Navy}\rule{\textwidth}{1.2pt}}\par
+\vspace{0.1cm}
+{\LARGE\bfseries\color{Navy} Abstra --- Company Intelligence Report}\par
+\vspace{0.1cm}
+{\large AI-Powered Financial Operations \& Enterprise Automation}\par
+\vspace{0.2cm}
+
+\begin{tabularx}{\textwidth}{@{}lY@{}}
+\textbf{Fecha de corte} & 12 de diciembre de 2026.\\
+\textbf{Alcance} & Historia corporativa, producto, fundador y equipo, financiamiento, señales de tracción y tesis inicial.\\
+\textbf{Fuentes} & Exclusivamente públicas; sin acceso a la compañía ni a su data room.\\
+\end{tabularx}
+
+\smallskip
+{\small\textbf{Clasificación de la evidencia.}
+\ev{D} documentado por la compañía o una fuente primaria;
+\ev{S} fuente secundaria o agregador;
+\ev{E} estimación de terceros, no verificada;
+\ev{H} hipótesis del analista.
+El detalle de cada fuente se mantiene en el \emph{Evidence \& Sources Register} (D04).}
+
+% ============================================================
+\section{Resumen ejecutivo}
+% ============================================================
+
+Abstra es una compañía brasileña de software empresarial, fundada en 2020 por Bruno Vieira Costa y acelerada por Y Combinator (S21), que ofrece un motor de workflows basado en Python con capacidades de IA para automatizar operaciones financieras: conciliaciones, aprobaciones, reportes e integraciones con ERP como SAP \cite{yc,docs}. La compañía inició como herramienta no-code para construir aplicaciones internas, migró hacia un enfoque low-code orientado a programadores y hoy se posiciona comercialmente en la automatización financiera \cite{tc,startups,abstra}.
+
+\textbf{Respuesta preliminar a la pregunta de defensa.} El fondo debería dedicar recursos a Abstra, por encima de otras oportunidades del pipeline, por tres razones:
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item \textbf{Problema costoso y medible.} Los equipos financieros de empresas medianas y grandes ejecutan procesos repetitivos (conciliación, cuentas por pagar y cobrar, cierre, reporte) que dependen de hojas de cálculo, trabajo manual y de la capacidad escasa de los equipos de ingeniería. El beneficio de automatizarlos se puede expresar en horas, errores y riesgo de control.
+\item \textbf{Solución con un ángulo diferenciado.} Abstra no compite como RPA ni como no-code puro, sino como un entorno programable en Python con IA, aprobación humana, versionado compatible con git y registros auditables \cite{yc,docs}. Ese ángulo apunta a procesos financieros con reglas complejas y con exigencias de auditoría.
+\item \textbf{Elegibilidad y relación riesgo--costo.} La compañía cumple de forma preliminar el mandato (origen latinoamericano, capital levantado reportado de USD 3.12 M, sin vínculo público con Avalancha Ventures) y su escala aún permite una entrada de etapa temprana \cite{crunchbase_abstra,companycheck_abstra}.
+\end{enumerate}
+
+La principal razón para descartarla sería que su modelo dependa de servicios de implementación a la medida, con márgenes y escalabilidad inferiores a los de un SaaS. Ese es el punto que deben resolver las semanas 3 y 4.
+
+% ============================================================
+\section{Historia corporativa y evolución del posicionamiento}
+% ============================================================
+
+\begin{center}
+\begin{tikzpicture}[node distance=4mm]
+\node[ms] (a) {\textbf{2020}\\Fundación en Río de Janeiro; no-code para apps internas};
+\node[ms,right=of a] (b) {\textbf{2021}\\Y Combinator; pre-seed (Iporanga)};
+\node[ms,right=of b] (c) {\textbf{Ene 2022}\\Seed de USD 2.3 M liderada por SoftBank LatAm};
+\node[ms,right=of c] (d) {\textbf{2023}\\Giro a low-code para programadores y enterprise};
+\node[msh,below=5mm of d] (e) {\textbf{2024--2026}\\AI Financial Automation; Abstra Workflows};
+\draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d); \draw[arr] (d)--(e);
+\end{tikzpicture}
+\end{center}
+{\small\textit{Figura 1.} Línea de tiempo reconstruida con fuentes públicas. Las fechas exactas del giro hacia finanzas no están documentadas.}
+
+\begin{tabularx}{\textwidth}{@{}L{2.1cm}YL{1cm}@{}}
+\toprule\rowcolor{Pale}\textbf{Fecha}&\textbf{Hito}&\textbf{Ev.}\\\midrule
+Mar 2020 & Fundación en Río de Janeiro por Bruno Vieira Costa \cite{tc,crunchbase_abstra}. & \ev{D}\\
+2021 & Participación en Y Combinator (YC la registra como S21; TechCrunch habla del lote de primavera). Ronda pre-seed con Iporanga \cite{yc,tc,startups}. & \ev{D}\\
+3 ene 2022 & Anuncio de ronda de USD 2.3 M liderada por SoftBank Latin America Fund, con Iporanga, Alexia Ventures y ángeles. Once clientes, entre ellos Accenture, Stone y Descomplica; equipo de nueve personas; MRR con crecimiento mensual promedio cercano al 45\% \cite{tc}. & \ev{D}\\
+Jun 2023 & Entrevista del CEO: el producto se reorienta de drag-and-drop hacia low-code ``para programadores''; foco creciente en clientes enterprise; se pospone la Series A hasta tener más tracción \cite{startups}. & \ev{S}\\
+2024--2026 & Reposicionamiento como plataforma de automatización financiera con IA; listado ``Abstra Workflows'' en AWS Marketplace; YC reporta 18 empleados y sede en São Paulo \cite{yc,aws,abstra}. & \ev{D}\\
+\bottomrule
+\end{tabularx}
+
+La evolución confirma la hipótesis del Master Plan: la compañía pasó de ser una herramienta horizontal para construir aplicaciones a ser un producto vertical para la función financiera. Cada giro amplió el ticket potencial y redujo el universo de usuarios, lo cual es coherente con un movimiento hacia el segmento enterprise.
+
+% ============================================================
+\section{Problema, solución y producto}
+% ============================================================
+
+\textbf{¿Qué problema resuelve?} En empresas medianas y grandes, los procesos financieros cruzan varios sistemas (bancos, ERP, documentos fiscales, hojas de cálculo) que no están integrados entre sí. Su automatización suele depender del equipo central de ingeniería, que tiene otras prioridades, o de herramientas RPA frágiles ante cambios. El resultado es trabajo manual, errores de conciliación, cierres lentos y controles difíciles de auditar \ev{H}. En Brasil, la complejidad fiscal (notas fiscales electrónicas municipales y federales) agrava el problema \ev{H}.
+
+\textbf{¿Cómo lo resuelve?} Abstra permite que analistas con conocimientos de Python, o la IA de la plataforma, construyan workflows que combinan cuatro elementos \cite{docs,yc}:
+\begin{itemize}
+\item \textbf{Código Python} para reglas de negocio, transformaciones e integraciones con APIs, bancos y ERP.
+\item \textbf{IA} para extraer y clasificar documentos y para generar o modificar workflows desde un asistente conversacional (\emph{Smart Chat}).
+\item \textbf{Intervención humana} mediante formularios y etapas de aprobación dentro del flujo.
+\item \textbf{Gobierno}: registros auditables, control de acceso por carpetas, SSO y versionado compatible con git.
+\end{itemize}
+
+\textbf{¿Qué producto ofrece?} La oferta actual se compone de:
+
+\begin{tabularx}{\textwidth}{@{}L{3.6cm}YL{1cm}@{}}
+\toprule\rowcolor{Pale}\textbf{Componente}&\textbf{Función}&\textbf{Ev.}\\\midrule
+Abstra Editor & Entorno web para construir y probar workflows (páginas, formularios, hooks, jobs, agentes y tablas), con asistente de IA. & \ev{D}\\
+Abstra Cloud & Consola de ejecución: logs, tareas, tablas, archivos, variables de entorno, permisos e historial de versiones. & \ev{D}\\
+Connectors y agentes & Catálogo de integraciones de terceros y herramientas de IA para procesamiento de documentos. & \ev{D}\\
+Despliegue & SaaS en Abstra Cloud o self-hosting, según el listado de AWS Marketplace \cite{aws}. & \ev{D}\\
+Ecosistema abierto & 43 repositorios públicos: plantillas (p.\,ej. emisión de Nota Carioca, reembolsos, contratos con firma electrónica) y un plugin con servidor MCP para agentes de IA (oct.\ 2026) \cite{github}. & \ev{D}\\
+\bottomrule
+\end{tabularx}
+
+\textbf{Modelo comercial observable.} El listado de AWS Marketplace muestra un contrato anual de USD 36{,}000 con unidades de consumo adicionales a USD 0.10, es decir, un esquema híbrido de suscripción más uso \cite{aws}. Es un precio de lista: no revela descuentos, servicios de implementación ni la distribución real de contratos. Si fuera representativo, el ACV estaría por encima del supuesto ilustrativo de USD 24{,}000 del Master Plan \ev{H}.
+
+% ============================================================
+\section{Fundador y equipo}
+% ============================================================
+
+\textbf{Bruno Vieira Costa (fundador y CEO).} Ingeniero de computación; programa desde los siete años. Fue cofundador y CTO de la edtech PaperX, adquirida por Descomplica cuando él tenía 23 años; después fue Product Manager y Tech Lead en Descomplica. Antes de la universidad cofundó el estudio de videojuegos Sinextra \cite{yc,tc,cbinsights}. CB Insights lo relaciona además con IME Júnior, lo que sugiere formación en el Instituto Militar de Engenharia \ev{S}.
+
+\textbf{Lectura del perfil.} Es un fundador técnico con una salida previa, lo que es un activo en producto y en cultura de ingeniería. No hay evidencia pública de experiencia previa en finanzas corporativas ni en venta enterprise, que son las dos capacidades críticas del posicionamiento actual \ev{H}.
+
+\textbf{Equipo.} La plantilla pasó de 9 personas (enero de 2022) a 10--15 (2024, según LinkedIn vía GetLatka) y a 18 (YC, 2026) \cite{tc,latka,yc}. CB Insights indica cuatro ejecutivos, pero solo el fundador es visible en la versión pública \cite{cbinsights}. Quedan por identificar el liderazgo comercial, la existencia de cofundadores y la estructura de \emph{customer success}.
+
+% ============================================================
+\section{Financiamiento e inversionistas}
+% ============================================================
+
+\begin{tabularx}{\textwidth}{@{}L{2.3cm}L{2.3cm}YL{1cm}@{}}
+\toprule\rowcolor{Pale}\textbf{Ronda}&\textbf{Monto}&\textbf{Inversionistas}&\textbf{Ev.}\\\midrule
+Pre-seed (2021) & No revelado & Iporanga Ventures; Y Combinator (programa estándar) \cite{startups,yc} & \ev{S}\\
+Seed (ene 2022) & USD 2.3 M & SoftBank Latin America Fund (líder), Iporanga, Alexia Ventures, ángeles \cite{tc} & \ev{D}\\
+Acumulado & $\approx$ USD 3.12 M en tres rondas & Agregado de The Company Check; 14B Venture Capital aparece asociada en registros públicos \cite{companycheck_abstra,crunchbase_abstra} & \ev{S}\\
+\bottomrule
+\end{tabularx}
+
+No hay evidencia pública de rondas posteriores a 2022. Casi cinco años después del seed y con unos 18 empleados, esto admite dos lecturas: una operación eficiente en capital, cercana al equilibrio, o dificultad para levantar una Series A. Distinguir entre ambas es una pregunta prioritaria para el fundador \ev{H}.
+
+% ============================================================
+\section{Clientes y señales de tracción}
+% ============================================================
+
+\begin{tabularx}{\textwidth}{@{}L{3.4cm}YL{1cm}@{}}
+\toprule\rowcolor{Pale}\textbf{Señal}&\textbf{Dato público}&\textbf{Ev.}\\\midrule
+Clientes 2022 & 11 clientes, entre ellos Accenture (piloto iniciado en la primera reunión), Stone y Descomplica \cite{tc}. & \ev{D}\\
+Casos actuales & Jusbrasil, BeFly, Stays, ClickBus y Mercos, publicados por la compañía \cite{abstra}. & \ev{D}\\
+Ingresos & ARR estimado de USD 1.5 M (jun.\ 2024) y USD 2.3 M (dic.\ 2024) \cite{latka}. & \ev{E}\\
+Crecimiento & MRR con crecimiento mensual promedio de $\sim$45\% a inicios de 2022 \cite{tc}. & \ev{D}\\
+Satisfacción & 4.9/5 en 10 reseñas de G2 reflejadas en AWS Marketplace; se señalan brechas en integraciones y documentación \cite{aws}. & \ev{S}\\
+\bottomrule
+\end{tabularx}
+
+Las cifras de ingresos de GetLatka son estimaciones no auditadas y deben tratarse solo como orden de magnitud. Si fueran correctas, un ARR de USD 2--3 M con 15--18 personas implicaría unos USD 130--150 mil por empleado, un nivel razonable para un SaaS B2B en esta etapa \ev{H}.
+
+% ============================================================
+\section{Tesis inicial y causas de descarte}
+% ============================================================
+
+\begin{tabularx}{\textwidth}{@{}YY@{}}
+\toprule\rowcolor{Pale}\textbf{Tesis favorable}&\textbf{Causas potenciales de descarte}\\\midrule
+Python e IA permiten cubrir procesos con reglas complejas que el no-code y el RPA no resuelven bien. &
+El producto es replicable por un equipo interno con Python y modelos comerciales de IA (pregunta de defensa, semana 3).\\
+Los workflows críticos y auditados elevan el costo de sustitución y favorecen la expansión neta. &
+Los ingresos dependen de implementación y servicios, con margen bruto inferior al de un SaaS.\\
+El ACV de lista (USD 36 mil) indica capacidad de monetizar en el segmento enterprise. &
+La venta enterprise es larga y el equipo comercial visible es pequeño.\\
+El problema existe en toda Latinoamérica y en otros mercados. &
+Hay competencia de plataformas horizontales (UiPath, Power Automate, n8n, Retool) y verticales (Simetrik, Qive, BlackLine).\\
+La compañía es eficiente en capital: USD 3 M levantados y un ARR estimado de USD 2 M o más. &
+La ausencia de Series A puede reflejar tracción insuficiente para el mercado de capital de riesgo.\\
+\bottomrule
+\end{tabularx}
+
+% ============================================================
+\section{Discrepancias y grado de confianza}
+% ============================================================
+
+\begin{tabularx}{\textwidth}{@{}L{3.3cm}YL{1.9cm}@{}}
+\toprule\rowcolor{Pale}\textbf{Tema}&\textbf{Discrepancia}&\textbf{Confianza}\\\midrule
+Sede & Río de Janeiro (Crunchbase, TechCrunch) frente a São Paulo (YC). Puede tratarse de una mudanza; no afecta la elegibilidad. & Media\\
+Lote de YC & YC indica S21; TechCrunch menciona el lote de primavera de 2021. & Alta\\
+Fecha del seed & Anunciado en enero de 2022; una entrevista sitúa la recepción a inicios de 2021. & Media\\
+Inversionistas & TechCrunch cita a Alexia Ventures; otras fuentes citan a 14B Venture Capital. & Media\\
+Capital acumulado & Sin monto total en Crunchbase; USD 3.12 M solo en una fuente secundaria. & Baja\\
+Ingresos & Únicamente estimaciones de terceros. & Baja\\
+\bottomrule
+\end{tabularx}
+
+% ============================================================
+\section{Conclusión y siguientes pasos}
+% ============================================================
+
+Abstra justifica avanzar a la etapa de Market Intelligence. Cumple de forma preliminar el mandato, ataca un problema económicamente medible y muestra señales externas de validación: YC, SoftBank, clientes enterprise y un precio de lista de nivel enterprise. La decisión no implica una recomendación de inversión. Las incertidumbres críticas son la composición de los ingresos (software frente a servicios), la defensibilidad tecnológica y la trayectoria de financiamiento desde 2022.
+
+\textbf{Preguntas prioritarias para la compañía:}
+\begin{enumerate}[label=\arabic*.]
+\item ARR actual, crecimiento interanual, retención neta y bruta, y proporción de ingresos por servicios.
+\item Cap table completo, con historial de rondas y confirmación de la ausencia de Avalancha Ventures.
+\item Número de clientes activos, ACV medio y concentración de los principales clientes.
+\item Composición del equipo directivo y de la capacidad comercial.
+\item Planes de financiamiento y existencia de una ronda abierta.
+\end{enumerate}
+
+Los hallazgos alimentan el Funding \& Corporate Timeline (D02), el Investment Screening Scorecard (D03) y el Evidence \& Sources Register (D04).
+
+{\small\textit{Aviso:} documento académico-profesional basado en fuentes públicas; no constituye una recomendación de inversión ni una oferta de valores.}
+
+\begin{thebibliography}{99}\small
+\bibitem{abstra} Abstra. Sitio corporativo, producto y casos comerciales. \url{https://abstra.io/}. Consulta: 12 de diciembre de 2026.
+\bibitem{docs} Abstra. Documentación técnica. \url{https://www.abstra.io/docs/}. Consulta: 12 de diciembre de 2026.
+\bibitem{github} Abstra. Repositorios públicos. \url{https://github.com/abstra-app}. Consulta: 12 de diciembre de 2026.
+\bibitem{yc} Y Combinator. Perfil de Abstra. \url{https://www.ycombinator.com/companies/abstra}. Consulta: 12 de diciembre de 2026.
+\bibitem{tc} TechCrunch. \textit{Brazil's Abstra lands Accenture as a customer and \$2.3M to help teams make apps with its no-code tool}. 3 de enero de 2022. \url{https://techcrunch.com/2022/01/03/brazils-abstra-lands-accenture-as-a-customer-and-2-3m-to-help-teams-make-apps-with-its-no-code-tool/}.
+\bibitem{startups} Startups. \textit{5 minutos com Bruno Costa, founder e CEO da Abstra}. 30 de junio de 2023. \url{https://startups.com.br/5-minutos-com/5-minutos-com-bruno-costa-founder-e-ceo-abstra/}.
+\bibitem{aws} AWS Marketplace. \textit{Abstra Workflows}. \url{https://aws.amazon.com/marketplace/pp/prodview-epoukfrx7ry3c}. Consulta: 12 de diciembre de 2026.
+\bibitem{crunchbase_abstra} Crunchbase. \textit{Abstra --- Company Profile \& Funding}. \url{https://www.crunchbase.com/organization/abstra}. Consulta: 12 de diciembre de 2026.
+\bibitem{companycheck_abstra} The Company Check. \textit{Abstra --- Company Profile, Funding \& Investors}. \url{https://www.thecompanycheck.com/company/b/abstra/ybxgvragnr26ng77k}. Consulta: 12 de diciembre de 2026.
+\bibitem{cbinsights} CB Insights. \textit{Abstra --- People}. \url{https://www.cbinsights.com/company/abstra-1/people}. Consulta: 12 de diciembre de 2026.
+\bibitem{latka} GetLatka. \textit{Abstra.io revenue and employees} (estimaciones). \url{https://getlatka.com/companies/abstra.io}. Consulta: 12 de diciembre de 2026.
+\end{thebibliography}
+
+\end{document}
