@@ -1,0 +1,811 @@
+\documentclass[11pt,a4paper]{article}
+
+% Compilador: pdfLaTeX (dos pasadas para el índice).
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{amsmath,amssymb,booktabs,tabularx,longtable,array,enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{fancyhdr}
+\usepackage{xurl}
+\usepackage{hyperref}
+\definecolor{Navy}{HTML}{24435D}
+\definecolor{Slate}{HTML}{527A9B}
+\definecolor{Pale}{HTML}{EDF3F7}
+\definecolor{Ink}{HTML}{28313A}
+\hypersetup{colorlinks=true,linkcolor=Navy,urlcolor=Slate,citecolor=Navy,pdftitle={Abstra -- Venture Capital Case Study}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\headheight}{14pt}
+\renewcommand{\arraystretch}{1.18}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textsc{Abstra | Investment Research}}
+\rhead{\small\textsc{Plan de trabajo}}
+\cfoot{\small\thepage}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\deliverables}[4]{%
+\par\smallskip\textbf{Entregables}\par\smallskip
+
+\begin{tabularx}{\textwidth}{@{}L{1cm}YL{3.3cm}@{}}
+\toprule\rowcolor{Pale}\textbf{ID}&\textbf{Entregable}&\textbf{Formato}\\\midrule
+#1\\ #2\\ #3\\ #4\\\bottomrule
+\end{tabularx}\par}
+\newcommand{\defense}[1]{\par\smallskip\textbf{Pregunta de defensa:} \emph{#1}\par}
+\tikzset{stage/.style={draw=Slate,fill=Pale,rounded corners=3pt,align=center,text width=9cm,minimum height=1.1cm,inner sep=5pt,font=\small},branch/.style={stage,text width=6.1cm},decision/.style={stage,fill=Navy,draw=Navy,text=white},arr/.style={-{Latex[length=2.3mm]},draw=Navy,semithick}}
+
+\begin{document}
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{2.0cm}
+{\color{Slate}\large\textsc{Venture Capital | Investment Analyst}}\par
+\vspace{0.5cm}
+{\color{Navy}\rule{\textwidth}{1.2pt}}\par
+\vspace{0.4cm}
+{\Huge\bfseries\color{Navy} Abstra\\[0.25cm] Investment Case Study}\par
+\vspace{0.5cm}
+{\Large AI-Powered Financial Operations \& Enterprise Automation}\par
+\vspace{1.1cm}
+{\large Plan intensivo de preparación, arquitectura analítica y catálogo de entregables}\par
+\vspace{1cm}
+
+\begin{tabularx}{\textwidth}{@{}lY@{}}
+\textbf{Horizonte} & 8 semanas / 148 horas estimadas\\
+\textbf{Alcance} & Screening, mercado, tecnología, modelo financiero, riesgos y estructuración de inversión.\\
+\textbf{Resultado} & Simulación de un Investment Committee con 32 entregables de trabajo.\\
+\textbf{Naturaleza} & Ejercicio académico-profesional basado en fuentes públicas y escenarios hipotéticos.\\
+\end{tabularx}
+
+\vfill
+{\small Diciembre de 2026\\Documento de preparación; no constituye una recomendación de inversión ni una oferta de valores.}
+\end{titlepage}
+\tableofcontents
+\clearpage
+
+\section{Identificación de la oportunidad de inversión}
+
+Abstra se encuentra en la intersección de Enterprise Software,
+Applied AI, Financial Operations y Business Process Automation.
+El caso permite integrar evaluación tecnológica, análisis
+cuantitativo, finanzas y derecho corporativo en una decisión
+de asignación de capital.
+
+La selección de esta compañía responde a un proceso preliminar
+de \textit{Deal Sourcing} y \textit{Investment Screening},
+orientado a identificar oportunidades de inversión compatibles
+con los lineamientos de selección establecidos para el presente
+case study, así como con el perfil de inversión de Avalancha
+Ventures.
+
+\textbf{Pregunta rectora:} ¿puede Abstra convertirse en una
+plataforma de infraestructura financiera empresarial
+suficientemente escalable y defendible para generar retornos
+extraordinarios para un fondo de venture capital?
+
+
+% ============================================================
+\subsection{Justificación de la selección y criterios de elegibilidad}
+% ============================================================
+
+La selección de Abstra como objeto de análisis se fundamenta
+en tres criterios de elegibilidad. Estos operan como condiciones
+necesarias de admisión de una oportunidad al proceso de
+evaluación, sin constituir por sí mismos una justificación
+suficiente para efectuar una inversión.
+
+La verificación preliminar se realizó mediante la consulta
+de los perfiles públicos de Crunchbase, Y Combinator y
+Avalancha Ventures, complementados con fuentes secundarias
+de información financiera.
+
+\textbf{Fecha de corte de la investigación preliminar:}
+12 de diciembre de 2026.
+
+
+\subsubsection{Origen geográfico de la compañía}
+
+\textbf{Lineamiento:} la compañía debe ser originaria de
+Latinoamérica o estar establecida en Estados Unidos y contar
+con fundadores latinoamericanos.
+
+Abstra fue fundada en 2020 en Río de Janeiro, Brasil.
+El perfil público de Crunchbase identifica dicha ciudad
+como sede de la compañía y a Bruno Vieira Costa como su
+fundador y director ejecutivo \cite{crunchbase_abstra}.
+
+Por su parte, Y Combinator identifica a Bruno Vieira Costa
+como fundador de Abstra y registra la participación de la
+compañía en su programa de aceleración Summer 2021
+\cite{yc}.
+
+En consecuencia, Abstra satisface el criterio de origen
+geográfico latinoamericano, independientemente de la
+jurisdicción en la que se encuentren constituidas las
+entidades jurídicas que integran su estructura corporativa.
+
+\textbf{Resultado del screening:} criterio satisfecho.
+
+
+\subsubsection{Capital histórico levantado}
+
+\textbf{Lineamiento:} la compañía debe haber levantado
+un máximo de USD 10 millones de capital.
+
+El perfil público de Abstra en Crunchbase registra
+financiamiento correspondiente a las etapas Pre-Seed y Seed.
+Sin embargo, los importes individuales y el monto acumulado
+de financiamiento no se encuentran disponibles en la versión
+pública consultada \cite{crunchbase_abstra}.
+
+El perfil de Y Combinator remite al anuncio publicado por
+TechCrunch el 3 de enero de 2022, en el cual se documenta
+una ronda de financiamiento de USD 2.3 millones, liderada
+por SoftBank Latin America Fund \cite{yc,tc}.
+
+Como fuente complementaria, The Company Check reporta
+un financiamiento acumulado de aproximadamente USD 3.12
+millones en tres rondas de inversión
+\cite{companycheck_abstra}.
+
+
+
+Estas cifras indican que, conforme a la información pública
+disponible, Abstra se encuentra por debajo del límite de
+financiamiento histórico establecido.
+
+No obstante, la discrepancia entre el número de rondas
+registradas por las fuentes y la ausencia de acceso al
+monto acumulado en Crunchbase impiden considerar esta
+verificación como concluyente.
+
+\textbf{Resultado del screening:} criterio satisfecho
+preliminarmente, sujeto a la reconstrucción y verificación
+del historial completo de capitalización.
+
+
+\subsubsection{Independencia respecto del portafolio de Avalancha Ventures}
+
+\textbf{Lineamiento:} la compañía no debe formar parte
+del portafolio de inversiones de Avalancha Ventures.
+
+Se consultó la sección de portafolio del sitio institucional
+de Avalancha Ventures, así como los registros públicos de
+inversionistas asociados a Abstra y las bases secundarias
+que documentan las inversiones del fondo
+\cite{avalancha_portfolio,crunchbase_abstra,vcinfo_avalancha}.
+
+Entre los inversionistas públicamente asociados con Abstra
+se encuentran SoftBank Latin America Fund, Y Combinator,
+Iporanga Ventures y 14B Venture Capital.
+
+En las fuentes consultadas no se identificó evidencia
+documental que vincule a Avalancha Ventures con alguna
+ronda de financiamiento de Abstra, ni se identificó a
+esta última dentro de los registros públicos disponibles
+del portafolio del fondo.
+
+La ausencia de registros públicos no constituye, sin
+embargo, prueba definitiva de inexistencia de una
+participación accionaria directa o indirecta.
+
+Por tanto, será necesario confirmar este criterio mediante
+una revisión del historial de inversionistas, la tabla de
+capitalización de la compañía y, en su caso, una consulta
+directa al fondo.
+
+\textbf{Resultado del screening:} criterio satisfecho
+preliminarmente.
+
+
+% ============================================================
+\subsection{Matriz de elegibilidad de la oportunidad}
+% ============================================================
+
+La siguiente matriz sintetiza los resultados de la evaluación
+preliminar de Abstra conforme a los lineamientos de selección.
+
+\begin{tabularx}{\textwidth}{@{}L{3.5cm}YL{3.3cm}@{}}
+\toprule
+\rowcolor{Pale}
+\textbf{Criterio} &
+\textbf{Evidencia pública} &
+\textbf{Resultado}\\
+\midrule
+
+Origen latinoamericano &
+Fundada en Río de Janeiro, Brasil, en 2020.
+Fundador: Bruno Vieira Costa. &
+Satisfecho\\
+
+Capital levantado $\leq$ USD 10 M &
+USD 3.12 M de financiamiento acumulado reportado
+por una fuente secundaria. Ronda de USD 2.3 M
+documentada en enero de 2022. &
+Satisfecho preliminarmente\\
+
+No pertenecer al portafolio de Avalancha Ventures &
+No se identificó evidencia pública de participación
+del fondo en la compañía. &
+Satisfecho preliminarmente\\
+
+\bottomrule
+\end{tabularx}
+
+{\small\textit{Fuente:} elaboración propia con información
+de Crunchbase, Y Combinator, Avalancha Ventures,
+TechCrunch, The Company Check y VCinfo.
+Consulta: 12 de diciembre de 2026.}
+
+
+% ============================================================
+\subsection{Compatibilidad estratégica con el fondo}
+% ============================================================
+
+Además del cumplimiento preliminar de los criterios de
+elegibilidad, la selección de Abstra responde a su potencial
+compatibilidad estratégica con el perfil de inversión de
+Avalancha Ventures.
+
+De acuerdo con su sitio institucional, Avalancha Ventures
+orienta sus inversiones hacia compañías tecnológicas en
+etapas tempranas que presentan propuestas innovadoras,
+señales iniciales de tracción y capacidad de escalamiento
+\cite{avalancha_thesis}.
+
+En este contexto, Abstra presenta cinco atributos que
+justifican profundizar en su análisis:
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+
+\item \textbf{Mercado empresarial.}
+La compañía desarrolla soluciones tecnológicas orientadas
+a resolver problemas operativos recurrentes de otras
+organizaciones, bajo un modelo de negocio B2B.
+
+\item \textbf{Aplicación productiva de inteligencia artificial.}
+Su propuesta de valor consiste en incorporar inteligencia
+artificial y automatización programable a procesos
+financieros empresariales, cuya eficiencia puede ser
+evaluada mediante indicadores económicos y operativos.
+
+\item \textbf{Potencial de escalabilidad.}
+La naturaleza del producto permite formular la hipótesis
+de que una misma infraestructura tecnológica puede
+adaptarse a múltiples clientes, sectores y mercados
+geográficos.
+
+\item \textbf{Validación externa preliminar.}
+La participación en Y Combinator, el financiamiento
+institucional recibido y los casos comerciales publicados
+constituyen señales iniciales de validación externa,
+aunque no acreditan por sí mismos la viabilidad financiera
+de la compañía.
+
+\item \textbf{Potencial de internacionalización.}
+Los problemas relacionados con conciliaciones, integración
+de sistemas, reportes financieros y automatización de
+procesos no son exclusivos del mercado brasileño, lo que
+permite investigar oportunidades de expansión hacia otros
+mercados latinoamericanos e internacionales.
+
+\end{enumerate}
+
+Estos atributos constituyen hipótesis de inversión que
+deberán ser sometidas a verificación mediante análisis
+de mercado, evaluación tecnológica, análisis comercial,
+modelación financiera y due diligence jurídica.
+
+
+% ============================================================
+\subsection{Perfil general de la compañía}
+% ============================================================
+
+\begin{tabularx}{\textwidth}{@{}L{5.3cm}Y@{}}
+\toprule
+\rowcolor{Pale}
+\textbf{Atributo}&
+\textbf{Información pública de referencia}\\
+\midrule
+
+Empresa & Abstra (\url{https://abstra.io/})\\
+
+Fundación & 2020\\
+
+Origen & Río de Janeiro, Brasil\\
+
+Fundador & Bruno Vieira Costa\\
+
+Y Combinator & Summer 2021\\
+
+Etapa registrada en Crunchbase & Seed\\
+
+Capital acumulado reportado &
+USD 3.12 millones (fuente secundaria, pendiente
+de verificación definitiva)\\
+
+Ronda anunciada en enero de 2022 &
+USD 2.3 millones\\
+
+Inversionista líder de esa ronda &
+SoftBank Latin America Fund\\
+
+Modelo de negocio &
+Software empresarial B2B; estructura de monetización
+pendiente de verificación.\\
+
+Posicionamiento &
+Automatización de operaciones financieras mediante
+Python e inteligencia artificial.\\
+
+\bottomrule
+\end{tabularx}
+
+Las referencias históricas se apoyan en los perfiles
+de Crunchbase, Y Combinator y el anuncio de TechCrunch
+\cite{crunchbase_abstra,yc,tc}.
+
+La descripción del producto procede de la información
+comercial y documentación pública de la compañía
+\cite{abstra,docs}. Abstra comenzó como herramienta
+de desarrollo no-code y ha evolucionado hacia la
+automatización de operaciones financieras.
+
+Entre los casos de uso que conviene investigar se
+encuentran:
+
+\begin{itemize}
+\item Automatización de cuentas por pagar y por cobrar,
+conciliaciones bancarias y contables.
+
+\item Procesamiento de facturas, documentos fiscales
+y reportes financieros.
+
+\item Integración de bancos, ERP y otros sistemas
+empresariales.
+
+\item Flujos de autorización, control interno y
+gestión de excepciones mediante IA.
+\end{itemize}
+
+Los casos comerciales publicados por la compañía incluyen
+Jusbrasil, BeFly, Stays, ClickBus y Mercos; deberán
+registrarse y contrastarse de manera individual
+\cite{abstra}.
+
+
+% ============================================================
+\subsection{Conclusión del screening preliminar}
+% ============================================================
+
+La información recopilada permite considerar a Abstra
+como una oportunidad preliminarmente elegible para
+el desarrollo del presente case study.
+
+La compañía satisface el criterio geográfico y presenta
+evidencia pública compatible con las restricciones
+relativas al capital previamente levantado y a la
+independencia respecto del portafolio de Avalancha Ventures.
+
+Asimismo, su posicionamiento en la intersección de
+software empresarial, inteligencia artificial y
+automatización financiera permite formular una hipótesis
+de inversión susceptible de evaluación cuantitativa,
+tecnológica, comercial y jurídica.
+
+\textbf{Limitaciones de evidencia.}
+La información pública no permite confirmar de manera
+concluyente el capital histórico acumulado, la composición
+actual del cap table, el ARR, la rentabilidad, la valuación,
+la posición de liquidez ni la existencia de una ronda
+de inversión abierta.
+
+En consecuencia, la admisión de Abstra al proceso de
+análisis no constituye una recomendación de inversión,
+sino una decisión de asignar recursos de investigación
+a una oportunidad que presenta indicios razonables de
+compatibilidad con los lineamientos de selección.
+
+El ejercicio adopta una inversión hipotética de etapa
+temprana, sin atribuir a Abstra una Series A efectiva.
+
+La decisión definitiva estará condicionada a la
+verificación de los criterios de elegibilidad y a
+los resultados de las etapas posteriores de due diligence.
+
+\section{Hipótesis central del case study}
+
+La investigación no trata a Abstra simplemente como una empresa de IA. Busca evaluar si su evolución permite pasar de herramientas de automatización a una infraestructura crítica para el cliente.
+
+\begin{center}
+\begin{tikzpicture}[node distance=5mm]
+\node[stage] (a) {\textbf{No-code Development Tools}\\Posicionamiento original};
+\node[stage,below=of a] (b) {\textbf{Programmable Workflow Engine}\\Python, integraciones y procesos};
+\node[stage,below=of b] (c) {\textbf{AI Financial Automation}\\Posicionamiento comercial descrito};
+\node[decision,below=of c] (d) {\textbf{Financial Operations Infrastructure}\\Hipótesis de expansión estratégica};
+\draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr,dashed] (c)--(d);
+\end{tikzpicture}
+\end{center}
+{\small\textit{Figura 1.} Evolución interpretativa del posicionamiento; la última etapa es una hipótesis, no un resultado verificado.}
+
+La tesis favorable supone ingresos recurrentes, expansión de contratos, reutilización tecnológica y costos de sustitución elevados. La tesis adversa supone que la implementación personalizada y los servicios profesionales limitan el margen y el crecimiento. La distinción determina la valuación, el capital necesario y la capacidad de generar retornos de venture capital.
+
+\section{Arquitectura del case study}
+
+El caso integra tres dimensiones específicas: la economía de la automatización financiera, la escalabilidad de la implementación y la relación entre IA y ventajas competitivas. Cada módulo produce evidencia que alimenta los siguientes; el sistema termina en una decisión de inversión, no en una colección de informes independientes.
+
+\begin{center}
+\begin{tikzpicture}[node distance=5mm]
+\node[stage] (s) {\textbf{01. Deal Screening}\\Fund fit, financiamiento histórico y fundadores};
+\node[stage,below=of s] (m) {\textbf{02. Market Intelligence}\\Brasil, Latinoamérica y mercado global};
+\node[branch,below=7mm of m,xshift=-3.5cm] (t) {\textbf{03A. Product \& Technology}\\IA, Python e integraciones};
+\node[branch,below=7mm of m,xshift=3.5cm] (c) {\textbf{03B. Commercial Analysis}\\Clientes, precios y GTM};
+\node[branch,below=of t] (l) {\textbf{04A. Technical \& Legal DD}\\Seguridad, IP, LGPD y controles};
+\node[branch,below=of c] (e) {\textbf{04B. Business Economics}\\ROI, software, servicios y márgenes};
+\node[stage,below=7mm of $(l.south)!0.5!(e.south)$,anchor=north] (f) {\textbf{05. Financial Modeling}\\ARR, flujo de caja y crecimiento};
+\node[stage,below=of f] (v) {\textbf{06. Valuation \& Deal Structuring}\\Cap table, dilución y términos};
+\node[stage,below=of v] (r) {\textbf{07. Fund Return Analysis}\\Escenarios de salida, MOIC e IRR};
+\node[stage,below=of r] (i) {\textbf{08. Investment Memorandum}};
+\node[decision,below=of i] (d) {\textbf{Investment Committee Decision}};
+\draw[arr] (s)--(m);
+\draw[arr] (m.south) -- ++(0,-3mm) -| (t.north);
+\draw[arr] (m.south) -- ++(0,-3mm) -| (c.north);
+\draw[arr] (t)--(l); \draw[arr] (c)--(e);
+\draw[arr] (l.south) -- ++(0,-3mm) -| (f.north);
+\draw[arr] (e.south) -- ++(0,-3mm) -| (f.north);
+\draw[arr] (f)--(v); \draw[arr] (v)--(r); \draw[arr] (r)--(i); \draw[arr] (i)--(d);
+\end{tikzpicture}
+\end{center}
+{\small\textit{Figura 2.} Flujo analítico y convergencia hacia el comité de inversión.}
+
+\clearpage
+\section{Plan intensivo de preparación: ocho semanas}
+
+Se propone dedicar entre 15 y 20 horas por semana (148 horas en el calendario de referencia). Los 32 entregables son productos de entrenamiento, no requisitos oficiales de un fondo. Las estimaciones, datos sintéticos y resultados de experimentos deben mantenerse separados de los hechos documentados.
+
+\subsection{Semana 1 --- Deal Sourcing, Screening \& Company Intelligence}
+\textbf{Dedicación:} 16 horas.\par
+\textbf{Objetivo:} determinar si Abstra constituye una oportunidad compatible con la tesis de inversión del fondo.
+\begin{itemize}
+\item Reconstruir la historia corporativa, comercial y tecnológica; investigar fundador, equipo directivo y trayectoria empresarial.
+\item Reconstruir rondas, inversionistas, cambios de propuesta de valor y señales públicas de crecimiento, contratación y expansión.
+\item Evaluar el mandato del fondo: geografía, sector, etapa, ticket, capital previamente levantado y posibles restricciones de elegibilidad.
+\item Formular una tesis inicial y causas de descarte. Registrar fuentes contradictorias, fecha, calidad de evidencia y grado de confianza.
+\end{itemize}
+\deliverables{D01 & Company Intelligence Report & 3--4 páginas}{D02 & Funding \& Corporate Timeline & Excel}{D03 & Investment Screening Scorecard & Excel}{D04 & Evidence \& Sources Register & Excel}
+\defense{¿Por qué debería el fondo dedicar recursos a investigar Abstra en lugar de otras 50 empresas? ¿Qué problema resuelve? ¿Como lo resuelve? ¿Qué solución o producto ofrece?}
+
+\subsection{Semana 2 --- Market Intelligence \& Competitive Landscape}
+\textbf{Dedicación:} 20 horas.\par
+\textbf{Objetivo:} determinar el tamaño, crecimiento, estructura y atractivo económico del mercado.
+\begin{center}
+\begin{tikzpicture}[node distance=6mm]
+\node[stage] (top) {\textbf{Enterprise Software}};
+\node[branch,below=of top,xshift=-3.5cm] (a) {Finance Automation};
+\node[branch,below=of top,xshift=3.5cm] (b) {Intelligent Process Automation};
+\node[branch,below=of a] (c) {AI Workflow Orchestration};
+\node[branch,below=of b] (d) {ERP \& Financial Integrations};
+\node[decision,below=of $(c.south)!0.5!(d.south)$,anchor=north] (bot) {Abstra --- AI Financial Operations};
+\end{tikzpicture}
+\end{center}
+Los segmentos se superponen; no deben sumarse mecánicamente sus tamaños de mercado.
+
+\textbf{Mapa competitivo preliminar}
+
+\begin{tabularx}{\textwidth}{@{}L{4.3cm}Y@{}}
+\toprule\rowcolor{Pale}\textbf{Empresa / producto}&\textbf{Dimensión competitiva}\\\midrule
+Simetrik & Conciliación y automatización financiera.\\
+Qive & Documentación y procesos fiscales en Brasil.\\
+BlackLine & Automatización contable y cierre financiero.\\
+FloQast & Operaciones contables y financial close.\\
+UiPath & Automatización empresarial y RPA.\\
+Microsoft Power Automate & Automatización horizontal empresarial.\\
+n8n & Orquestación de workflows.\\
+Retool & Herramientas internas y desarrollo empresarial.\\
+SAP / TOTVS & ERP con capacidades propias de automatización.\\\bottomrule
+\end{tabularx}
+
+
+Estas empresas son candidatas a investigar, no necesariamente competidores directos en todos los segmentos. Evaluar funcionalidades, precios, ICP, canales, integraciones, costos de sustitución y ventaja frente a desarrollo interno.
+
+\textbf{Bottom-up market sizing.} Partir de Brasil, después Latinoamérica y otros mercados. Usar estadísticas empresariales del IBGE/CEMPRE \cite{ibge}, segmentar por tamaño, sector, complejidad operativa y capacidad de pago.
+\begin{align*}
+TAM &= \sum_{i=1}^{n}N_i\,ACV_i,\\
+SAM &= \sum_{i=1}^{n}N_i\,ACV_i\,s_i,\\
+SOM &= \sum_{i=1}^{n}N_i\,ACV_i\,s_i\,c_i.
+\end{align*}
+Aquí $N_i$ es el número de empresas, $ACV_i$ el valor anual potencial de contrato, $s_i$ la fracción servible y $c_i$ la captura plausible a un horizonte explícito, limitada por la capacidad comercial y de implementación.
+
+
+\begin{tabularx}{\textwidth}{@{}Yr@{}}
+\toprule\rowcolor{Pale}\textbf{Supuesto ilustrativo}&\textbf{Valor}\\\midrule
+Empresas potenciales & 20,000\\
+ACV & USD 24,000\\
+Fracción servible / captura del SAM & 40\% / 5\%\\
+TAM & USD 480 M\\
+SAM & USD 192 M\\
+SOM & USD 9.6 M\\\bottomrule
+\end{tabularx}
+
+
+Estos valores son sintéticos, no una estimación oficial ni un pronóstico de Abstra. Validar supuestos mediante datos empresariales y evidencia comercial.
+\deliverables{D05 & Market Intelligence Report & 6--8 páginas}{D06 & Competitive Landscape Matrix & Excel}{D07 & TAM/SAM/SOM Model & Excel}{D08 & Geographic Expansion Assessment & 2--3 páginas}
+\defense{¿Es el mercado suficientemente grande para que Abstra alcance una valuación de varios cientos de millones de dólares?,  ¿Cuáles son las principales vulnerabilidades frente a los competidores actuales y emergentes?}
+
+\subsection{Semana 3 --- Product, Technology \& AI Due Diligence}
+\textbf{Dedicación:} 20 horas.\par
+\textbf{Objetivo:} determinar si existe una ventaja tecnológica defendible o si el producto es fácilmente replicable.
+
+La documentación y los repositorios públicos permiten un análisis preliminar de los workflows en Python, las capacidades de integración y automatización \cite{docs,github}. No equivalen a una auditoría del código privado ni de la infraestructura de producción.
+\begin{center}
+\begin{tikzpicture}[node distance=3mm]
+\node[stage] (x) {ERP $\mid$ Bancos $\mid$ Facturas $\mid$ APIs};
+\node[stage,below=of x] (a) {Integration \& Data Ingestion};
+\node[stage,below=of a] (b) {AI Extraction \& Classification};
+\node[stage,below=of b] (c) {Python Workflow Engine};
+\node[stage,below=of c] (d) {Human Approval \& Business Rules};
+\node[stage,below=of d] (e) {Execution, Monitoring \& Audit Logs};
+\node[decision,below=of e] (f) {Financial Operations\\Reconciliations, Reports, Payments, Controls};
+\foreach \u/\v in {x/a,a/b,b/c,c/d,d/e,e/f}{\draw[arr] (\u)--(\v);}
+\end{tikzpicture}
+\end{center}
+{\small\textit{Figura 3.} Arquitectura funcional conceptual; no es una representación verificada de la arquitectura interna de Abstra.}
+
+\textbf{Experimento principal.} Construir un proceso de conciliación de facturas, movimientos bancarios y registros contables con datos sintéticos y resultados esperados conocidos. Comparar las siguientes implementaciones bajo las mismas condiciones:
+
+\begin{tabularx}{\textwidth}{@{}L{4cm}Y@{}}
+\toprule\rowcolor{Pale}\textbf{Implementación}&\textbf{Propósito}\\\midrule
+Python convencional & Referencia de desarrollo interno.\\
+Abstra & Evaluar su propuesta de valor, si se obtiene acceso.\\
+n8n u otra alternativa & Referencia de automatización competitiva.\\\bottomrule
+\end{tabularx}
+
+
+Medir tiempo de implementación, costo de ejecución, precisión, falsos positivos, tratamiento de excepciones, auditoría, intervención humana y facilidad de mantenimiento. Registrar versiones, configuración, dataset, metodología y limitaciones. Si no se obtiene acceso a Abstra, limitar su evaluación a documentación y etiquetar como no medidos los resultados correspondientes.
+
+Investigar dependencia de modelos de IA, propiedad intelectual y licencias, reutilización de integraciones, costos de migración, confiabilidad, seguridad, permisos, trazabilidad y escalabilidad. Traducir cada riesgo tecnológico a margen bruto, retención, costo de capital o contingencias operativas.
+\deliverables{D09 & Technical Due Diligence Report & 5--7 páginas}{D10 & Financial Automation Prototype & Python}{D11 & Technology Benchmark & Jupyter Notebook}{D12 & Technology Moat Assessment & 2--3 páginas}
+\defense{¿Qué impediría que un equipo de ingenieros, utilizando Python y modelos de IA comerciales, replicara la propuesta de valor de Abstra?}
+
+\subsection{Semana 4 --- Commercial Due Diligence \& Business Economics}
+\textbf{Dedicación:} 20 horas.\par
+\textbf{Objetivo:} comprender cómo Abstra genera valor para sus clientes y qué proporción puede capturar económicamente.
+
+El acompañamiento durante la implementación obliga a verificar si la compañía posee una economía de SaaS puro o una estructura híbrida de software y servicios. Investigar modalidades comerciales y de consumo, incluyendo su listado en AWS Marketplace \cite{aws}.
+
+\begin{tabularx}{\textwidth}{@{}L{5cm}Y@{}}
+\toprule\rowcolor{Pale}\textbf{Fuente hipotética de ingresos}&\textbf{Descripción}\\\midrule
+Platform subscription & Acceso recurrente a la plataforma.\\
+Usage-based revenue & Unidades, ejecuciones u otras métricas de consumo.\\
+Implementation fees & Integración inicial de procesos.\\
+Professional services & Desarrollo, soporte y personalización.\\\bottomrule
+\end{tabularx}
+
+La composición efectiva de ingresos, el reconocimiento contable y los márgenes de cada línea deben confirmarse con datos privados.
+
+\textbf{Customer ROI.} Analizar casos de Jusbrasil, BeFly, ClickBus y Stays. Extraer ahorro de recursos, procesos automatizados, integraciones y expansión de uso. El ROI de 220\% en el primer mes atribuido a Jusbrasil en el análisis previo es una afirmación comercial que deberá contrastarse con su publicación original y metodología; no es una medición independiente.
+
+Sea $h$ el número de horas manuales mensuales, $w$ su costo por hora, $a$ la fracción automatizada, $p$ la suscripción mensual y $I$ el costo de implementación. El modelo simplificado es:
+\begin{align*}
+B_m &= hwa, & B_1 &= 12B_m,\\
+C_1 &= 12p+I, & ROI_1 &= \frac{B_1-C_1}{C_1},\\
+\text{Payback} &= \frac{I}{B_m-p} &&\text{si } B_m>p.
+\end{align*}
+
+\begin{tabularx}{\textwidth}{@{}Yr@{}}
+\toprule\rowcolor{Pale}\textbf{Supuestos y resultados ilustrativos}&\textbf{Valor}\\\midrule
+Horas manuales / costo por hora & 500 h / USD 20\\
+Automatización & 70\%\\
+Suscripción mensual / implementación & USD 2,500 / USD 10,000\\
+Beneficio laboral potencial anual & USD 84,000\\
+Costo total primer año & USD 40,000\\
+ROI primer año & 110\%\\
+Payback de implementación & 2.22 meses\\\bottomrule
+\end{tabularx}
+
+
+El tiempo liberado no equivale necesariamente a ahorro efectivo de caja. Incluir en el modelo ampliado costos de supervisión, errores, mantenimiento, ramp-up y beneficios de control. Examinar ICP, ciclo de venta, adquisición de clientes, retención, expansión contractual, capacidad de entrega y disposición a pagar.
+\deliverables{D13 & Business Model \& Revenue Architecture & 3--4 páginas}{D14 & Customer ROI \& Pricing Model & Excel}{D15 & Customer Case Studies Database & Excel}{D16 & Go-to-Market \& Unit Economics Report & 4--5 páginas}
+\defense{¿Puede Abstra crecer en ingresos sin que sus costos de implementación y su plantilla de especialistas crezcan proporcionalmente?}
+
+\subsection{Semana 5 --- Financial Modeling \& Valuation}
+\textbf{Dedicación:} 20 horas.\par
+\textbf{Objetivo:} construir un modelo financiero que determine las condiciones bajo las cuales Abstra podría constituir una inversión atractiva.
+
+Al no disponer de estados financieros privados, construir un modelo basado en drivers que separe hechos, supuestos y resultados calculados. Proyectar cinco años, con detalle mensual en la primera etapa, y reconciliar estado de resultados, balance y flujo de efectivo cuando los supuestos permitan construirlos.
+
+\begin{tabularx}{\textwidth}{@{}L{4.3cm}Y@{}}
+\toprule\rowcolor{Pale}\textbf{Módulo}&\textbf{Variables principales}\\\midrule
+Customer Acquisition & Leads, conversión, ciclo de ventas y CAC.\\
+Customer Base & Nuevos clientes, churn y expansión contractual.\\
+Recurring Revenue & ARR, MRR, ACV y NRR.\\
+Usage Revenue & Ejecuciones, volumen documental y consumo.\\
+Implementation Revenue & Proyectos, tarifas y tiempos de implementación.\\
+Cost of Revenue & Cloud, IA, soporte e implementación.\\
+Operating Expenses & Engineering, Sales, Marketing y G\&A.\\
+Cash Flow & Burn rate, runway y necesidades de financiamiento.\\
+Valuation & Comparables, VC Method y escenarios de salida.\\\bottomrule
+\end{tabularx}
+
+
+La hipótesis fundamental es la mejora del margen bruto si el software recurrente aumenta su peso y las implementaciones se vuelven más reutilizables.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[ybar stacked,bar width=17pt,width=0.88\textwidth,height=6.2cm,ymin=0,ylabel={USD millones},symbolic x coords={Y1,Y2,Y3,Y4,Y5},xtick=data,legend style={at={(0.5,-0.19)},anchor=north,legend columns=2,font=\footnotesize,draw=none},ymajorgrids=true,grid style={gray!20},axis line style={gray!60}]
+\addplot[fill=Slate,draw=none] coordinates {(Y1,1.2)(Y2,2.4)(Y3,4.8)(Y4,9)(Y5,16)};
+\addplot[fill=gray!45,draw=none] coordinates {(Y1,0.8)(Y2,1.2)(Y3,1.6)(Y4,2)(Y5,2.5)};
+\legend{Software y consumo,Implementación y servicios}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+{\small\textit{Figura 4.} Escenario sintético de escalabilidad de ingresos. No representa información financiera histórica ni proyecciones oficiales de Abstra.}
+
+
+\begin{tabularx}{\textwidth}{@{}L{2.8cm}YYY@{}}
+\toprule\rowcolor{Pale}\textbf{Variable}&\textbf{Bear Case}&\textbf{Base Case}&\textbf{Bull Case}\\\midrule
+Crecimiento & Lento & Sostenido & Acelerado\\
+Implementación & Intensiva en personal & Parcialmente estándar & Altamente reutilizable\\
+Mercado & Brasil & Latinoamérica & Internacional\\
+Margen bruto & Limitado por servicios & Mejora progresiva & Software escalable\\
+Retención & Baja expansión & Estable & Land-and-expand fuerte\\
+Moat & Débil & Integraciones y workflows & Infraestructura crítica\\\bottomrule
+\end{tabularx}
+
+
+Realizar sensibilidades sobre CAC, ACV, retención, margen, crecimiento, múltiplos de salida y requerimientos de capital. Seleccionar comparables justificando modelo de negocio, geografía, crecimiento, márgenes y escala; distinguir enterprise value de equity value y ARR de ingresos contables.
+\deliverables{D17 & Five-Year Financial Model & Excel}{D18 & Financial Assumptions Register & Excel}{D19 & Valuation \& Comparable Companies & Excel}{D20 & Scenario \& Sensitivity Analysis & Excel/Python}
+\defense{¿Qué tendría que ser cierto acerca de Abstra para justificar una determinada valuación?}
+
+\subsection{Semana 6 --- Legal, Regulatory \& Risk Due Diligence}
+\textbf{Dedicación:} 16 horas.\par
+\textbf{Objetivo:} identificar riesgos que puedan afectar la viabilidad, valuación o estructura jurídica de la inversión.
+\begin{longtable}{@{}L{4.1cm}L{11.5cm}@{}}
+\toprule\rowcolor{Pale}\textbf{Dimensión}&\textbf{Riesgo que investigar}\\\midrule\endfirsthead
+\toprule\rowcolor{Pale}\textbf{Dimensión}&\textbf{Riesgo que investigar}\\\midrule\endhead
+Corporate & Estructura societaria, subsidiarias, titularidad accionaria y derechos de inversionistas.\\
+Intellectual Property & Titularidad del código, licencias open-source y cesión de derechos.\\
+Data Protection & LGPD brasileña y tratamiento de datos personales.\\
+Cross-border Data & Transferencias internacionales de datos y subprocesadores.\\
+Financial Regulation & Determinar si alguna actividad excede la prestación de software.\\
+Artificial Intelligence & Errores de modelos, responsabilidad y supervisión humana.\\
+Cybersecurity & Acceso a información bancaria y sistemas empresariales.\\
+Operational Risk & Pagos incorrectos, errores contables o interrupciones.\\
+Contractual Risk & SLA, indemnizaciones y límites de responsabilidad.\\
+Geographic Expansion & Adaptación fiscal, tecnológica y jurídica a otros países.\\\bottomrule
+\end{longtable}
+
+Investigar la autoridad brasileña de protección de datos (ANPD) y sus disposiciones sobre transferencias internacionales, así como el perímetro de actividades financieras del Banco Central do Brasil \cite{anpd,bcb}. Las conclusiones jurídicas deberán verificarse con fuentes normativas vigentes y, si procede, asesoría local.
+\begin{itemize}
+\item ¿Qué responsabilidad asumiría Abstra si un proceso automatizado ejecuta un pago incorrecto?
+\item ¿Quién es titular de los workflows desarrollados para cada cliente? ¿Puede Abstra reutilizar sus componentes?
+\item ¿Se transfieren documentos financieros a proveedores externos de IA?
+\item ¿La plataforma presta exclusivamente servicios tecnológicos o realiza actividades sujetas a autorización financiera?
+\item ¿Qué adaptaciones regulatorias, fiscales y operativas requeriría para entrar a México?
+\end{itemize}
+\deliverables{D21 & Legal \& Regulatory Due Diligence & 4--6 páginas}{D22 & Risk Register \& Mitigation Matrix & Excel}{D23 & Data Room Request List & Excel}{D24 & Founder Interview Questionnaire & Documento}
+\defense{¿Qué contingencias jurídicas o regulatorias podrían destruir la tesis o modificar las condiciones del deal?}
+
+\subsection{Semana 7 --- Deal Structuring \& Fund Return Analysis}
+\textbf{Dedicación:} 20 horas.\par
+\textbf{Objetivo:} transformar el análisis empresarial en una oportunidad hipotética de asignación de capital.
+
+\begin{tabularx}{\textwidth}{@{}Yr@{}}
+\toprule\rowcolor{Pale}\textbf{Variable}&\textbf{Supuesto ilustrativo}\\\midrule
+Tamaño del fondo & USD 50 M\\
+Valuación pre-money & USD 15 M\\
+Ronda total & USD 5 M\\
+Ticket del fondo & USD 2 M\\
+Valuación post-money & USD 20 M\\
+Participación inicial & 10\%\\
+Dilución futura acumulada & 30\%\\
+Participación al exit & 7\%\\
+Horizonte de inversión & 7 años\\\bottomrule
+\end{tabularx}
+
+
+La ronda y el fondo son supuestos de entrenamiento, no una oferta real. Sea $F$ el tamaño del fondo, $V$ la valuación pre-money, $R$ la ronda total, $I$ el ticket, $d$ la dilución futura, $E$ el valor del equity al exit y $T$ el horizonte. Con $0<I\le R$ y $0\le d<1$:
+\begin{align*}
+\alpha_0 &= \frac{I}{V+R}, & \alpha_T &= \alpha_0(1-d),\\
+P &= E\alpha_T, & MOIC &= \frac{P}{I},\\
+IRR &= MOIC^{1/T}-1, & \text{Contribución al fondo} &= \frac{P}{F},\\
+E_{1\times F} &= \frac{F}{\alpha_T}, & E_{10\times I} &= \frac{10I}{\alpha_T}.
+\end{align*}
+
+
+\begin{tabularx}{\textwidth}{@{}Yrrrr@{}}
+\toprule\rowcolor{Pale}\textbf{Exit (USD M)}&\textbf{Proceeds (M)}&\textbf{MOIC}&\textbf{IRR}&\textbf{Fondo}\\\midrule
+0 & 0 & 0.00x & $-100$\% & 0.0\%\\
+30 & 2.1 & 1.05x & 0.7\% & 4.2\%\\
+100 & 7.0 & 3.50x & 19.6\% & 14.0\%\\
+300 & 21.0 & 10.50x & 39.9\% & 42.0\%\\
+1,000 & 70.0 & 35.00x & 66.2\% & 140.0\%\\\bottomrule
+\end{tabularx}
+
+
+Con estos supuestos, un exit de USD 714.3 M retornaría un importe bruto equivalente al tamaño del fondo; un exit de USD 285.7 M produciría 10x MOIC. La tasa para pérdida total se expresa convencionalmente como $-100\%$ anualizada en este modelo; una función XIRR puede no encontrar una raíz sin flujo positivo.
+
+El modelo es simplificado: una entrada y una salida, sin reinversiones, preferencias de liquidación, fees, carry ni impuestos. El modelo definitivo debe incorporar instrumentos convertibles, opciones, acciones preferentes, preferencias de liquidación, derechos pro-rata, follow-ons, dilución y waterfalls. El exit mapping identificará compradores estratégicos potenciales (ERP, software financiero y automatización), así como fondos de private equity, sin atribuirles intenciones de adquisición.
+\deliverables{D25 & Capitalization Table Simulator & Excel}{D26 & Proposed Term Sheet & 2--3 páginas}{D27 & Investment Returns \& Exit Waterfall & Excel}{D28 & Fund Contribution \& Exit Strategy & Excel/documento}
+\defense{¿A qué precio, bajo qué condiciones y con qué participación tendría sentido invertir?}
+
+\subsection{Semana 8 --- Investment Memorandum \& Investment Committee}
+\textbf{Dedicación:} 16 horas.\par
+\textbf{Objetivo:} integrar los resultados y defender una decisión de inversión.
+
+El comité simulado puede resolver \textit{Invest}, \textit{Pass} o \textit{Proceed to Due Diligence}. La decisión no tiene que ser favorable; debe ser coherente con las pruebas, el mandato y la incertidumbre. En ausencia de datos esenciales, distinguir una recomendación condicionada de una aprobación definitiva.
+
+\begin{longtable}{@{}L{5cm}L{10.6cm}@{}}
+\toprule\rowcolor{Pale}\textbf{Sección del memo}&\textbf{Contenido}\\\midrule\endfirsthead
+\toprule\rowcolor{Pale}\textbf{Sección del memo}&\textbf{Contenido}\\\midrule\endhead
+1. Executive Summary & Oportunidad y recomendación.\\
+2. Investment Thesis & Razones fundamentales y condiciones.\\
+3. Company Overview & Historia, producto, equipo y capitalización.\\
+4. Market Opportunity & TAM, SAM, SOM y market timing.\\
+5. Competitive Position & Competidores y ventajas defendibles.\\
+6. Product \& Technology & Arquitectura, IA e integraciones.\\
+7. Business Economics & Ingresos, costos y economía del cliente.\\
+8. Financial Projections & Crecimiento, escenarios y necesidades de capital.\\
+9. Legal \& Risk Assessment & Contingencias y mitigaciones.\\
+10. Deal Structure & Valuación, ticket, participación y términos.\\
+11. Exit \& Fund Returns & MOIC, IRR y retorno potencial del fondo.\\
+12. Investment Decision & Recomendación, condiciones y siguientes pasos.\\\bottomrule
+\end{longtable}
+
+Realizar una defensa oral cronometrada, revisar consistencia de cifras y someter las hipótesis a preguntas adversariales. Para cada riesgo crítico, indicar evidencia faltante, impacto, mitigación y condición que cambiaría la decisión.
+\deliverables{D29 & Investment Committee Memorandum & 8--12 páginas}{D30 & Investment Committee Presentation & 12--15 diapositivas}{D31 & Investment Decision One-Pager & 1 página}{D32 & Investment Committee Q\&A & 30 preguntas}
+\defense{¿Por qué esta oportunidad merece capital frente a las demás oportunidades disponibles para el fondo?}
+
+\begin{thebibliography}{9}
+\bibitem{abstra} Abstra. Sitio corporativo, producto y casos comerciales. \url{https://abstra.io/}.
+\bibitem{yc} Y Combinator. Perfil de Abstra. \url{https://www.ycombinator.com/companies/abstra}.
+\bibitem{tc} TechCrunch. Anuncio de financiamiento de Abstra, enero de 2022. \url{https://techcrunch.com/2022/01/03/brazils-abstra-lands-accenture-as-a-customer-and-2-3m-to-help-teams-make-apps-with-its-no-code-tool/}.
+\bibitem{docs} Abstra. Documentación técnica. \url{https://www.abstra.io/docs/}.
+\bibitem{github} Abstra. Repositorios públicos. \url{https://github.com/abstra-app}.
+\bibitem{aws} AWS Marketplace. Listado de Abstra, referencia comercial. \url{https://aws.amazon.com/marketplace/pp/prodview-epoukfrx7ry3c}.
+\bibitem{ibge} Instituto Brasileiro de Geografia e Estatística. Cadastro Central de Empresas (CEMPRE). \url{https://www.ibge.gov.br/}.
+\bibitem{anpd} Autoridade Nacional de Proteção de Dados. \url{https://www.gov.br/anpd/}.
+\bibitem{bcb} Banco Central do Brasil. \url{https://www.bcb.gov.br/}.
+\bibitem{crunchbase_abstra}
+Crunchbase.
+\textit{Abstra --- Company Profile \& Funding}.
+Perfil corporativo, historial de financiamiento
+e inversionistas.
+\url{https://www.crunchbase.com/organization/abstra}.
+Consulta: 12 de diciembre de 2026.
+
+\bibitem{avalancha_portfolio}
+Avalancha Ventures.
+\textit{Portfolio --- Avalancha Companies}.
+\url{https://avalancha.ventures/portafolio/}.
+Consulta: 12 de diciembre de 2026.
+
+\bibitem{avalancha_thesis}
+Avalancha Ventures.
+\textit{Investment Approach}.
+Sitio institucional y criterios generales de inversión.
+\url{https://avalancha.ventures/}.
+Consulta: 12 de diciembre de 2026.
+
+\bibitem{companycheck_abstra}
+The Company Check.
+\textit{Abstra --- Company Profile, Funding \& Investors}.
+\url{https://www.thecompanycheck.com/company/b/abstra/ybxgvragnr26ng77k}.
+Consulta: 12 de diciembre de 2026.
+
+\bibitem{vcinfo_avalancha}
+VCinfo.
+\textit{Avalancha Ventures: Portfolio, Investments
+and Co-investors}.
+\url{https://vcinfo.io/investors/avalancha-ventures}.
+Consulta: 12 de diciembre de 2026.
+\end{thebibliography}
+{\small\textit{Nota bibliográfica:} enlaces recuperados del análisis previo; su disponibilidad y el contenido vigente deben verificarse al ejecutar la investigación.}
+\end{document}
