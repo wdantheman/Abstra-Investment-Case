@@ -1,0 +1,404 @@
+\documentclass[10pt,a4paper]{article}
+
+% D05 -- Market Intelligence Report (incluye D08 -- Geographic Expansion Assessment)
+% Ubicación: 02_Market_Intelligence/Market_Report.tex
+% Compilador: pdfLaTeX (dos pasadas).
+% Cifras: Market_Sizing.xlsx (D07) y Competitors.xlsx (D06), recalculados el 14-dic-2026.
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,margin=2.1cm]{geometry}
+\usepackage[compact]{titlesec}
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+\usepackage[table]{xcolor}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{fancyhdr}
+\usepackage{xurl}
+\usepackage{hyperref}
+\definecolor{Navy}{HTML}{24435D}
+\definecolor{Slate}{HTML}{527A9B}
+\definecolor{Pale}{HTML}{EDF3F7}
+\definecolor{Mist}{HTML}{C9D7E3}
+\definecolor{Ink}{HTML}{28313A}
+\definecolor{Alert}{HTML}{B5484A}
+\hypersetup{colorlinks=true,linkcolor=Navy,urlcolor=Slate,citecolor=Navy,pdftitle={Abstra -- Market Intelligence Report}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\headheight}{14pt}
+\renewcommand{\arraystretch}{1.12}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textsc{Abstra | Investment Research}}
+\rhead{\small\textsc{D05 -- Market Intelligence}}
+\cfoot{\small\thepage}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+% Etiquetas de calidad de evidencia
+\newcommand{\ev}[1]{\textsf{\footnotesize\textbf{[#1]}}}
+\tikzset{
+  seg/.style={draw=Slate,fill=Pale,rounded corners=3pt,align=center,text width=4.6cm,minimum height=0.9cm,inner sep=3pt,font=\small},
+  segh/.style={seg,fill=Navy,draw=Navy,text=white},
+  arr/.style={-{Latex[length=2mm]},draw=Navy,semithick}}
+
+\begin{document}
+
+% ------------------------------------------------------------
+% Encabezado
+% ------------------------------------------------------------
+{\color{Slate}\small\textsc{Venture Capital | Investment Analyst \quad·\quad Entregables D05 y D08 \quad·\quad Semana 2}}\par
+\vspace{0.15cm}
+{\color{Navy}\rule{\textwidth}{1.2pt}}\par
+\vspace{0.1cm}
+{\LARGE\bfseries\color{Navy} Abstra --- Market Intelligence Report}\par
+\vspace{0.1cm}
+{\large Tamaño, estructura y competencia en la automatización de operaciones financieras}\par
+\vspace{0.2cm}
+
+\begin{tabularx}{\textwidth}{@{}lY@{}}
+\textbf{Fecha de corte} & 14 de diciembre de 2026.\\
+\textbf{Alcance} & Definición del mercado, cliente objetivo, sizing bottom-up (Brasil y Latinoamérica), paisaje competitivo, dinámicas del mercado y evaluación de expansión geográfica (D08).\\
+\textbf{Modelos de soporte} & \texttt{Market\_Sizing.xlsx} (D07) y \texttt{Competitors.xlsx} (D06). Todas las cifras de este informe provienen de esos libros.\\
+\textbf{Fuentes} & Públicas: IBGE, INEGI, estados financieros, prensa y reportes de terceros. Sin acceso a la compañía.\\
+\end{tabularx}
+
+\smallskip
+{\small\textbf{Clasificación de la evidencia.}
+\ev{D} dato oficial o fuente primaria;
+\ev{S} fuente secundaria;
+\ev{E} estimación de terceros, no verificada;
+\ev{H} hipótesis del analista.
+Las cifras de mercado de Abstra son \ev{H} salvo indicación: el modelo es sintético y no es un pronóstico de la compañía.}
+
+% ============================================================
+\section{Resumen ejecutivo}
+% ============================================================
+
+El mercado al que apunta Abstra (automatización programable de operaciones financieras para empresas medianas y grandes) es suficientemente grande para un resultado de venture capital, pero el plan de ejecución que sugiere su escala actual no lo es. La brecha entre ambos es la tesis que el fondo tendría que financiar.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}YR{2.2cm}R{2.2cm}R{2.2cm}@{}}
+\toprule\rowcolor{Pale}\textbf{Caso base, USD millones}&\textbf{TAM}&\textbf{SAM}&\textbf{SOM 2031}\\\midrule
+Brasil (85,441 empresas con 50 o más personas) & 2,156 & 810 & 14.6\\
+Latinoamérica (Brasil + México + resto) & 4,037 & 1,554 & 18.1\\
+SOM de Brasil limitado por capacidad comercial & & & 8.5\\
+\midrule
+ARR requerido para una valuación de USD 500 M (8x ARR) & & & 62.5\\
+\bottomrule
+\end{tabularx}
+\end{center}
+{\small\textit{Fuente:} \texttt{Market\_Sizing.xlsx}, hojas Brasil, LatAm y Viabilidad.}
+
+\textbf{Respuesta preliminar a las preguntas de defensa.}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item \textbf{¿Es el mercado suficientemente grande?} Sí. Con un SAM de USD 810 M en Brasil y USD 1,554 M en la región, el ARR de USD 62.5 M que exige una valuación de USD 500 M equivale al 7.7\% del SAM brasileño o al 4.0\% del regional. Son cuotas exigentes pero coherentes con las de un líder de nicho. En cambio, con el equipo comercial actual el SOM alcanzable en 2031 es de USD 8.5 M: el límite es la capacidad de venta e implementación, no la demanda.
+\item \textbf{¿Quién es el cliente?} El responsable de finanzas (CFO, controller o head de operaciones financieras) de empresas brasileñas de 100 a 1,000 o más empleados, de sectores digitales y transaccionales, con procesos que cruzan bancos, ERP y documentos fiscales. Los segmentos de 250 personas o más concentran el 70\% del SAM.
+\item \textbf{¿Cuáles son las principales vulnerabilidades?} Cuatro amenazas de nivel alto: Simetrik en conciliación, n8n en orquestación programable con IA, el desarrollo interno con Python y LLM, y Qive en el dato fiscal brasileño. La diferenciación de Abstra es la combinación de programabilidad, control auditable y presencia en Brasil; ninguna de las tres es única por separado.
+\end{enumerate}
+
+% ============================================================
+\section{Definición del mercado}
+% ============================================================
+
+Abstra se ubica en la intersección de cuatro segmentos del software empresarial. Sus tamaños de mercado se superponen y no deben sumarse; por eso el sizing de este informe es bottom-up y parte del cliente, no de reportes sectoriales.
+
+\begin{center}
+\begin{tikzpicture}[node distance=4mm and 6mm]
+\node[seg] (top) {\textbf{Enterprise Software}};
+\node[seg,below left=5mm and -1.2cm of top] (a) {Finance Automation\\{\scriptsize Simetrik, Qive, BlackLine, FloQast}};
+\node[seg,below right=5mm and -1.2cm of top] (b) {Intelligent Process Automation\\{\scriptsize UiPath, Power Automate}};
+\node[seg,below=of a] (c) {AI Workflow Orchestration\\{\scriptsize n8n, Retool, build interno}};
+\node[seg,below=of b] (d) {ERP \& Financial Integrations\\{\scriptsize SAP, TOTVS, Rillet}};
+\node[segh,below=5mm of $(c.south)!0.5!(d.south)$,anchor=north,text width=6cm] (abs) {\textbf{Abstra --- AI Financial Operations}};
+\draw[arr] (top)--(a); \draw[arr] (top)--(b);
+\draw[arr] (a)--(c); \draw[arr] (b)--(d);
+\draw[arr] (c.south)--(abs); \draw[arr] (d.south)--(abs);
+\end{tikzpicture}
+\end{center}
+{\small\textit{Figura 1.} Segmentos del mercado y ejemplos de competidores en cada uno. Adaptado del Master Plan, semana 2.}
+
+\textbf{Definición operativa.} El mercado de Abstra es el gasto anual en software para automatizar procesos financieros de varios pasos (conciliación, cuentas por pagar y cobrar, documentos fiscales, reportes y controles) en empresas cuya complejidad operativa excede lo que resuelven el ERP y las herramientas horizontales. Se excluyen los servicios profesionales, el hardware y las licencias del ERP.
+
+% ============================================================
+\section{Cliente objetivo}
+% ============================================================
+
+Los casos publicados por Abstra (Jusbrasil, BeFly, Stays, ClickBus y Mercos) comparten un perfil: empresas brasileñas de origen digital, con alto volumen transaccional, varios medios de pago y de cobro, y equipos de finanzas que conviven con equipos de tecnología \cite{abstra}. A partir de ese patrón se define el perfil de cliente ideal (ICP) \ev{H}:
+
+\begin{tabularx}{\textwidth}{@{}L{3.3cm}Y@{}}
+\toprule\rowcolor{Pale}\textbf{Dimensión}&\textbf{Perfil}\\\midrule
+Tamaño & 100 a 1,000 o más empleados; el segmento de 50 a 99 solo cuando el volumen transaccional es alto.\\
+Sectores & Plataformas digitales y marketplaces, turismo y transporte, servicios financieros, comercio omnicanal, SaaS B2B.\\
+Disparadores & Conciliación de adquirentes y bancos, alto volumen de notas fiscales, cierre lento, auditoría o due diligence, cambio de ERP, reforma tributaria.\\
+Comprador económico & CFO o controller; aprueba un presupuesto que compite con contratar analistas.\\
+Usuario y champion & Head de operaciones financieras o FP\&A con analistas que leen Python, o un equipo de datos que da soporte a finanzas.\\
+Sistemas & ERP (SAP, TOTVS, NetSuite u otros), varios bancos, adquirentes y portales fiscales; hojas de cálculo como capa de integración.\\
+Anti-ICP & Micro y pequeñas empresas (cubiertas por el ERP o herramientas SMB) y multinacionales que estandarizan en BlackLine o UiPath desde la casa matriz.\\
+\bottomrule
+\end{tabularx}
+
+El comprador es financiero, pero la propuesta de valor es técnica (workflows en código). Esa tensión es la principal pregunta comercial de la semana 4: ¿quién firma, quién usa y quién mantiene los workflows después de la implementación?
+
+% ============================================================
+\section{Tamaño del mercado}
+% ============================================================
+
+\subsection{Metodología}
+
+Se aplica el modelo del Master Plan por segmento de tamaño de empresa:
+\[
+TAM=\sum_i N_i\,ACV_i,\qquad SAM=\sum_i N_i\,ACV_i\,s_i,\qquad SOM=\sum_i N_i\,ACV_i\,s_i\,c_i .
+\]
+\begin{itemize}
+\item $N_i$: entidades empresariales activas por tamaño, IBGE, CEMPRE 2024 (tabla 7528) \cite{ibge_cempre,ibge_cempre24} \ev{D}. Se excluyen administración pública, entidades sin fines de lucro y empresas con menos de 50 personas ocupadas (9.4 millones de empresas).
+\item $s_i$: fracción servible, descompuesta en complejidad operativa $\times$ capacidad de pago $\times$ madurez digital \ev{H}.
+\item $ACV_i$: valor anual de contrato, anclado en benchmarks de competidores: FloQast factura en promedio unos USD 57 mil por cliente y BlackLine unos USD 151 mil, mientras que Power Automate cuesta entre USD 2 y 5 mil al año para un uso típico \cite{floqast_arr,blackline_fy25,msft_pa_pricing}. Se aplica un descuento por mercado brasileño y ticket mid-market \ev{H}.
+\item $c_i$: captura del SAM a 2031, contrastada después con la capacidad comercial de la compañía \ev{H}.
+\end{itemize}
+
+\subsection{Brasil: sizing bottom-up}
+
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}YR{1.35cm}R{1.05cm}R{1.35cm}R{0.95cm}R{1.35cm}R{1.2cm}R{1.2cm}R{1.05cm}@{}}
+\toprule\rowcolor{Pale}\textbf{Segmento (personas)}&\textbf{Empre\-sas}&\textbf{$s_i$}&\textbf{ACV (USD)}&\textbf{$c_i$}&\textbf{Servibles}&\textbf{TAM}&\textbf{SAM}&\textbf{SOM}\\\midrule
+50 a 99 & 47,071 & 14.4\% & 12,000 & 1.0\% & 6,778 & 565 & 81 & 0.8\\
+100 a 249 & 23,194 & 29.3\% & 24,000 & 1.5\% & 6,784 & 557 & 163 & 2.4\\
+250 a 499 & 7,889 & 44.6\% & 48,000 & 2.0\% & 3,520 & 379 & 169 & 3.4\\
+500 o más & 7,287 & 60.6\% & 90,000 & 2.0\% & 4,413 & 656 & 397 & 7.9\\\midrule
+\textbf{Total} & \textbf{85,441} & \textbf{25.2\%} & \textbf{37,697} & \textbf{1.8\%} & \textbf{21,496} & \textbf{2,156} & \textbf{810} & \textbf{14.6}\\
+\bottomrule
+\end{tabularx}}
+{\small\textit{Nota:} TAM, SAM y SOM en USD millones. ACV total = ACV medio ponderado del SAM. Fuente: \texttt{Market\_Sizing.xlsx}, hoja Brasil; empresas: IBGE, CEMPRE 2024.}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, bar width=9pt, width=0.92\textwidth, height=5.2cm,
+  symbolic x coords={50--99,100--249,250--499,500+},
+  xtick=data, ymin=0, ymax=760,
+  ylabel={USD millones}, ylabel style={font=\small},
+  tick label style={font=\small},
+  legend style={at={(0.5,1.03)},anchor=south,legend columns=3,font=\small,draw=none},
+  area legend,
+  nodes near coords, nodes near coords style={font=\scriptsize},
+  every axis plot/.append style={draw=none},
+  axis lines*=left, ymajorgrids, grid style={draw=Pale}]
+\addplot[fill=Mist] coordinates {(50--99,565) (100--249,557) (250--499,379) (500+,656)};
+\addplot[fill=Slate] coordinates {(50--99,81) (100--249,163) (250--499,169) (500+,397)};
+\addplot[fill=Navy] coordinates {(50--99,0.8) (100--249,2.4) (250--499,3.4) (500+,7.9)};
+\legend{TAM,SAM,SOM}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+{\small\textit{Figura 2.} TAM, SAM y SOM de Brasil por tamaño de empresa (caso base).}
+
+Tres lecturas:
+\begin{itemize}
+\item \textbf{El número de empresas servibles (21,496) valida el orden de magnitud del Master Plan} (20,000), pero el ACV medio resultante (USD 37,697) es mayor que el ilustrativo (USD 24,000) porque el valor se concentra en empresas grandes: el segmento de 250 personas o más aporta el 70\% del SAM con el 18\% de las empresas.
+\item \textbf{El TAM es un techo teórico.} Supone que todas las empresas con 50 o más personas compran; el SAM (38\% del TAM) es la cifra relevante para la tesis.
+\item \textbf{El SOM de demanda (USD 14.6 M, 328 clientes) supone capturar el 1.8\% del SAM en cinco años.} Esto implica multiplicar por más de seis el ARR estimado actual de USD 2.3 M \cite{latka}.
+\end{itemize}
+
+\subsection{Escenarios y triangulación}
+
+\begin{tabularx}{\textwidth}{@{}YR{2.2cm}R{2.2cm}R{2.2cm}@{}}
+\toprule\rowcolor{Pale}\textbf{USD millones}&\textbf{Pesimista}&\textbf{Base}&\textbf{Optimista}\\\midrule
+Multiplicadores ACV / $s$ / $c$ & 0.7 / 0.7 / 0.5 & 1.0 / 1.0 / 1.0 & 1.3 / 1.2 / 1.5\\
+SAM Brasil & 397 & 810 & 1,264\\
+SOM Brasil (demanda) & 3.6 & 14.6 & 34.1\\
+SAM Latinoamérica & 762 & 1,554 & 2,425\\
+SOM Latinoamérica (demanda) & 4.4 & 18.1 & 42.3\\
+\bottomrule
+\end{tabularx}
+{\small\textit{Fuente:} \texttt{Market\_Sizing.xlsx}, hoja Escenarios. El pesimista refleja presión de precios de n8n y Power Automate; el optimista, expansión de módulos y liderazgo en el nicho.}
+
+\textbf{Triangulación top-down.} Los reportes de terceros estiman el software de cierre financiero en USD 8.5 mil millones (2023, CAGR 8\%) y la automatización de cuentas por pagar en USD 3.1 mil millones (2023, CAGR 12.5\%) a nivel global \cite{spherical_close,gvr_ap} \ev{E}. Proyectados a 2026 suman unos USD 15 mil millones. El SAM brasileño representa el 5.4\% de esa cifra, frente a un peso de Brasil cercano al 2\% del PIB mundial, y el 3.7\% del gasto en software de Brasil (USD 21.8 mil millones, 32.1\% de un mercado de TI de USD 67.8 mil millones en 2025) \cite{abes_2026} \ev{S}. La conclusión es que el SAM es amplio en su definición (incluye workflows más allá de cierre y AP) y debe leerse como cota superior; el escenario pesimista (USD 397 M) es un piso razonable.
+
+\subsection{Del SOM de demanda al SOM alcanzable}
+
+El Master Plan exige limitar la captura por la capacidad comercial y de implementación. Con cinco ejecutivos de cuenta promedio que cierran diez clientes al año cada uno, y ocho especialistas que implementan ocho proyectos al año, la compañía ganaría 250 clientes en cinco años: menos que los 328 de la demanda. Tras un churn anual de 10\% quedan unos 192 clientes activos con un ACV medio de USD 44 mil.
+
+\begin{tabularx}{\textwidth}{@{}YR{3cm}@{}}
+\toprule\rowcolor{Pale}\textbf{Viabilidad de escala VC (caso base)}&\textbf{Valor}\\\midrule
+SOM limitado por capacidad comercial, 2031 & USD 8.5 M\\
+CAGR implícito desde el ARR estimado actual & 30\%\\
+ARR requerido para una valuación de USD 500 M a 8x & USD 62.5 M\\
+Participación requerida del SAM de Brasil / de Latinoamérica & 7.7\% / 4.0\%\\
+Clientes activos requeridos al ACV medio del SOM & 1,407\\
+Ampliación necesaria de la capacidad comercial e implementación & 7.3x\\
+CAGR del ARR requerido para alcanzar la escala VC en cinco años & 94\%\\
+\bottomrule
+\end{tabularx}
+{\small\textit{Fuente:} \texttt{Market\_Sizing.xlsx}, hojas Parámetros y Viabilidad. Valuación objetivo y múltiplo son supuestos \ev{H} que se calibrarán en la semana 5.}
+
+\textbf{Implicación para la tesis.} A su ritmo actual, Abstra sería un negocio de nicho de USD 5--10 M de ARR, no un retorno de fondo. Para alcanzar la escala VC necesita al mismo tiempo: (i) un salto de capacidad comercial e implementación de unas siete veces, que justifica una ronda de crecimiento; (ii) subir el ACV con más módulos y consumo, o (iii) expandirse a otros mercados antes de 2031. La semana 4 debe medir si la implementación escala sin crecer linealmente con la plantilla, porque esa es la condición para que (i) sea rentable.
+
+% ============================================================
+\section{Paisaje competitivo}
+% ============================================================
+
+\subsection{Mapa de competidores}
+
+\texttt{Competitors.xlsx} perfila doce competidores y el desarrollo interno como sustituto, y los califica en nueve capacidades (escala 0--3, ponderada). La Figura 3 resume la matriz en dos ejes: especialización financiera (promedio de conciliación, AP/AR fiscal y cierre) y programabilidad e IA.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.78\textwidth, height=7.2cm,
+  xmin=0.6, xmax=4.8, ymin=1.2, ymax=5.5,
+  xlabel={Especialización financiera (1--5)}, ylabel={Programabilidad e IA (1--5)},
+  label style={font=\small}, tick label style={font=\small},
+  axis lines*=left, grid=major, grid style={draw=Pale},
+  extra x ticks={3}, extra y ticks={3.5},
+  extra tick style={grid style={draw=Slate,dashed}},
+  extra x tick labels={}, extra y tick labels={},
+  every node near coord/.append style={font=\scriptsize}]
+\addplot[only marks, mark=*, mark size=2.4pt, color=Slate] coordinates {(3.67,3.0) (3.22,2.33) (4.11,2.33) (3.22,3.67) (1.89,3.0) (1.89,5.0) (1.0,4.33) (4.11,3.0) (4.11,1.67) (3.22,3.0)};
+\node[font=\scriptsize,anchor=north,inner sep=3pt] at (axis cs:3.67,3.0) {Simetrik / Rillet};
+\node[font=\scriptsize,anchor=north,inner sep=3pt] at (axis cs:3.22,2.33) {Qive / FloQast};
+\node[font=\scriptsize,anchor=west,inner sep=3pt] at (axis cs:4.11,2.33) {BlackLine};
+\node[font=\scriptsize,anchor=east,inner sep=3pt] at (axis cs:3.22,3.67) {UiPath};
+\node[font=\scriptsize,anchor=north,inner sep=3pt] at (axis cs:1.89,3.0) {Power Automate};
+\node[font=\scriptsize,anchor=west,inner sep=3pt] at (axis cs:1.89,5.0) {n8n};
+\node[font=\scriptsize,anchor=south,inner sep=3pt] at (axis cs:1.0,4.33) {Retool};
+\node[font=\scriptsize,anchor=west,inner sep=3pt] at (axis cs:4.11,3.0) {SAP};
+\node[font=\scriptsize,anchor=west,inner sep=3pt] at (axis cs:4.11,1.67) {TOTVS};
+\node[font=\scriptsize,anchor=north east,inner sep=3pt] at (axis cs:3.22,3.0) {Numeric};
+\addplot[only marks, mark=diamond*, mark size=4pt, color=Navy] coordinates {(3.22,4.33)};
+\node[font=\scriptsize\bfseries,color=Navy,anchor=west] at (axis cs:3.32,4.43) {Abstra};
+\node[font=\scriptsize,color=Ink,anchor=west] at (axis cs:3.32,4.18) {Build interno (mismo punto)};
+\node[font=\scriptsize\itshape,color=Slate] at (axis cs:4.2,5.3) {Vertical programable};
+\node[font=\scriptsize\itshape,color=Slate] at (axis cs:1.6,5.3) {Horizontal programable};
+\node[font=\scriptsize\itshape,color=Slate] at (axis cs:4.2,1.4) {Vertical cerrado};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+{\small\textit{Figura 3.} Posicionamiento calculado desde la matriz de capacidades (\texttt{Competitors.xlsx}, hoja Posicionamiento). Juicio del analista \ev{H}.}
+
+\begin{tabularx}{\textwidth}{@{}L{3.1cm}L{3.3cm}YL{0.8cm}@{}}
+\toprule\rowcolor{Pale}\textbf{Competidor}&\textbf{Categoría}&\textbf{Escala pública}&\textbf{Ev.}\\\midrule
+Simetrik & Conciliación (LatAm) & Series B de USD 85 M liderada por Goldman Sachs; opera en más de 40 países; clientes como Mercado Libre, Itaú y Femsa \cite{simetrik_b2024,simetrik_b2025}. & \ev{S}\\
+Qive (ex-Arquivei) & Fiscal y AP (Brasil) & $\sim$300 grandes clientes, 210 mil empresas procesadas, Series B de R\$ 260 M (2021); ahora paga a proveedores desde la nota fiscal \cite{qive_be}. & \ev{S}\\
+BlackLine & Cierre (global) & Ingresos 2025 de USD 700 M (+7\%), 4,394 clientes, NRR 105\% \cite{blackline_fy25}. & \ev{D}\\
+FloQast & Cierre (EE. UU.) & ARR superior a USD 200 M y más de 3,500 clientes (ene-2026) \cite{floqast_arr}. & \ev{D}\\
+UiPath & RPA y agentes & ARR de USD 1,853 M (+11\%), NRR 107\% \cite{uipath_fy26}. & \ev{D}\\
+Power Automate & Automatización horizontal & USD 15 por usuario o USD 150 por bot al mes \cite{msft_pa_pricing}. & \ev{D}\\
+n8n & Orquestación con IA & ARR estimado de USD 100 M (abr-2026); valuación de USD 2.5 mil millones en la Series C; inversión de SAP en 2026 \cite{n8n_sacra,n8n_c}. & \ev{E}\\
+Retool & Herramientas internas & ARR estimado de USD 120 M; valuación de USD 3.2 mil millones (2022) \cite{retool_sacra}. & \ev{E}\\
+SAP / TOTVS & ERP & TOTVS: más de 70 mil clientes, ingresos 2025 +17\%, 91\% recurrentes \cite{totvs_4t25}. & \ev{S}\\
+Numeric / Rillet & AI-native (EE. UU.) & Numeric: Series B de USD 51 M; Rillet: Series C de USD 100 M a USD 1 mil millones, más de 600 clientes \cite{numeric_b,rillet_c}. & \ev{D}/\ev{S}\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Amenazas y vulnerabilidades}
+
+El índice de amenaza combina solapamiento con el ICP brasileño (45\%), capacidad (30\%) y momentum de capital y crecimiento (25\%), en escala 1--5.
+
+\begin{tabularx}{\textwidth}{@{}L{3cm}R{1cm}L{1cm}Y@{}}
+\toprule\rowcolor{Pale}\textbf{Amenaza}&\textbf{Índice}&\textbf{Nivel}&\textbf{Vulnerabilidad de Abstra}\\\midrule
+Simetrik & 4.13 & \textcolor{Alert}{Alta} & Más capital (unas 37 veces el de Abstra), motor de conciliación de alto volumen y referencias bancarias en la región.\\
+n8n & 4.03 & \textcolor{Alert}{Alta} & Mismo ángulo programable con IA, adopción masiva bottom-up, precio bajo y respaldo de SAP.\\
+Desarrollo interno & 3.86 & \textcolor{Alert}{Alta} & Python y los LLM comerciales abaratan replicar workflows; el producto de Abstra es, en esencia, Python.\\
+Qive & 3.76 & \textcolor{Alert}{Alta} & Controla el dato fiscal de entrada y ya automatiza pagos; puede subir hacia la conciliación.\\
+TOTVS & 3.61 & Media & Dueño del sistema de registro del mid-market; puede empaquetar automatización o limitar APIs.\\
+Power Automate & 3.45 & Media & Ya incluido en las licencias Microsoft del cliente: una alternativa ``suficiente'' sin costo marginal.\\
+SAP / UiPath & 3.20 / 3.10 & Media & Automatización nativa del ERP y centros de excelencia RPA instalados en las grandes cuentas.\\
+\bottomrule
+\end{tabularx}
+{\small\textit{Fuente:} \texttt{Competitors.xlsx}, hoja Amenazas. Puntajes \ev{H}.}
+
+\textbf{Dónde puede ganar Abstra.} La matriz muestra que Abstra supera al promedio de los competidores en programabilidad (+2.0 puntos), control y auditoría (+0.8) y presencia en Brasil (+1.3), y queda por debajo en cierre contable ($-$0.7) e IA y agentes ($-$0.2). Su espacio defendible es el proceso financiero \emph{no estándar} del mid-market brasileño: demasiado específico para Simetrik o BlackLine, demasiado crítico y auditable para Power Automate o n8n, y demasiado costoso de mantener para un equipo interno. La defensa de ese espacio depende de convertir implementaciones repetidas en contenido financiero empaquetado (plantillas, conectores bancarios y fiscales), más rápido de lo que n8n o el ERP añaden ese contenido.
+
+% ============================================================
+\section{Dinámicas del mercado}
+% ============================================================
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item \textbf{La IA agéntica redefine la categoría.} UiPath, FloQast y n8n posicionan sus productos alrededor de agentes auditables \cite{uipath_fy26,floqast_arr,n8n_sacra}. El valor se desplaza de ``automatizar pasos'' a ``supervisar agentes'': favorece a quien tenga control, trazabilidad y aprobación humana, una fortaleza de Abstra \ev{H}.
+\item \textbf{El capital fluye hacia nuevos entrantes.} Rillet alcanzó una valuación de USD 1 mil millones dos años después de su lanzamiento público y n8n duplicó la suya en siete meses \cite{rillet_c,n8n_sacra}. Esto eleva el listón competitivo y, a la vez, valida el apetito de los inversionistas por la categoría.
+\item \textbf{Los incumbentes maduran.} BlackLine crece 7\% y UiPath 11--13\% \cite{blackline_fy25,uipath_fy26}. Sus clientes son el mercado de reemplazo o complemento de los entrantes con IA.
+\item \textbf{La reforma tributaria brasileña es un catalizador de demanda.} La CBS sustituye al PIS y la Cofins en 2027; el IBS reemplaza gradualmente al ICMS y el ISS entre 2029 y 2032, y el sistema rige plenamente en 2033 \cite{cnn_reforma}. Durante siete años las empresas operarán dos sistemas tributarios en paralelo, con cambios en documentos fiscales, créditos y conciliaciones: un escenario favorable para workflows programables y para competidores fiscales como Qive \ev{H}.
+\item \textbf{Consolidación alrededor del ERP.} La inversión de SAP en n8n indica que los ERP buscarán incorporar orquestación con IA en vez de construirla \cite{n8n_sacra}. Para Abstra esto es a la vez un riesgo (desintermediación) y una salida posible (adquisición por un ERP o un integrador) \ev{H}.
+\end{enumerate}
+
+% ============================================================
+\section{Evaluación de expansión geográfica (D08)}
+% ============================================================
+
+\textbf{Tamaño regional.} México (INEGI, Censos Económicos 2024 \cite{inegi_ce2024} \ev{D}) y el resto de Latinoamérica (modelado como múltiplo de México \ev{H}) añaden un SAM de USD 744 M, comparable al de Brasil. Dentro del horizonte aportan solo USD 3.5 M de SOM, porque la captura supone una entrada tardía y sin presencia comercial.
+
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}YR{1.45cm}R{1.45cm}R{1.45cm}R{1.45cm}R{1.45cm}R{1.4cm}@{}}
+\toprule\rowcolor{Pale}\textbf{Mercado}&\textbf{Tamaño}&\textbf{Analogía fiscal}&\textbf{Compe\-tencia (inv.)}&\textbf{Facilidad de entrada}&\textbf{Estab. macro}&\textbf{Puntaje}\\\midrule
+Peso & 30\% & 20\% & 20\% & 15\% & 15\% & \\\midrule
+\textbf{México} & 5 & 5 & 2 & 3 & 4 & \textbf{3.95}\\
+Chile & 2 & 5 & 3 & 4 & 4 & 3.40\\
+Colombia & 3 & 4 & 2 & 4 & 3 & 3.15\\
+EE. UU. & 5 & 1 & 1 & 2 & 5 & 2.95\\
+Argentina & 3 & 3 & 3 & 3 & 1 & 2.70\\
+\bottomrule
+\end{tabularx}}
+{\small\textit{Escala 1--5 \ev{H}.} Analogía fiscal = similitud con la complejidad de documentos electrónicos brasileña (CFDI en México, DTE en Chile, factura electrónica en Colombia y Argentina). Competencia inversa: 5 = poca competencia; Simetrik es fuerte en Colombia y México.}
+
+\textbf{Recomendación preliminar.}
+\begin{enumerate}[label=\arabic*.]
+\item \textbf{2027--2028: profundizar en Brasil.} El SAM brasileño alcanza para la escala VC si la cuota llega al 7--8\%, y la transición tributaria abre una ventana de demanda que favorece a un actor local.
+\item \textbf{2028--2029: México como primer mercado externo}, siguiendo a clientes brasileños con operaciones mexicanas y replicando el contenido fiscal (CFDI) que hoy existe para la nota fiscal. Chile es la alternativa de menor riesgo y menor tamaño.
+\item \textbf{EE. UU. no es prioritario}: allí Abstra competiría contra FloQast, BlackLine, Numeric, Rillet y n8n sin su ventaja fiscal local.
+\end{enumerate}
+La expansión es una opción de crecimiento para la ronda posterior a la inversión, no la base del caso. Su validación requiere censos homogéneos (DANE, SII, INDEC) y evidencia de clientes brasileños con operaciones regionales.
+
+% ============================================================
+\section{Conclusión y siguientes pasos}
+% ============================================================
+
+El mercado supera con holgura el umbral de escala VC: SAM de USD 0.8 mil millones en Brasil y USD 1.6 mil millones en Latinoamérica en el caso base. El riesgo no está en el tamaño del mercado, sino en la ejecución: sin más capacidad de venta e implementación, el SOM alcanzable (USD 8.5 M en 2031) queda muy lejos de los USD 62.5 M que requiere una valuación de USD 500 M. La competencia es intensa y bien financiada, y la diferenciación de Abstra se apoya en una combinación de atributos que deberá demostrarse con datos de clientes.
+
+\textbf{Preguntas prioritarias para la compañía:}
+\begin{enumerate}[label=\arabic*.]
+\item Número de clientes activos y su distribución por tamaño y sector; ACV medio y rango de contratos.
+\item Tasa de victoria contra Simetrik, n8n, Power Automate y el desarrollo interno; principales motivos de pérdida.
+\item Duración y costo de una implementación típica; porcentaje de workflows reutilizados entre clientes.
+\item Capacidad comercial actual (ejecutivos de cuenta, especialistas) y plan de contratación con una nueva ronda.
+\item Clientes con operaciones fuera de Brasil y plan de producto para la reforma tributaria.
+\end{enumerate}
+
+Los resultados alimentan la evaluación técnica (semana 3: ¿qué impide replicar a Abstra?), el análisis comercial (semana 4: ACV, ciclo de venta y escalabilidad de la implementación) y el modelo financiero (semana 5), que debe usar el SOM limitado por capacidad y no el SOM de demanda.
+
+{\small\textit{Aviso:} documento académico-profesional basado en fuentes públicas e hipótesis del analista; no constituye una recomendación de inversión ni una oferta de valores.}
+
+\begin{thebibliography}{99}\small
+\bibitem{abstra} Abstra. Sitio corporativo, producto y casos comerciales. \url{https://abstra.io/}. Consulta: 12 de diciembre de 2026.
+\bibitem{latka} GetLatka. \textit{Abstra.io revenue and employees} (estimaciones). \url{https://getlatka.com/companies/abstra.io}. Consulta: 12 de diciembre de 2026.
+\bibitem{ibge_cempre} IBGE. \textit{Estatísticas do Cadastro Central de Empresas 2024}, tabla 7528 (SIDRA): entidades empresariales por faixa de pessoal ocupado. \url{https://sidra.ibge.gov.br/tabela/7528}. Consulta: 14 de diciembre de 2026.
+\bibitem{ibge_cempre24} IBGE. \textit{CEMPRE 2024: publicación de resultados}. \url{https://agenciadenoticias.ibge.gov.br/media/com_mediaibge/arquivos/e1be87301fe780c6ccf8aeab200e71ea.pdf}.
+\bibitem{inegi_ce2024} INEGI. \textit{Censos Económicos 2024. Resultados definitivos} (boletín). \url{https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/ce/CE2024_def.pdf}.
+\bibitem{abes_2026} ABES / IDC. \textit{Mercado Brasileiro de Software: Panorama e Tendências 2026}. 1 de abril de 2026. \url{https://abes.org.br/brasil-mantem-lideranca-em-ti-na-america-latina-cresce-acima-da-expectativa-em-2025-mas-desacelera-ritmo-de-crescimento-neste-ano-e-consolida-nova-fase-do-mercado-aponta-estudo-da-abes/}.
+\bibitem{spherical_close} Spherical Insights. \textit{Financial Close Software Market}. Junio de 2025. \url{https://www.sphericalinsights.com/our-insights/financial-close-software-market}.
+\bibitem{gvr_ap} Grand View Research. \textit{Accounts Payable Automation Market Report}. \url{https://www.grandviewresearch.com/industry-analysis/accounts-payable-automation-market-report}.
+\bibitem{cnn_reforma} CNN Brasil. \textit{Reforma tributária: saiba como será o cronograma de implementação}. 14 de enero de 2026. \url{https://www.cnnbrasil.com.br/economia/macroeconomia/reforma-tributaria-saiba-como-sera-o-cronograma-de-implementacao/}.
+\bibitem{simetrik_b2024} Reuters vía Yahoo Finance. \textit{LatAm's Simetrik raises \$55 million in Goldman Sachs-led funding round}. 21 de febrero de 2024. \url{https://finance.yahoo.com/news/latams-simetrik-raises-55-million-143820304.html}.
+\bibitem{simetrik_b2025} FinTech Global. \textit{Simetrik bags \$85m to automate financial reconciliation with AI}. 5 de junio de 2025. \url{https://fintech.global/2025/06/05/simetrik-bags-85m-to-automate-financial-reconciliation-with-ai/}.
+\bibitem{qive_be} Brazil Economy. \textit{Qive reinventa o uso da nota fiscal, movimenta R\$ 3 trilhões e vira fintech para pagamentos}. 14 de noviembre de 2025. \url{https://brazileconomy.com.br/empresas/2025/11/qive-reiventa-o-uso-da-nota-fiscal-movimenta-r-3-trilhoes-e-vira-fintech-para-pagamentos/}.
+\bibitem{blackline_fy25} BlackLine. \textit{Fourth Quarter and Full Year 2025 Financial Results}. \url{https://investors.blackline.com/news-releases/news-release-details/blackline-announces-fourth-quarter-and-full-year-2025-financial}.
+\bibitem{floqast_arr} FloQast. \textit{FloQast hits \$200 million ARR}. 20 de enero de 2026. \url{https://floqast.com/press-releases/floqast-hits-200-million-arr}.
+\bibitem{uipath_fy26} UiPath. \textit{Fourth Quarter and Full Year Fiscal 2026 Financial Results}. 11 de marzo de 2026. \url{https://ir.uipath.com/news/detail/431/}.
+\bibitem{msft_pa_pricing} Microsoft. \textit{Power Automate pricing}. \url{https://www.microsoft.com/en-us/power-platform/products/power-automate/pricing/}. Consulta: 14 de diciembre de 2026.
+\bibitem{n8n_sacra} Sacra. \textit{n8n: revenue, valuation \& funding} (estimaciones). \url{https://sacra.com/c/n8n/}. Consulta: 14 de diciembre de 2026.
+\bibitem{n8n_c} n8n. \textit{Series C announcement}. Octubre de 2025. \url{https://blog.n8n.io/series-c/}.
+\bibitem{retool_sacra} Sacra. \textit{Retool: revenue, valuation \& funding} (estimaciones). \url{https://sacra.com/c/retool}. Consulta: 14 de diciembre de 2026.
+\bibitem{totvs_4t25} Nord Investimentos. \textit{Lucro da TOTVS (TOTS3) sobe 26\% em 2025}. \url{https://www.nordinvestimentos.com.br/blog/totvs-tots3-resultados-4t25/}.
+\bibitem{numeric_b} Numeric. \textit{Numeric raises \$51M Series B, led by IVP}. 19 de noviembre de 2025. \url{https://www.numeric.io/blog/numeric-raises-51m-series-b}.
+\bibitem{rillet_c} The Next Web. \textit{Rillet raises \$100mn at a \$1bn valuation}. 19 de agosto de 2026. \url{https://thenextweb.com/news/rillet-100m-series-c-1bn-accounting-ai}.
+\end{thebibliography}
+
+\end{document}
