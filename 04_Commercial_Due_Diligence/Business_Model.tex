@@ -1,0 +1,399 @@
+\documentclass[10pt,a4paper]{article}
+
+% D13 -- Business Model & Revenue Architecture
+% D16 -- Go-to-Market & Unit Economics Report
+% Ubicación: 04_Commercial_Due_Diligence/Business_Model.tex
+% Compilador: pdfLaTeX (dos pasadas).
+% Modelos de soporte: Customer_Analysis.xlsx (D15) y Customer_ROI.xlsx (D14).
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,margin=2.1cm]{geometry}
+\usepackage[compact]{titlesec}
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+\usepackage[table]{xcolor}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{fancyhdr}
+\usepackage{xurl}
+\usepackage{hyperref}
+\definecolor{Navy}{HTML}{24435D}
+\definecolor{Slate}{HTML}{527A9B}
+\definecolor{Pale}{HTML}{EDF3F7}
+\definecolor{Mist}{HTML}{C9D7E3}
+\definecolor{Ink}{HTML}{28313A}
+\definecolor{Alert}{HTML}{B5484A}
+\hypersetup{colorlinks=true,linkcolor=Navy,urlcolor=Slate,citecolor=Navy,pdftitle={Abstra -- Business Model, Go-to-Market and Unit Economics}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\headheight}{14pt}
+\renewcommand{\arraystretch}{1.12}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textsc{Abstra | Investment Research}}
+\rhead{\small\textsc{D13 y D16 -- Commercial Due Diligence}}
+\cfoot{\small\thepage}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+% Etiquetas de calidad de evidencia
+\newcommand{\ev}[1]{\textsf{\footnotesize\textbf{[#1]}}}
+\tikzset{
+  box/.style={draw=Slate,fill=Pale,rounded corners=3pt,align=center,text width=2.9cm,minimum height=1.25cm,inner sep=3pt,font=\scriptsize},
+  boxh/.style={box,fill=Navy,draw=Navy,text=white},
+  arr/.style={-{Latex[length=2mm]},draw=Navy,semithick}}
+
+\begin{document}
+
+% ------------------------------------------------------------
+% Encabezado
+% ------------------------------------------------------------
+{\color{Slate}\small\textsc{Venture Capital | Investment Analyst \quad·\quad Entregables D13 y D16 \quad·\quad Semana 4}}\par
+\vspace{0.15cm}
+{\color{Navy}\rule{\textwidth}{1.2pt}}\par
+\vspace{0.1cm}
+{\LARGE\bfseries\color{Navy} Abstra --- Business Model, Go-to-Market \& Unit Economics}\par
+\vspace{0.1cm}
+{\large Cómo genera valor Abstra, cuánto puede capturar y si su economía es de SaaS o de servicios}\par
+\vspace{0.2cm}
+
+\begin{tabularx}{\textwidth}{@{}lY@{}}
+\textbf{Fecha de corte} & 14 de diciembre de 2026.\\
+\textbf{Alcance} & Arquitectura de ingresos (D13), evidencia y ROI de clientes, precio y disposición a pagar, prueba de SaaS puro frente a híbrido de software y servicios, go-to-market y unit economics (D16).\\
+\textbf{Modelos de soporte} & \texttt{Customer\_Analysis.xlsx} (D15, base de nueve casos) y \texttt{Customer\_ROI.xlsx} (D14, ROI, precios y economía). Todas las cifras de este informe provienen de esos libros.\\
+\textbf{Consistencia} & ACV por segmento (base calibrado de USD 19 mil y lista como caso alcista, revisión 2), capacidad comercial y churn de \texttt{Market\_Sizing.xlsx} (D07); costo del analista, del ingeniero, fee de implementación y esfuerzo por workflow de \texttt{Benchmark.ipynb} (D11).\\
+\textbf{Fuentes} & Públicas: casos y páginas comerciales de la compañía, agregadores y estimaciones de terceros. Sin acceso a la compañía, a sus contratos ni a su data room.\\
+\end{tabularx}
+
+\smallskip
+{\small\textbf{Clasificación de la evidencia.}
+\ev{D} documentado por la compañía o una fuente primaria;
+\ev{S} fuente secundaria o agregador;
+\ev{E} estimación de terceros, no verificada;
+\ev{H} hipótesis del analista.
+Abstra no publica precios: todo precio, margen y esfuerzo de entrega es \ev{H} con rangos. Los resultados de clientes son \ev{D} en el sentido de que la compañía los afirma, no de que estén verificados.}
+
+% ============================================================
+\section{Resumen ejecutivo}
+% ============================================================
+
+Abstra no es hoy un SaaS puro. Es un modelo híbrido en el que el software tiene márgenes de SaaS, pero una parte material del valor se entrega mediante especialistas que mapean, construyen y mantienen los workflows de cada cliente. La propia compañía lo vende así: ofrece tres modalidades de construcción y presenta la implementación, la mejora continua y la sustentación como líneas separadas de su propuesta comercial \cite{abstra_impl}. El segundo hallazgo es de precio: con el costo laboral brasileño, el valor que generan los casos publicados no sostiene el ACV de lista que suponía D07; el ACV realizado se ubica más cerca de USD 19 mil que de USD 44 mil. A partir de este hallazgo, D07 (revisión 2) adopta USD 19 mil como ACV base del SOM y conserva la lista como caso alcista.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}YR{2.1cm}R{2.1cm}R{2.1cm}@{}}
+\toprule\rowcolor{Pale}\textbf{Indicador (cliente ponderado del SOM)}&\textbf{Bear}&\textbf{Base}&\textbf{Bull}\\\midrule
+ACV de software (USD) & 13,300 & 19,000 & 44,420\\
+Ingresos en régimen por cliente (USD/año) & 31,988 & 30,275 & 57,041\\
+Servicios / ingresos en régimen & 58\% & 31\% & 7\%\\
+Margen bruto en régimen & 13\% & 58\% & 82\%\\
+Especialistas por USD 1 M de ingresos & 11.5 & 4.3 & 0.6\\
+Payback del CAC (meses) & No recupera & 9.4 & 2.8\\
+LTV a 5 años / CAC & 0.5x & 5.2x & 17.2x\\\midrule
+\textbf{Diagnóstico} & \textbf{Servicios} & \textbf{Híbrido} & \textbf{SaaS}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+{\small\textit{Fuente:} \texttt{Customer\_ROI.xlsx}, hojas Economía y Unit\_Economics. Escenarios definidos en la sección~\ref{sec:hibrido}.}
+
+\textbf{Respuesta preliminar a las preguntas de defensa.}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item \textbf{¿Puede crecer en ingresos sin que sus costos de implementación y su plantilla de especialistas crezcan proporcionalmente?} Hoy no. En el caso base cada USD 1 M de ingresos exige unos 4.3 especialistas; el ARR estimado actual ya implica unos 10, coherente con los 12 que muestra la página de implementación \cite{abstra_impl}. La escala VC de D07 (USD 62.5 M) requeriría unos 270. El desacople es posible (escenario Bull: 0.6 especialistas por USD 1 M) solo si el cliente construye la mayor parte de los workflows y las plantillas reducen a la mitad el esfuerzo por workflow. Dos casos (Jusbrasil y Mercos) muestran que ese modelo ya funciona en clientes con perfil técnico.
+\item \textbf{¿Tiene la capacidad operativa y tecnológica para escalar sin disparar sus costos?} La tecnológica sí: la inferencia cuesta menos de USD 25 por 1,000 documentos (D11) y el software solo deja un margen bruto de ~80\%. La operativa no: el factor limitante es la entrega, no la venta. El CAC se recupera en unos 9 meses en el caso base, pero ocho especialistas solo sostienen unos USD 2 M de ingresos con la intensidad actual.
+\item \textbf{¿Cómo se comportan los márgenes al crecer?} Dependen de la mezcla, no del volumen. Con la mezcla observada (k = 0.54) el margen bruto se estabiliza en torno a 58\%; mejora hacia 80\% solo si la participación de Abstra en la construcción cae hacia 0.3 y crece el peso del uso y de las suscripciones. Es la hipótesis fundamental que el Master Plan traslada al modelo financiero de la semana 5.
+\end{enumerate}
+
+% ============================================================
+\section{Cómo genera valor Abstra para sus clientes}
+% ============================================================
+
+La base de casos (D15) reúne los nueve casos completos que publica la compañía: Jusbrasil, BeFly, ClickBus y Stays, que pide el Master Plan, y Mercos, Medway, CMM, Onfly y NOVVO \cite{abstra_stories}. El patrón es consistente:
+
+\begin{center}
+\begin{tikzpicture}[node distance=4mm]
+\node[box] (a) {\textbf{Disparador}\\Conciliación en Excel, facturas por email, cierre lento, crecimiento sin contratar};
+\node[box,right=of a] (b) {\textbf{Land}\\1 proceso o 1 área: AP, conciliación, reporte; 1.6 meses a producción};
+\node[box,right=of b] (c) {\textbf{Resultado}\\Reducción mediana de 96\% del tiempo por ejecución; 4.6 sistemas integrados};
+\node[boxh,right=of c] (d) {\textbf{Expand}\\8 de 9 casos publican nuevos procesos (Jusbrasil: 9 + 23; Stays: 20+)};
+\draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d);
+\end{tikzpicture}
+\end{center}
+{\small\textit{Figura 1.} Ciclo de valor reconstruido con los casos publicados. Fuente: \texttt{Customer\_Analysis.xlsx}, hojas Casos y Procesos.}
+
+\begin{tabularx}{\textwidth}{@{}L{1.7cm}L{3.3cm}YL{1.75cm}L{0.7cm}@{}}
+\toprule\rowcolor{Pale}\textbf{Cliente}&\textbf{Proceso inicial}&\textbf{Resultado publicado}&\textbf{Construye}&\textbf{Ev.}\\\midrule
+Jusbrasil & Reportes y control de FP\&A & ``220\% de ROI en el primer mes''; USD 6 mil/mes; 1 contratación evitada \cite{abstra_jusbrasil} & Cliente & \ev{D}\\
+BeFly & Provisión de pagos, lanzamientos, desglose de ventas & 1.5 días $\to$ 1 hora; 2--3 días $\to$ 30 min \cite{abstra_befly} & Híbrido & \ev{D}\\
+ClickBus & Solicitudes financieras por email & ``Reducción significativa'' de emails; sin cifras \cite{abstra_clickbus} & No informa & \ev{D}\\
+Stays & Conciliación de recebíveis (5 bancos) & 96 h/año en el proceso inicial; 20+ automatizaciones \cite{abstra_stays} & Híbrido & \ev{D}\\
+Mercos & Cuentas por pagar & 7.5 $\to$ 3 min por factura; 70\% sin intervención \cite{abstra_mercos} & Cliente & \ev{D}\\
+Medway & Gastos y presupuesto vs.\ real & Alumnos +50\% anual con estructura estable \cite{abstra_medway} & Híbrido & \ev{D}\\
+CMM & Captura fiscal contra órdenes de compra & 98\% de captura; 4 $\to$ 1 persona \cite{abstra_cmm} & Abstra & \ev{D}\\
+Onfly & Conciliación de proveedores & 1--1.5 semanas $\to$ 20 min; +4 personas evitadas \cite{abstra_onfly} & Abstra & \ev{D}\\
+NOVVO & Pedido $\to$ factura $\to$ despacho & 1 h/día; plazo +3 $\to$ +1 día \cite{abstra_novvo} & Híbrido & \ev{D}\\
+\bottomrule
+\end{tabularx}
+
+Tres lecturas:
+\begin{itemize}
+\item \textbf{El valor es real pero heterogéneo.} Los casos que sustituyen personas (Jusbrasil, CMM, Onfly) liberan entre 350 y 700 horas al mes; los que aceleran tareas puntuales (Stays, Mercos, NOVVO, BeFly) liberan entre 8 y 100. La mediana es de unas 50 horas por proceso, unos 0.3 analistas \ev{H}.
+\item \textbf{La integración es a la medida.} Siete casos con ERP identificable usan siete ERP distintos (SAP, NetSuite, Conta Azul, Granatum, Omie, Dynamics, Bling) y Google Sheets aparece en seis de nueve. La larga cola de sistemas del mid-market brasileño explica a la vez el componente de servicios y el contenido reutilizable que la compañía acumula (más de 200 integraciones declaradas) \cite{abstra_home}.
+\item \textbf{Quién firma, quién usa y quién mantiene} (pregunta abierta de D05). Firma el CFO o el head de FP\&A; usan analistas de finanzas; mantiene Abstra en seis de los ocho casos con dato, y el cliente en dos. En cuatro casos el cliente absorbe después parte de la construcción (Stays, Onfly, Medway, NOVVO), una transferencia de conocimiento favorable para el margen \ev{D}.
+\end{itemize}
+
+% ============================================================
+\section{Arquitectura de ingresos (D13)}
+% ============================================================
+
+\textbf{Lo que se observa.} La compañía no publica precios y canaliza la venta mediante un \emph{Financial Automation Assessment} \cite{abstra}. Un agregador lista un plan Starter de USD 300 al mes con dos editores y un plan Pro sin precio \cite{g2_pricing} \ev{S}; el listado de AWS Marketplace fue retirado (D01). La página de implementación describe tres modalidades (``Abstra builds for you'', ``Your team builds'' y ``Hybrid build''), asientos de \emph{builder-user} para el cliente y tres servicios que ``en la propuesta comercial aparecen como opciones distintas'': implementación, mejora continua y sustentación \cite{abstra_impl} \ev{D}. Frente a BPO y consultoría, la compañía se posiciona como la opción que ``escala sin crecer la plantilla'' \cite{abstra_compare}.
+
+\begin{tabularx}{\textwidth}{@{}L{3.2cm}L{2.3cm}YL{1.1cm}@{}}
+\toprule\rowcolor{Pale}\textbf{Línea de ingreso}&\textbf{Métrica}&\textbf{Rango propuesto y racional}&\textbf{Ev.}\\\midrule
+Plataforma & Suscripción por nivel & USD 300--2,400 al mes según gobierno, SSO, ambientes y SLA; el Starter de G2 es el piso. & \ev{S}/\ev{H}\\
+Editores (builders) & Asiento & USD 100--200 por editor al mes; la existencia del asiento está documentada, el precio no. & \ev{D}/\ev{H}\\
+Uso de IA documental & Documento & USD 0.05--0.15 por documento, frente a un costo de inferencia de USD 0.0006--0.025 y una captura manual de USD 0.75 (D11). & \ev{H}\\
+Implementación & Proyecto & 25--100\% del ACV, una vez (D11); puede descontarse para cerrar. & \ev{H}\\
+Mejora continua & Retainer & Meses-especialista a unos USD 8,500 (1.5 veces el costo cargado). & \ev{D}/\ev{H}\\
+Sustentación & Retainer & Mantenimiento de los workflows vivos (15--35\% anual del esfuerzo de construcción). & \ev{D}/\ev{H}\\
+\bottomrule
+\end{tabularx}
+{\small\textit{Fuente:} \texttt{Customer\_ROI.xlsx}, hoja Precios, secciones A y D.}
+
+\textbf{Implicaciones contables.} La mejora continua y la sustentación son recurrentes pero son servicios: deben separarse del ARR de software al analizar múltiplos. Si el ARR estimado de USD 2.3 M \cite{latka} incluye retainers, el ARR de software es menor y el múltiplo aplicable, también. La implementación se reconoce durante la prestación, no como recurrente. La composición efectiva, el reconocimiento y los márgenes de cada línea siguen siendo preguntas para la compañía.
+
+% ============================================================
+\section{¿SaaS puro o híbrido de software y servicios?}\label{sec:hibrido}
+% ============================================================
+
+\textbf{Criterio.} Se considera SaaS una economía con servicios iguales o inferiores al 15\% de los ingresos y margen bruto de al menos 70\% en régimen (BlackLine reporta 79.5\% y UiPath 85\% de margen bruto \cite{blackline_fy25,uipath_fy26}); servicios, una con más de 40\% de servicios o margen inferior a 50\%; e híbrida, el resto.
+
+\textbf{Evidencia cualitativa.} Seis señales apuntan al híbrido \ev{D}: (i) tres modalidades de construcción, dos con especialistas de Abstra; (ii) implementación, mejora continua y sustentación como líneas separadas; (iii) seis de ocho casos con participación activa de Abstra o de un partner; (iv) 12 especialistas visibles en la página de implementación frente a una plantilla de 18 personas según YC \cite{abstra_impl,yc}; (v) el posicionamiento ``Implementation partnership until the process sticks'' \cite{abstra_compare}; (vi) cuatro de nueve clientes sin capacidad técnica propia (hoja ICP de D15).
+
+\textbf{Modelo.} \texttt{Customer\_ROI.xlsx} calcula la economía por cliente en el año 1 (implementación) y en régimen (año 3: expansión y sustentación), por segmento y ponderada por la mezcla de clientes del SOM de D07. El esfuerzo de especialistas es $k\cdot m\cdot(\text{workflows nuevos}+0.25\cdot\text{workflows vivos})$, donde $k$ es la participación de Abstra en la construcción y $m$ los meses-especialista por workflow.
+
+\begin{tabularx}{\textwidth}{@{}YR{2.3cm}R{2.3cm}R{2.3cm}@{}}
+\toprule\rowcolor{Pale}\textbf{Supuesto}&\textbf{Bear}&\textbf{Base}&\textbf{Bull}\\\midrule
+ACV como fracción de la lista de D07 & 30\% & 43\% & 100\%\\
+Meses-especialista por workflow, $m$ (D11: 0.2--1.0) & 1.0 & 0.5 & 0.25\\
+Participación de Abstra, $k$ (casos: 0.54) & 0.75 & 0.54 & 0.30\\
+Fee de implementación (\% del ACV $\times$ $k$) & 25\% & 50\% & 50\%\\
+Servicios recurrentes facturados & 50\% & 70\% & 100\%\\
+Uso como \% del ACV de software & 0\% & 10\% & 20\%\\
+\bottomrule
+\end{tabularx}
+{\small\textit{Fuente:} \texttt{Customer\_ROI.xlsx}, hoja Economía, sección A. Todos \ev{H}; el ACV base proviene de la triangulación de la sección~\ref{sec:precio} (19,000 / 44,419, el mismo factor de calibración de D07) y el Bear aplica el multiplicador pesimista de D07 (0.7).}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[ybar stacked, bar width=26pt, width=0.62\textwidth, height=5.4cm,
+  symbolic x coords={Bear,Base,Bull}, xtick=data, ymin=0, ymax=64,
+  ylabel={USD miles por cliente y año}, ylabel style={font=\small}, tick label style={font=\small},
+  legend style={at={(1.03,0.5)},anchor=west,font=\footnotesize,draw=none}, area legend,
+  axis lines*=left, ymajorgrids, grid style={draw=Pale}, every axis plot/.append style={draw=none}]
+\addplot[fill=Navy] coordinates {(Bear,13.3) (Base,19.0) (Bull,44.4)};
+\addplot[fill=Slate] coordinates {(Bear,0) (Base,1.9) (Bull,8.9)};
+\addplot[fill=Mist] coordinates {(Bear,18.7) (Base,9.4) (Bull,3.7)};
+\legend{Suscripción,Uso,Servicios recurrentes}
+\node[font=\scriptsize,anchor=south] at (axis cs:Bear,32.0) {MB 13\%};
+\node[font=\scriptsize,anchor=south] at (axis cs:Base,30.3) {MB 58\%};
+\node[font=\scriptsize,anchor=south] at (axis cs:Bull,57.0) {MB 82\%};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+{\small\textit{Figura 2.} Ingresos en régimen por cliente ponderado del SOM y margen bruto (MB). Fuente: \texttt{Customer\_ROI.xlsx}, hoja Economía, sección D.}
+
+\textbf{Veredicto: híbrido en el caso base.} El software solo tiene márgenes de SaaS (80\%), pero el esfuerzo de especialistas diluye el total a 58\%: los servicios recurrentes facturados apenas cubren su costo (margen de 6\%) porque una parte se absorbe dentro de la suscripción. En el Bear, con implementaciones descontadas y sin reutilización, Abstra sería una consultora con software (13\% de margen y 58\% de ingresos por servicios). El Bull exige las dos palancas a la vez: clientes que construyen ($k \approx 0.3$) y plantillas que reducen el esfuerzo por workflow a la mitad. Para la valuación, esto implica tratar los ingresos de servicios con múltiplos de servicios y no aplicar al total un múltiplo de SaaS.
+
+% ============================================================
+\section{ROI del cliente (D14)}
+% ============================================================
+
+\subsection{El modelo del Master Plan con costos brasileños}
+
+El ejemplo ilustrativo del Master Plan (500 horas, USD 20/h, 70\% automatizado, suscripción de USD 2,500 e implementación de USD 10 mil) da un ROI de 110\% y un payback de 2.22 meses; la réplica en \texttt{Customer\_ROI.xlsx} lo reproduce exactamente. El resultado cambia con los parámetros de los entregables anteriores:
+
+\begin{tabularx}{\textwidth}{@{}YR{2.4cm}R{2.4cm}R{2.4cm}@{}}
+\toprule\rowcolor{Pale}\textbf{500 h/mes, 70\% automatizado}&\textbf{Master Plan}&\textbf{BR, lista D07}&\textbf{BR, ACV triang.}\\\midrule
+Costo por hora $w$ (USD) & 20.00 & 13.26 & 13.26\\
+Suscripción $p$ / implementación $I$ (USD) & 2,500 / 10,000 & 4,000 / 24,000 & 1,583 / 9,500\\
+ROI del primer año & 110\% & $-$23\% & 95\%\\
+Payback de la implementación (meses) & 2.2 & 37.5 & 3.1\\
+ROI ampliado, económico (supervisión, ramp-up, mantenimiento) & 33\% & $-$47\% & 25\%\\
+ROI en régimen (año 2), económico & 105\% & $-$8\% & 113\%\\
+\bottomrule
+\end{tabularx}
+{\small\textit{Fuente:} \texttt{Customer\_ROI.xlsx}, hoja Modelo\_Plan. $w$ = salario de BRL 6,500 $\times$ 1.85 de cargas / 168 h / 5.4 (D11). ACV de lista D07 = USD 48 mil (250--499 personas).}
+
+El costo cargado de un analista brasileño (USD 13.26/h, USD 2,227 al mes) es el principal límite del precio. Para empatar el primer año, un cliente debe liberar 1.3 FTE al ACV de lista de D07 para 100--249 personas, 2.7 FTE para 250--499 y 5.1 FTE para 500 o más (hoja Sensibilidad). Si solo la mitad del tiempo liberado se convierte en ahorro de caja, las cifras se duplican.
+
+\subsection{ROI por caso}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[xbar, bar width=5pt, width=0.8\textwidth, height=7.0cm,
+  xmin=-110, xmax=310, symbolic y coords={NOVVO,Onfly,CMM,Mercos,Stays,ClickBus,BeFly,Jusbrasil}, ytick=data,
+  xlabel={ROI del primer año (\%)}, xlabel style={font=\small}, tick label style={font=\small},
+  legend style={at={(0.5,1.02)},anchor=south,legend columns=2,font=\footnotesize,draw=none}, area legend,
+  axis lines*=left, xmajorgrids, grid style={draw=Pale}, every axis plot/.append style={draw=none},
+  extra x ticks={0}, extra x tick style={grid style={draw=Ink}}, extra x tick labels={}]
+\addplot[fill=Mist] coordinates {(-38,NOVVO) (11,Onfly) (-41,CMM) (-87,Mercos) (-97,Stays) (-70,ClickBus) (-88,BeFly) (-18,Jusbrasil)};
+\addplot[fill=Navy] coordinates {(-38,NOVVO) (181,Onfly) (181,CMM) (-83,Mercos) (-96,Stays) (-25,ClickBus) (-43,BeFly) (291,Jusbrasil)};
+\legend{Al ACV de lista del segmento (D07),Al ACV triangulado (USD 19 mil)}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+{\small\textit{Figura 3.} ROI del primer año con horas base por caso, $w$ = USD 13.26 e implementación de 50\% del ACV. Segmento de cada cliente \ev{H}; NOVVO al plan Starter en ambos casos. Fuente: \texttt{Customer\_ROI.xlsx}, hojas Horas y Casos\_ROI.}
+
+Al ACV de lista de D07 solo Onfly recupera la inversión en el primer año; al ACV triangulado lo hacen también Jusbrasil y CMM. La mediana del precio máximo que justifica el beneficio de cada caso es el 35\% del precio supuesto. Hay tres explicaciones compatibles: (i) Abstra cobra bastante menos que el ACV de lista de D07; (ii) el valor relevante no son las horas sino las contrataciones evitadas durante el crecimiento (Medway, Onfly), el control y los errores, que la metodología del Master Plan no captura; (iii) los casos publicados son la primera etapa de cuentas que se expanden. Stays ilustra la tercera: su proceso inicial libera 8 horas al mes, por lo que el ``ROI percibido en el primer mes'' solo es compatible con un precio muy bajo o con el valor de las 20 automatizaciones posteriores.
+
+\subsection{La afirmación de 220\% de Jusbrasil}
+
+El Master Plan pide contrastar esta cifra. La página del caso no publica fórmula, costos ni base \cite{abstra_jusbrasil}; se reconstruye lo que implica (hoja Jusbrasil\_220):
+
+\begin{tabularx}{\textwidth}{@{}YR{2.6cm}L{0.8cm}@{}}
+\toprule\rowcolor{Pale}\textbf{Concepto}&\textbf{Valor}&\textbf{Ev.}\\\midrule
+Ahorro recurrente declarado / ROI declarado & USD 6,000 / 220\% & \ev{D}\\
+Costo mensual implícito: $6{,}000/(1+2.2)$ & USD 1,875 & \ev{H}\\
+Costo anual implícito, frente al ACV de lista de D07 para 500+ personas & USD 22,500 (25\%) & \ev{H}\\
+Horas declaradas (700) en FTE, frente a 1 contratación evitada & 4.2 FTE & \ev{S}/\ev{H}\\
+Costo interno de construir 9 procesos (0.3 meses-persona c/u), omitido & USD 11,100 & \ev{H}\\
+ROI del primer mes con el costo interno & $-$54\% & \ev{H}\\
+ROI a 12 meses con ahorro constante & 114\% & \ev{H}\\
+\bottomrule
+\end{tabularx}
+
+La cifra de 220\% es un ROI de un solo mes que compara el ahorro declarado con la suscripción y omite el esfuerzo de construcción. Reconstruido a doce meses, el retorno es de 114\%: atractivo y verosímil, pero la mitad del titular. Es una afirmación comercial, no una medición independiente; su verificación requiere el contrato y los registros de uso del cliente. Su dato más útil para el análisis es indirecto: implica un precio de unos USD 22 mil al año.
+
+% ============================================================
+\section{Precio y disposición a pagar}\label{sec:precio}
+% ============================================================
+
+Se triangula el ACV de software que efectivamente paga el cliente medio con tres métodos independientes:
+
+\begin{tabularx}{\textwidth}{@{}YR{1.9cm}R{1.9cm}R{1.9cm}L{0.9cm}@{}}
+\toprule\rowcolor{Pale}\textbf{Método, USD por año}&\textbf{Bajo}&\textbf{Base}&\textbf{Alto}&\textbf{Ev.}\\\midrule
+1. Precio implícito en la afirmación de Jusbrasil & 22,500 & 22,500 & 22,500 & \ev{H}\\
+2. ARR estimado (USD 2.3 M) / 200, 150 o 100 clientes & 11,500 & 15,333 & 23,000 & \ev{E}/\ev{H}\\
+3. ACV por valor, 100--249 personas (captura de 1/3) & 8,484 & 11,312 & 16,967 & \ev{H}\\
+\phantom{3. }ACV por valor, 250--499 personas & 16,967 & 22,623 & 33,935 & \ev{H}\\\midrule
+\textbf{ACV triangulado (mediana, redondeado)} & \textbf{14,000} & \textbf{19,000} & \textbf{23,000} & \ev{H}\\
+ACV de lista medio del SOM en D07, para comparar & 44,419 & 44,419 & 44,419 & \ev{H}\\
+\bottomrule
+\end{tabularx}
+{\small\textit{Fuente:} \texttt{Customer\_ROI.xlsx}, hoja Precios. El número de clientes es \ev{H}: el sitio muestra unas 26 organizaciones y afirma ``cientos de equipos de finanzas'' \cite{abstra_stories}. ACV por valor = workflows en régimen $\times$ 50.7 h por proceso $\times$ $w$ $\times$ (1 $-$ 15\% de supervisión) $\times$ 12 $\times$ 33\%.}
+
+Los tres métodos convergen en un ACV de USD 14--23 mil (base USD 19 mil), el 43\% del ACV de lista medio del SOM de D07 (USD 44.4 mil). El ACV por valor de cada segmento equivale a entre el 47\% y el 57\% del de lista (USD 6.8, 11.3, 22.6 y 45.2 mil para los segmentos de 50--99, 100--249, 250--499 y 500 o más personas). D07 ancló el ACV en competidores estadounidenses con un descuento \cite{floqast_arr,blackline_fy25}; la evidencia de clientes indica que el descuento brasileño debe ser mayor, porque el valor por hora liberada es una fracción del estadounidense.
+
+\textbf{Arquitectura de precios propuesta} \ev{H}. Plataforma por niveles, asientos de editor, uso por documento y servicios cobrados aparte. Con los rangos de la sección 3 resulta un ACV de software de USD 4.1, 12.7, 26.4 y 57.6 mil por segmento (el uso aporta entre el 12\% y el 25\%), equivalente a capturar algo más de un tercio del valor del cliente, más una implementación del 50\% del ACV. La métrica por documento alinea el precio con el valor y con el volumen fiscal, que la reforma tributaria (2027--2033) tenderá a aumentar (D05).
+
+\textbf{Recomendación para la semana 5.} D07 (revisión 2) ya usa USD 19 mil como ACV de software base y la lista como caso alcista; queda modelar la expansión por workflows (de 1--5 iniciales a 3--20 en el año 3) como motor del ACV. Separar en el modelo los ingresos de suscripción, uso, implementación y retainers.
+
+% ============================================================
+\section{Go-to-market (D16)}
+% ============================================================
+
+\textbf{Cliente objetivo.} El ICP de D05 describe bien la base publicada: ajuste medio de 4.3 sobre 5, con seis de nueve casos en empresas de 250 personas o más \ev{H}. El criterio que más falla es la capacidad técnica del champion (cuatro de nueve casos sin ella), y son justamente esos clientes los que requieren especialistas. El ICP comercial real es más amplio que el técnico: incluye compradores que pagan para que Abstra construya. NOVVO, con unas 12 personas, queda fuera del ICP; CMM, una empresa industrial con alto volumen fiscal, amplía el ICP fuera de los sectores digitales.
+
+\textbf{Motor comercial.}
+\begin{itemize}
+\item \textbf{Venta consultiva.} Assessment sin precio público, conversación con especialistas y prueba de concepto \cite{abstra,abstra_impl}. Ciclo de venta supuesto de 3--6 meses (D07) \ev{H}.
+\item \textbf{Canales observables.} Desafíos de innovación corporativa (BeFly llegó por el Tourist Hub), partners de implementación (Onfly), firmas de auditoría como KPMG entre los testimonios y complementariedad con Qive, que CMM usa como fuente de documentos fiscales \cite{abstra_befly,abstra_onfly,abstra_home,abstra_cmm} \ev{D}. Qive aparece así como complemento en un caso y como amenaza en D06.
+\item \textbf{Land-and-expand.} Ocho de nueve casos publican expansión: Jusbrasil mapeó 23 casos de uso adicionales a los 9 iniciales, Stays pasó de un proceso a más de 20 y Medway llegó a finanzas después de usar Abstra en marketing y CRM. La expansión es el motor del ACV, pero sin cifras de NRR no se puede medir.
+\item \textbf{Retención.} Ninguno de los clientes de 2022 citados por TechCrunch (Accenture, Stone, Descomplica) aparece en el sitio actual \cite{tc}. Puede reflejar el giro hacia finanzas o churn de la base original; la retención de logos por cohorte es una pregunta prioritaria.
+\end{itemize}
+
+% ============================================================
+\section{Unit economics y capacidad de entrega}
+% ============================================================
+
+\begin{tabularx}{\textwidth}{@{}YR{2.1cm}R{2.1cm}R{2.1cm}@{}}
+\toprule\rowcolor{Pale}\textbf{Indicador}&\textbf{Bear}&\textbf{Base}&\textbf{Bull}\\\midrule
+Nuevos clientes por AE al año & 6 & 10 & 12\\
+CAC: AE + marketing + preventa (USD) & 21,290 & 13,890 & 12,040\\
+Utilidad bruta del año 1 por cliente (USD) & 689 & 17,700 & 50,793\\
+Payback del CAC (meses) & $>$120 & 9.4 & 2.8\\
+Churn anual de logos & 20\% & 10\% & 7\%\\
+LTV a 5 años, sin descuento (USD) & 10,435 & 71,550 & 206,751\\
+LTV / CAC & 0.5x & 5.2x & 17.2x\\\midrule
+Especialistas por USD 1 M de ingresos & 11.5 & 4.3 & 0.6\\
+Especialistas para el ARR estimado actual (USD 2.3 M) & 26 & 10 & 1\\
+Especialistas para el SOM limitado de 2031 (USD 3.65 M, base) & 42 & 16 & 2\\
+Especialistas para la escala VC (USD 62.5 M) & 716 & 271 & 40\\
+Ingresos por especialista (USD miles) & 87 & 231 & 1,557\\
+\bottomrule
+\end{tabularx}
+{\small\textit{Fuente:} \texttt{Customer\_ROI.xlsx}, hoja Unit\_Economics. AE con costo cargado de USD 74 mil, marketing de 50\% del costo comercial y medio mes-especialista de preventa por cliente ganado \ev{H}. Capacidad comercial y churn base de D07.}
+
+\textbf{Lectura.} En el caso base la adquisición es eficiente: el CAC se recupera en unos 9 meses y el LTV/CAC supera 5x. El límite está en la entrega. D07 restringe el SOM a USD 3.65 M en el caso base (USD 8.5 M a ACV de lista) por la capacidad de cinco AE y ocho especialistas; este análisis muestra que el cuello de botella es más estrecho de lo supuesto: aun ese SOM base exigiría unos 16 especialistas, el doble de los ocho de D07, y la escala VC unos 270. La estimación de 10 especialistas para el ARR actual es coherente con los 12 visibles en el sitio y con una plantilla de 18 personas, lo que sugiere que la mayor parte del equipo trabaja en entrega \ev{H}.
+
+\textbf{Qué debe financiar la ronda.} No principalmente vendedores, sino la conversión de servicios en producto: plantillas y conectores por proceso y por ERP, un builder con IA que permita al analista no técnico construir y un programa de habilitación que lleve a cada cliente del modo ``Abstra construye'' al modo ``el cliente construye''. Los indicadores de seguimiento son $k$ (participación de Abstra en la construcción), $m$ (meses-especialista por workflow) e ingresos por especialista.
+
+% ============================================================
+\section{Riesgos comerciales y su traducción financiera}
+% ============================================================
+
+\begin{tabularx}{\textwidth}{@{}L{3.4cm}YL{3.8cm}@{}}
+\toprule\rowcolor{Pale}\textbf{Riesgo}&\textbf{Descripción}&\textbf{Impacto financiero}\\\midrule
+Economía de servicios & El esfuerzo de especialistas no baja con la escala (Bear). & Margen bruto de 10--40\%; múltiplo de servicios.\\
+ACV de lista no sostenible & El valor laboral brasileño sostiene menos de la mitad del ACV de lista. & Incorporado: D07 revisión 2 usa USD 19 mil como base (SOM limitado de USD 3.65 M).\\
+Valor difícil de capturar & Horas liberadas que no se convierten en caja; casos de 8--100 h/mes. & Presión de precio y churn en renovaciones.\\
+Retención no observable & Clientes de 2022 ausentes; sin NRR público. & Incertidumbre sobre LTV; mayor tasa de descuento.\\
+Dependencia del cliente técnico & El autoservicio solo funciona con champions técnicos (2 de 8 casos). & Limita el escenario Bull al subsegmento técnico.\\
+Afirmaciones de marketing & ROI sin metodología (Jusbrasil, Stays). & Riesgo reputacional; due diligence con clientes.\\
+\bottomrule
+\end{tabularx}
+
+% ============================================================
+\section{Conclusión y siguientes pasos}
+% ============================================================
+
+Abstra crea valor medible y rápido (procesos en producción en 1--3 meses, reducciones de 60--99\% por ejecución) y tiene un motor de expansión visible dentro de cada cuenta. Pero captura ese valor con un modelo híbrido: el software tiene margen de SaaS y los servicios de construcción y sustentación, que la compañía vende como parte central de su oferta, diluyen el margen total a 55--60\% y atan los ingresos a la plantilla de especialistas. Con costos laborales brasileños, el ACV sostenible es de unos USD 19 mil, menos de la mitad del ACV de lista, y es el que D07 adopta ahora como base. La tesis de inversión pasa a depender de la conversión de servicios en producto (bajar $k$ y $m$), más que de la capacidad comercial.
+
+\textbf{Parámetros para el modelo financiero (semana 5):} ACV de software base de USD 19 mil (rango 14--23 mil) y expansión por workflows; ingresos separados en suscripción, uso, implementación y retainers; margen bruto de 58\% en el caso base con trayectoria hacia 80\% condicionada a $k$ y $m$; 4.3 especialistas por USD 1 M; CAC de USD 14 mil y churn de 10\%.
+
+\textbf{Preguntas prioritarias para la compañía:}
+\begin{enumerate}[label=\arabic*.]
+\item Ingresos de los últimos 12 meses por línea: suscripción, uso, implementación, mejora continua y sustentación; margen bruto de cada una.
+\item ACV y fee de implementación por cliente; lista de precios y descuentos habituales; número de clientes activos.
+\item Distribución de clientes por modalidad (Abstra construye, híbrido, cliente construye) y evolución de esa mezcla por cohorte.
+\item Meses-especialista por workflow, porcentaje de workflows construidos con plantillas y número de especialistas y partners.
+\item NRR, GRR y retención de logos por cohorte, incluidos los clientes de 2022.
+\item Metodología y datos del ROI de 220\% de Jusbrasil y del ``ROI en el primer mes'' de Stays; contacto con tres clientes de referencia.
+\end{enumerate}
+
+Los hallazgos alimentan el Financial Model y la valuación (semana 5), y la matriz de riesgos (semana 6).
+
+{\small\textit{Aviso:} documento académico-profesional basado en fuentes públicas e hipótesis del analista; no constituye una recomendación de inversión ni una oferta de valores.}
+
+\begin{thebibliography}{99}\small
+\bibitem{abstra} Abstra. Sitio corporativo, producto y casos comerciales. \url{https://abstra.io/}. Consulta: 12 de diciembre de 2026.
+\bibitem{abstra_home} Abstra. Página principal: testimonios, logos, integraciones y modalidades de construcción. \url{https://www.abstra.io/en}. Consulta: 14 de diciembre de 2026.
+\bibitem{abstra_impl} Abstra. \textit{Finance automation implementation with specialists}. \url{https://www.abstra.io/en/product/implementation-with-specialists}. Consulta: 14 de diciembre de 2026.
+\bibitem{abstra_compare} Abstra. \textit{Comparisons}. \url{https://www.abstra.io/en/product/comparisons}. Consulta: 14 de diciembre de 2026.
+\bibitem{abstra_stories} Abstra. \textit{Customer stories}. \url{https://www.abstra.io/en/customer-stories}. Consulta: 14 de diciembre de 2026.
+\bibitem{abstra_jusbrasil} Abstra. \textit{How Jusbrasil got 220\% automation ROI in a single month with Abstra}. \url{https://www.abstra.io/en/customer-stories/jusbrasil}. Consulta: 14 de diciembre de 2026.
+\bibitem{abstra_befly} Abstra. \textit{How BeFly sped up finance with automations built by business teams}. \url{https://www.abstra.io/en/customer-stories/befly}. Consulta: 14 de diciembre de 2026.
+\bibitem{abstra_clickbus} Abstra. \textit{How ClickBus reduced email volume in finance with chatbots}. \url{https://www.abstra.io/en/customer-stories/clickbus-financeiro}. Consulta: 14 de diciembre de 2026.
+\bibitem{abstra_stays} Abstra. \textit{How Stays saw ROI in the first month and expanded automation across multiple processes}. \url{https://www.abstra.io/en/customer-stories/stays}. Consulta: 14 de diciembre de 2026.
+\bibitem{abstra_mercos} Abstra. \textit{How Mercos cut 70\% of accounts payable work with invoice automation}. \url{https://www.abstra.io/en/customer-stories/mercos}. Consulta: 14 de diciembre de 2026.
+\bibitem{abstra_medway} Abstra. \textit{How Medway kept finance lean while its student base grew 50\% a year}. \url{https://www.abstra.io/en/customer-stories/medway}. Consulta: 14 de diciembre de 2026.
+\bibitem{abstra_cmm} Abstra. \textit{How CMM started capturing 98\% of tax documents}. \url{https://www.abstra.io/en/customer-stories/cmm}. Consulta: 14 de diciembre de 2026.
+\bibitem{abstra_onfly} Abstra. \textit{How Onfly started closing reconciliations in 20 minutes}. \url{https://www.abstra.io/en/customer-stories/onfly-conciliacao-automatica}. Consulta: 14 de diciembre de 2026.
+\bibitem{abstra_novvo} Abstra. \textit{How NOVVO enabled same-day delivery}. \url{https://www.abstra.io/en/customer-stories/novvo}. Consulta: 14 de diciembre de 2026.
+\bibitem{abstra_archive} Copia archivada de la página principal de Abstra (fecha no indicada): 700+ h/mes en Jusbrasil y logos anteriores. \url{https://scriptagc.wasmer.app/https_abstra_io}. Consulta: 14 de diciembre de 2026.
+\bibitem{g2_pricing} G2. \textit{Abstra Pricing}. \url{https://www.g2.com/products/abstra/pricing}. Consulta: 14 de diciembre de 2026.
+\bibitem{latka} GetLatka. \textit{Abstra.io revenue and employees} (estimaciones). \url{https://getlatka.com/companies/abstra.io}. Consulta: 12 de diciembre de 2026.
+\bibitem{yc} Y Combinator. Perfil de Abstra. \url{https://www.ycombinator.com/companies/abstra}. Consulta: 12 de diciembre de 2026.
+\bibitem{tc} TechCrunch. \textit{Brazil's Abstra lands Accenture as a customer and \$2.3M to help teams make apps with its no-code tool}. 3 de enero de 2022. \url{https://techcrunch.com/2022/01/03/brazils-abstra-lands-accenture-as-a-customer-and-2-3m-to-help-teams-make-apps-with-its-no-code-tool/}.
+\bibitem{blackline_fy25} BlackLine. \textit{Fourth Quarter and Full Year 2025 Financial Results}. \url{https://investors.blackline.com/news-releases/news-release-details/blackline-announces-fourth-quarter-and-full-year-2025-financial}.
+\bibitem{floqast_arr} FloQast. \textit{FloQast hits \$200 million ARR}. 20 de enero de 2026. \url{https://floqast.com/press-releases/floqast-hits-200-million-arr}.
+\bibitem{uipath_fy26} UiPath. \textit{Fourth Quarter and Full Year Fiscal 2026 Financial Results}. 11 de marzo de 2026. \url{https://ir.uipath.com/news/detail/431/}.
+\end{thebibliography}
+
+\end{document}
