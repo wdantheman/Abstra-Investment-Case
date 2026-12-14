@@ -1,0 +1,463 @@
+{
+ "E0_costo_replicacion_competidor_usd": {
+  "P10": 85797.24217745,
+  "P50": 133245.25265259793,
+  "P90": 193264.1502352786
+ },
+ "meta": {
+  "fecha_corte": "2026-12-14",
+  "semilla": 2026,
+  "iteraciones_mc": 20000,
+  "sroie_commit": "27be4271b251c256f695acbade9a801bffe85994",
+  "abstra_wheel": "abstra-3.34.15-py3-none-any.whl"
+ },
+ "A_sroie_rules_MEDIDO": {
+  "n_dev": 313,
+  "n_test": 313,
+  "exactitud_media_por_campo_test": 0.7332268370607029,
+  "por_campo": [
+   {
+    "campo": "Emisor",
+    "dev": 0.8626198083067093,
+    "test": 0.8722044728434505,
+    "ic95_lo": 0.8338658146964856,
+    "ic95_hi": 0.9073482428115016
+   },
+   {
+    "campo": "Fecha",
+    "dev": 0.8722044728434505,
+    "test": 0.8913738019169329,
+    "ic95_lo": 0.8562300319488818,
+    "ic95_hi": 0.9233226837060703
+   },
+   {
+    "campo": "Dirección",
+    "dev": 0.4952076677316294,
+    "test": 0.5175718849840255,
+    "ic95_lo": 0.46325878594249204,
+    "ic95_hi": 0.5750798722044729
+   },
+   {
+    "campo": "Total",
+    "dev": 0.6869009584664537,
+    "test": 0.6517571884984026,
+    "ic95_lo": 0.597444089456869,
+    "ic95_hi": 0.7028753993610224
+   },
+   {
+    "campo": "Documento (4 campos)",
+    "dev": 0.3003194888178914,
+    "test": 0.28115015974440893,
+    "ic95_lo": 0.23322683706070288,
+    "ic95_hi": 0.33226837060702874
+   },
+   {
+    "campo": "Dirección (aprox.)",
+    "dev": 0.6357827476038339,
+    "test": 0.6198083067092651,
+    "ic95_lo": 0.5654952076677316,
+    "ic95_hi": 0.6741214057507987
+   },
+   {
+    "campo": "Emisor (aprox.)",
+    "dev": 0.8753993610223643,
+    "test": 0.8977635782747604,
+    "ic95_lo": 0.8626198083067093,
+    "ic95_hi": 0.9297124600638977
+   },
+   {
+    "campo": "Documento (aprox.)",
+    "dev": 0.34824281150159747,
+    "test": 0.33226837060702874,
+    "ic95_lo": 0.28115015974440893,
+    "ic95_hi": 0.38338658146964855
+   }
+  ]
+ },
+ "B_sdk_abstra_MEDIDO": {
+  "paquete": "abstra 3.34.15",
+  "licencia": "MIT",
+  "archivos_py": 511,
+  "lineas_python": 96928,
+  "archivos_de_prueba": 144,
+  "dependencias_directas": 33,
+  "funciones_ia_sdk": [
+   "AIRefusalError",
+   "Question",
+   "classify",
+   "extract_text",
+   "parse_bank_statement",
+   "parse_boleto",
+   "parse_invoice",
+   "parse_nfe",
+   "parse_nfse",
+   "parse_oficios",
+   "parse_us_driver_license",
+   "parse_us_passport",
+   "prompt"
+  ],
+  "endpoints_ia_en_la_nube": [
+   "/agents",
+   "/ai-v2/decide",
+   "/ai-v2/extract-text",
+   "/ai-v2/parse-document/{model}",
+   "/ai-v2/prompt",
+   "/captcha/solve",
+   "/captcha/turnstile"
+  ],
+  "parsers_documentales_y_campos": {
+   "BankStatement": 10,
+   "Boleto": 15,
+   "Invoice": 35,
+   "Nfe": 72,
+   "Nfse": 22,
+   "Oficios": 20,
+   "UsDriverLicense": 7,
+   "UsPassport": 8
+  },
+  "imports_de_sdks_llm_en_el_cliente": []
+ },
+ "C_publicados_PUBLICADO": [
+  {
+   "benchmark": "SROIE",
+   "tarea": "Extracción de campos de recibos",
+   "sistema": "LayoutLMv3-base (fine-tuned)",
+   "tipo": "Modelo especializado",
+   "métrica": "F1 entidad",
+   "valor": 96.89,
+   "fuente": "sail2025",
+   "ev": "D"
+  },
+  {
+   "benchmark": "SROIE",
+   "tarea": "Extracción de campos de recibos",
+   "sistema": "GPT-4o + SAIL (in-context, sin entrenamiento)",
+   "tipo": "LLM comercial",
+   "métrica": "F1 entidad",
+   "valor": 98.18,
+   "fuente": "sail2025",
+   "ev": "D"
+  },
+  {
+   "benchmark": "SROIE",
+   "tarea": "Extracción de campos de recibos",
+   "sistema": "GPT-3.5 + ICL estándar",
+   "tipo": "LLM comercial",
+   "métrica": "F1 entidad",
+   "valor": 82.11,
+   "fuente": "sail2025",
+   "ev": "D"
+  },
+  {
+   "benchmark": "SROIE",
+   "tarea": "Extracción de campos de recibos",
+   "sistema": "Gemini 2.5 Pro (imagen nativa)",
+   "tipo": "LLM comercial",
+   "métrica": "Exactitud por campo",
+   "valor": 87.46,
+   "fuente": "berghaus2025",
+   "ev": "D"
+  },
+  {
+   "benchmark": "SROIE",
+   "tarea": "Extracción de campos de recibos",
+   "sistema": "GPT-5-mini (imagen nativa)",
+   "tipo": "LLM comercial",
+   "métrica": "Exactitud por campo",
+   "valor": 53.92,
+   "fuente": "berghaus2025",
+   "ev": "D"
+  },
+  {
+   "benchmark": "Facturas escaneadas (inv-cdip)",
+   "tarea": "Extracción de campos de facturas",
+   "sistema": "Gemini 2.5 Pro (imagen nativa)",
+   "tipo": "LLM comercial",
+   "métrica": "Exactitud por campo",
+   "valor": 92.71,
+   "fuente": "berghaus2025",
+   "ev": "D"
+  },
+  {
+   "benchmark": "Facturas escaneadas (inv-cdip)",
+   "tarea": "Extracción de campos de facturas",
+   "sistema": "GPT-5-chat (imagen nativa)",
+   "tipo": "LLM comercial",
+   "métrica": "Exactitud por campo",
+   "valor": 88.01,
+   "fuente": "berghaus2025",
+   "ev": "D"
+  },
+  {
+   "benchmark": "CORD",
+   "tarea": "Extracción de campos de recibos",
+   "sistema": "LayoutLMv3-large (fine-tuned)",
+   "tipo": "Modelo especializado",
+   "métrica": "F1 entidad",
+   "valor": 97.46,
+   "fuente": "layoutlmv3",
+   "ev": "D"
+  },
+  {
+   "benchmark": "CORD",
+   "tarea": "Extracción de campos de recibos",
+   "sistema": "GPT-4o + SAIL (in-context)",
+   "tipo": "LLM comercial",
+   "métrica": "F1 entidad",
+   "valor": 96.41,
+   "fuente": "sail2025",
+   "ev": "D"
+  },
+  {
+   "benchmark": "FUNSD",
+   "tarea": "Entidades en formularios",
+   "sistema": "LayoutLMv3-large (fine-tuned)",
+   "tipo": "Modelo especializado",
+   "métrica": "F1 entidad",
+   "valor": 92.08,
+   "fuente": "layoutlmv3",
+   "ev": "D"
+  },
+  {
+   "benchmark": "FUNSD",
+   "tarea": "Entidades en formularios",
+   "sistema": "GPT-4o + SAIL (in-context)",
+   "tipo": "LLM comercial",
+   "métrica": "F1 entidad",
+   "valor": 84.67,
+   "fuente": "sail2025",
+   "ev": "D"
+  },
+  {
+   "benchmark": "RVL-CDIP",
+   "tarea": "Clasificación de documentos (16 clases)",
+   "sistema": "LayoutLMv3-large (fine-tuned)",
+   "tipo": "Modelo especializado",
+   "métrica": "Exactitud",
+   "valor": 95.93,
+   "fuente": "layoutlmv3",
+   "ev": "D"
+  },
+  {
+   "benchmark": "DocVQA",
+   "tarea": "Preguntas sobre documentos",
+   "sistema": "LayoutLMv3-large (fine-tuned)",
+   "tipo": "Modelo especializado",
+   "métrica": "ANLS",
+   "valor": 83.37,
+   "fuente": "layoutlmv3",
+   "ev": "D"
+  },
+  {
+   "benchmark": "DocVQA",
+   "tarea": "Preguntas sobre documentos",
+   "sistema": "GPT-4V Turbo + OCR (zero-shot)",
+   "tipo": "LLM comercial",
+   "métrica": "ANLS",
+   "valor": 87.4,
+   "fuente": "borchmann2024",
+   "ev": "D"
+  },
+  {
+   "benchmark": "DocVQA",
+   "tarea": "Preguntas sobre documentos",
+   "sistema": "Claude 3.5 Sonnet (autorreportado)",
+   "tipo": "LLM comercial",
+   "métrica": "ANLS",
+   "valor": 95.2,
+   "fuente": "benchlm_docvqa",
+   "ev": "S"
+  },
+  {
+   "benchmark": "DocVQA",
+   "tarea": "Preguntas sobre documentos",
+   "sistema": "Desempeño humano",
+   "tipo": "Referencia",
+   "métrica": "ANLS",
+   "valor": 98.1,
+   "fuente": "borchmann2024",
+   "ev": "D"
+  },
+  {
+   "benchmark": "FinanceBench",
+   "tarea": "Preguntas sobre reportes financieros",
+   "sistema": "GPT-4-Turbo, vector store compartido",
+   "tipo": "LLM comercial",
+   "métrica": "% correctas",
+   "valor": 19.0,
+   "fuente": "financebench",
+   "ev": "D"
+  },
+  {
+   "benchmark": "FinanceBench",
+   "tarea": "Preguntas sobre reportes financieros",
+   "sistema": "GPT-4-Turbo, contexto largo",
+   "tipo": "LLM comercial",
+   "métrica": "% correctas",
+   "valor": 79.0,
+   "fuente": "financebench",
+   "ev": "D"
+  },
+  {
+   "benchmark": "FinanceBench",
+   "tarea": "Preguntas sobre reportes financieros",
+   "sistema": "GPT-4-Turbo, oracle (página correcta)",
+   "tipo": "LLM comercial",
+   "métrica": "% correctas",
+   "valor": 85.0,
+   "fuente": "financebench",
+   "ev": "D"
+  }
+ ],
+ "D_costo_por_1000_docs_EXTRAPOLADO": {
+  "LLM Claude Haiku 5.5": {
+   "P10": 0.4592636683314478,
+   "P50": 0.6185090745085418,
+   "P90": 0.8169855515998808
+  },
+  "LLM Claude Sonnet 5.5": {
+   "P10": 9.185273366628955,
+   "P50": 12.370181490170836,
+   "P90": 16.33971103199762
+  },
+  "LLM Claude Opus 5.5": {
+   "P10": 18.37054673325791,
+   "P50": 24.740362980341672,
+   "P90": 32.67942206399524
+  },
+  "Manual": {
+   "P10": 489.92205283769835,
+   "P50": 754.4956625357543,
+   "P90": 1113.303386449656
+  }
+ },
+ "D_stp_EXTRAPOLADO": [
+  {
+   "opción": "Reglas Python",
+   "métrica": "STP (procesamiento directo)",
+   "P10": 0.5974619252607936,
+   "P50": 0.7129240200308504,
+   "P90": 0.8270853877668758
+  },
+  {
+   "opción": "Reglas Python",
+   "métrica": "Revisión humana",
+   "P10": 0.11669948102296104,
+   "P50": 0.19438978732923234,
+   "P90": 0.2793653302508284
+  },
+  {
+   "opción": "Reglas Python",
+   "métrica": "Errores no detectados por 10,000 docs",
+   "P10": 502.1441761717154,
+   "P50": 872.8192113097765,
+   "P90": 1398.5196909716153
+  },
+  {
+   "opción": "Python + LLM comercial (interno)",
+   "métrica": "STP (procesamiento directo)",
+   "P10": 0.712122555734618,
+   "P50": 0.8358793099141331,
+   "P90": 0.9184447818380423
+  },
+  {
+   "opción": "Python + LLM comercial (interno)",
+   "métrica": "Revisión humana",
+   "P10": 0.05503080149090684,
+   "P50": 0.11126193733949502,
+   "P90": 0.19829494129628084
+  },
+  {
+   "opción": "Python + LLM comercial (interno)",
+   "métrica": "Errores no detectados por 10,000 docs",
+   "P10": 236.5099709565385,
+   "P50": 504.62120668349826,
+   "P90": 956.188368700237
+  },
+  {
+   "opción": "Plataforma con parsers propios (tipo Abstra)",
+   "métrica": "STP (procesamiento directo)",
+   "P10": 0.7364428587419508,
+   "P50": 0.8604492516371931,
+   "P90": 0.9436979367266591
+  },
+  {
+   "opción": "Plataforma con parsers propios (tipo Abstra)",
+   "métrica": "Revisión humana",
+   "P10": 0.037812632406902816,
+   "P50": 0.0942939230199439,
+   "P90": 0.18153220508879336
+  },
+  {
+   "opción": "Plataforma con parsers propios (tipo Abstra)",
+   "métrica": "Errores no detectados por 10,000 docs",
+   "P10": 163.7383384444662,
+   "P50": 426.2859615298711,
+   "P90": 866.8477821172498
+  }
+ ],
+ "E_replicacion_EXTRAPOLADO": {
+  "nucleo_completo_meses_ing": {
+   "P10": 16.528423701135956,
+   "P50": 24.082739980106393,
+   "P90": 32.36546191898298
+  },
+  "mvp_meses_ing": {
+   "P10": 8.955967911627432,
+   "P50": 13.302823526087197,
+   "P90": 18.529945889296023
+  },
+  "costo_mes_ingeniero_usd": {
+   "P10": 4344.851504661344,
+   "P50": 5580.5202706639275,
+   "P90": 7035.343003013619
+  },
+  "ttv_build_meses": {
+   "P10": 4.485322637209143,
+   "P50": 5.934274508695732,
+   "P90": 7.676648629765341
+  },
+  "ttv_buy_meses": {
+   "P10": 1.4993594666541,
+   "P50": 2.120046972770475,
+   "P90": 2.8881314941230873
+  },
+  "build_vs_buy": [
+   {
+    "segmento": "100–249 personas",
+    "ACV base (USD)": 24000,
+    "workflows": 5,
+    "TCO build P50 (USD mil)": 301.2621252645703,
+    "TCO buy P50 (USD mil)": 103.98487192601036,
+    "build / buy P50": 2.9121691058605244,
+    "P(build más barato)": 0.0
+   },
+   {
+    "segmento": "250–499 personas",
+    "ACV base (USD)": 48000,
+    "workflows": 10,
+    "TCO build P50 (USD mil)": 362.64572728483495,
+    "TCO buy P50 (USD mil)": 207.50161430036067,
+    "build / buy P50": 1.7634477589268251,
+    "P(build más barato)": 0.01695
+   },
+   {
+    "segmento": "500 o más personas",
+    "ACV base (USD)": 90000,
+    "workflows": 20,
+    "TCO build P50 (USD mil)": 488.0300019316359,
+    "TCO buy P50 (USD mil)": 393.5277429192796,
+    "build / buy P50": 1.2461056170720783,
+    "P(build más barato)": 0.20315
+   }
+  ],
+  "sensibilidad_spearman_250_499": {
+   "Tipo de cambio": -0.10664291025710725,
+   "ACV de la plataforma": -0.22622455281456136,
+   "Costo mensual del ingeniero": 0.5442058794120146,
+   "Esfuerzo de workflows": 0.6970863411912158,
+   "Productividad del equipo (factor)": 0.6986935372267338,
+   "Esfuerzo del núcleo (meses-ingeniero)": 0.7233597115268992
+  }
+ }
+}
