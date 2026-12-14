@@ -1,0 +1,20 @@
+benchmark,tarea,sistema,tipo,métrica,valor,fuente,ev
+SROIE,Extracción de campos de recibos,LayoutLMv3-base (fine-tuned),Modelo especializado,F1 entidad,96.89,sail2025,D
+SROIE,Extracción de campos de recibos,"GPT-4o + SAIL (in-context, sin entrenamiento)",LLM comercial,F1 entidad,98.18,sail2025,D
+SROIE,Extracción de campos de recibos,GPT-3.5 + ICL estándar,LLM comercial,F1 entidad,82.11,sail2025,D
+SROIE,Extracción de campos de recibos,Gemini 2.5 Pro (imagen nativa),LLM comercial,Exactitud por campo,87.46,berghaus2025,D
+SROIE,Extracción de campos de recibos,GPT-5-mini (imagen nativa),LLM comercial,Exactitud por campo,53.92,berghaus2025,D
+Facturas escaneadas (inv-cdip),Extracción de campos de facturas,Gemini 2.5 Pro (imagen nativa),LLM comercial,Exactitud por campo,92.71,berghaus2025,D
+Facturas escaneadas (inv-cdip),Extracción de campos de facturas,GPT-5-chat (imagen nativa),LLM comercial,Exactitud por campo,88.01,berghaus2025,D
+CORD,Extracción de campos de recibos,LayoutLMv3-large (fine-tuned),Modelo especializado,F1 entidad,97.46,layoutlmv3,D
+CORD,Extracción de campos de recibos,GPT-4o + SAIL (in-context),LLM comercial,F1 entidad,96.41,sail2025,D
+FUNSD,Entidades en formularios,LayoutLMv3-large (fine-tuned),Modelo especializado,F1 entidad,92.08,layoutlmv3,D
+FUNSD,Entidades en formularios,GPT-4o + SAIL (in-context),LLM comercial,F1 entidad,84.67,sail2025,D
+RVL-CDIP,Clasificación de documentos (16 clases),LayoutLMv3-large (fine-tuned),Modelo especializado,Exactitud,95.93,layoutlmv3,D
+DocVQA,Preguntas sobre documentos,LayoutLMv3-large (fine-tuned),Modelo especializado,ANLS,83.37,layoutlmv3,D
+DocVQA,Preguntas sobre documentos,GPT-4V Turbo + OCR (zero-shot),LLM comercial,ANLS,87.4,borchmann2024,D
+DocVQA,Preguntas sobre documentos,Claude 3.5 Sonnet (autorreportado),LLM comercial,ANLS,95.2,benchlm_docvqa,S
+DocVQA,Preguntas sobre documentos,Desempeño humano,Referencia,ANLS,98.1,borchmann2024,D
+FinanceBench,Preguntas sobre reportes financieros,"GPT-4-Turbo, vector store compartido",LLM comercial,% correctas,19.0,financebench,D
+FinanceBench,Preguntas sobre reportes financieros,"GPT-4-Turbo, contexto largo",LLM comercial,% correctas,79.0,financebench,D
+FinanceBench,Preguntas sobre reportes financieros,"GPT-4-Turbo, oracle (página correcta)",LLM comercial,% correctas,85.0,financebench,D

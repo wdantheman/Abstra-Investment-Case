@@ -1,0 +1,338 @@
+\documentclass[10pt,a4paper]{article}
+
+% D09 -- Technical Due Diligence Report (resume D11 -- Technology Benchmark)
+% Ubicación: 03_Technical_Due_Diligence/Technical_Report.tex
+% Compilador: pdfLaTeX (dos pasadas).
+% Cifras: Benchmark.ipynb (D11) -> results/benchmark_results.json, ejecutado el 14-dic-2026 (semilla 2026).
+% Esta versión usa datasets públicos equivalentes; el refinado de datos y el prototipo D10 quedan para una etapa posterior.
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,margin=2.1cm]{geometry}
+\usepackage[compact]{titlesec}
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+\usepackage[table]{xcolor}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{fancyhdr}
+\usepackage{xurl}
+\usepackage{hyperref}
+\definecolor{Navy}{HTML}{24435D}
+\definecolor{Slate}{HTML}{527A9B}
+\definecolor{Pale}{HTML}{EDF3F7}
+\definecolor{Mist}{HTML}{C9D7E3}
+\definecolor{Ink}{HTML}{28313A}
+\definecolor{Alert}{HTML}{B5484A}
+\hypersetup{colorlinks=true,linkcolor=Navy,urlcolor=Slate,citecolor=Navy,pdftitle={Abstra -- Technical Due Diligence Report}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\headheight}{14pt}
+\renewcommand{\arraystretch}{1.12}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textsc{Abstra | Investment Research}}
+\rhead{\small\textsc{D09 -- Technical Due Diligence}}
+\cfoot{\small\thepage}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+% Etiquetas de calidad de evidencia
+\newcommand{\ev}[1]{\textsf{\footnotesize\textbf{[#1]}}}
+% Etiquetas de origen del resultado (Benchmark.ipynb)
+\newcommand{\org}[1]{\textsf{\scriptsize\textbf{#1}}}
+\tikzset{
+  layer/.style={draw=Slate,fill=Pale,rounded corners=3pt,align=center,text width=6.4cm,minimum height=0.8cm,inner sep=3pt,font=\small},
+  open/.style={layer,fill=white,draw=Slate,dashed},
+  closed/.style={layer,fill=Navy,draw=Navy,text=white},
+  arr/.style={-{Latex[length=2mm]},draw=Navy,semithick}}
+
+\begin{document}
+
+% ------------------------------------------------------------
+% Encabezado
+% ------------------------------------------------------------
+{\color{Slate}\small\textsc{Venture Capital | Investment Analyst \quad·\quad Entregables D09 y D11 \quad·\quad Semana 3}}\par
+\vspace{0.15cm}
+{\color{Navy}\rule{\textwidth}{1.2pt}}\par
+\vspace{0.1cm}
+{\LARGE\bfseries\color{Navy} Abstra --- Technical Due Diligence Report}\par
+\vspace{0.1cm}
+{\large Producto, tecnología e IA: ¿existe una ventaja tecnológica defendible?}\par
+\vspace{0.2cm}
+
+\begin{tabularx}{\textwidth}{@{}lY@{}}
+\textbf{Fecha de corte} & 14 de diciembre de 2026.\\
+\textbf{Alcance} & Arquitectura observable del producto, benchmark de extracción documental, costo y calidad de un pipeline financiero con IA, costo de replicación (build vs.\ buy) y riesgos tecnológicos.\\
+\textbf{Modelo de soporte} & \texttt{Benchmark.ipynb} (D11). Todas las cifras del benchmark provienen de ese notebook y de \texttt{results/benchmark\_results.json}.\\
+\textbf{Fuentes} & Públicas: dataset SROIE, paquete \texttt{abstra} en PyPI, documentación y repositorios de la compañía, papers y fichas técnicas. Sin acceso a la compañía ni a su código privado.\\
+\end{tabularx}
+
+\smallskip
+{\small\textbf{Clasificación de la evidencia.}
+\ev{D} dato oficial o fuente primaria;
+\ev{S} fuente secundaria;
+\ev{E} estimación de terceros, no verificada;
+\ev{H} hipótesis del analista.
+\textbf{Origen del resultado:} \org{MEDIDO} ejecutado en D11 sobre datos públicos; \org{PUBLICADO} cifra de una fuente citada; \org{EXTRAPOLADO} simulación con supuestos declarados.}
+
+\smallskip
+\fcolorbox{Alert}{white}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{\small
+\textbf{Alcance de esta versión: datos públicos equivalentes, refinado y prototipo diferidos.}
+El experimento del Master Plan (conciliación de facturas, movimientos bancarios y registros contables con datos sintéticos) requiere un dataset de documentos brasileños con resultados esperados conocidos. Esta versión lo sustituye por \textbf{datasets públicos equivalentes} (SROIE medido; CORD, FUNSD, RVL-CDIP, DocVQA y FinanceBench según resultados publicados) y por \textbf{extrapolaciones declaradas como tales}, con intervalos bootstrap y Monte Carlo.
+\textbf{El refinado de esos datos} (documentos brasileños reales, etiquetado propio y dataset sintético de conciliación) \textbf{queda para una etapa posterior}, y \textbf{por la misma razón se procede sin el Financial Automation Prototype (D10)}. Los hallazgos son preliminares; la sección~\ref{sec:alcance} detalla qué se midió y qué falta.}}
+
+% ============================================================
+\section{Resumen ejecutivo}
+% ============================================================
+
+La tecnología de Abstra no constituye, por sí sola, una ventaja defendible. Su motor de workflows es código abierto (licencia MIT), la extracción de documentos con IA está al alcance de cualquier equipo que use modelos comerciales, y el costo de inferencia es marginal. La defensa posible está en otra capa: contenido fiscal brasileño empaquetado, conectores, operación gestionada y conocimiento de implementación. Esa capa es real pero imitable, y su valor depende de la velocidad comercial que se analizará en la semana 4.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}YR{4.4cm}L{1.9cm}@{}}
+\toprule\rowcolor{Pale}\textbf{Indicador clave}&\textbf{Valor (P50 o media)}&\textbf{Origen}\\\midrule
+Exactitud por campo de reglas Python en SROIE (set de prueba, $n=313$) & 73.3\% & \org{MEDIDO}\\
+Recibos con los 4 campos correctos usando reglas Python & 28.1\% (IC 23--33\%) & \org{MEDIDO}\\
+F1 de un LLM comercial con ejemplos seleccionados en SROIE & 98.2\% & \org{PUBLICADO}\\
+Licencia del SDK de Abstra (motor de workflows) & MIT, $\sim$97 mil líneas & \org{MEDIDO}\\
+Costo de extraer 1,000 documentos con LLM / manualmente & USD 0.6--25 / USD 754 & \org{EXTRAPOLADO}\\
+Costo para un competidor de replicar el producto & USD 133 mil (24 meses-ingeniero) & \org{EXTRAPOLADO}\\
+TCO a 3 años, build / buy, cliente de 250--499 personas & 1.8x & \org{EXTRAPOLADO}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{Respuesta preliminar a la pregunta de defensa: ¿qué impediría que un equipo de ingenieros, con Python y modelos de IA comerciales, replicara la propuesta de valor de Abstra?}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item \textbf{Ninguna barrera técnica lo impide.} El núcleo es Python de código abierto y la IA documental de los LLM comerciales iguala o supera a los modelos especializados en benchmarks públicos. Un competidor financiado replica el producto con unos 24 meses-ingeniero (P10--P90: 17--32), del orden de USD 85--195 mil en Brasil.
+\item \textbf{Lo que frena la réplica es económico, no tecnológico.} Para un \emph{cliente} individual, construir y mantener la plataforma cuesta 1.2--2.9 veces más que comprarla en tres años, según su tamaño, y tarda unos 6 meses en dar el primer resultado frente a 2. Esa barrera se debilita en clientes grandes (probabilidad de 20\% de que construir sea más barato con 500 personas o más) y a medida que los agentes de código abaratan el desarrollo.
+\item \textbf{La defensa posible es contenido y operación, no código:} parsers fiscales brasileños (NF-e con 72 campos, NFS-e, boletos, extractos), conectores bancarios y de ERP, operación gestionada con auditoría, y plantillas reutilizables entre clientes. Es imitable por Qive, Simetrik o n8n si invierten en Brasil. La tesis debe apoyarse en la ejecución comercial y en la acumulación de ese contenido, no en un moat tecnológico.
+\end{enumerate}
+
+% ============================================================
+\section{Alcance de esta etapa: qué se midió y qué queda pendiente}\label{sec:alcance}
+% ============================================================
+
+\begin{tabularx}{\textwidth}{@{}L{4.3cm}YL{2.2cm}@{}}
+\toprule\rowcolor{Pale}\textbf{Componente del plan}&\textbf{Tratamiento en esta versión}&\textbf{Estado}\\\midrule
+Dataset sintético de conciliación (facturas, bancos, contabilidad) & Sustituido por SROIE (recibos escaneados, ICDAR 2019) para la extracción y por un Monte Carlo para el pipeline. & Diferido\\
+Refinado de datos brasileños (NF-e, NFS-e, boletos, OFX/CNAB) & No realizado. Los supuestos sobre documentos brasileños están marcados \ev{H}. & Etapa posterior\\
+D10 Financial Automation Prototype & No construido: sin dataset refinado no puede medirse en condiciones comparables. & Diferido\\
+Implementación en Python convencional & Medida en SROIE (reglas sin IA). & \org{MEDIDO}\\
+Implementación con LLM comercial & Resultados publicados; no se ejecutaron APIs para no incorporar credenciales al repositorio. & \org{PUBLICADO}\\
+Abstra & Sin acceso al producto: análisis estático del SDK público; sus resultados de calidad quedan \textbf{no medidos}. & Parcial\\
+n8n u otra alternativa & No evaluada en esta etapa. & Diferido\\
+\bottomrule
+\end{tabularx}
+
+Las carpetas \texttt{prototype/} y \texttt{synthetic\_data/} del repositorio quedan reservadas para esa etapa. El notebook es reproducible: descarga SROIE y la rueda pública de \texttt{abstra} si no están en caché, fija la semilla y exporta todos los resultados.
+
+% ============================================================
+\section{Arquitectura observable del producto}
+% ============================================================
+
+El paquete \texttt{abstra} 3.34.15 de PyPI \cite{pypi_abstra} es el cliente y motor local de la plataforma. Su análisis estático (sin ejecutarlo) permite separar lo abierto de lo propietario \org{MEDIDO}:
+
+\begin{center}
+\begin{tikzpicture}[node distance=2.5mm]
+\node[open] (a) {\textbf{Motor de workflows (MIT)}\\{\scriptsize formularios, hooks, jobs, tablas, editor local, agentes}};
+\node[open,below=of a] (b) {\textbf{Interfaces del SDK (MIT)}\\{\scriptsize \texttt{abstra.ai}, \texttt{abstra.connectors}, \texttt{abstra.tables}}};
+\node[closed,below=of b] (c) {\textbf{Abstra Cloud API (propietaria)}\\{\scriptsize \texttt{/ai-v2/prompt}, \texttt{/parse-document}, \texttt{/agents}, conectores}};
+\node[closed,below=of c] (d) {\textbf{Modelos de IA de terceros}\\{\scriptsize proveedor no observable desde el cliente}};
+\draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d);
+\node[right=6mm of a,text width=5.6cm,font=\small,align=left] {511 archivos Python, 96,928 líneas, 144 archivos de prueba, 33 dependencias directas.};
+\node[right=6mm of c,text width=5.6cm,font=\small,align=left] {Parsers expuestos: NF-e (72 campos), factura (35), NFS-e (22), oficios (20), boleto (15), extracto bancario (10), y dos documentos de EE.\,UU.};
+\end{tikzpicture}
+\end{center}
+{\small\textit{Figura 1.} Capas observadas en el SDK. Línea punteada: código abierto; relleno oscuro: servicios en la nube de Abstra. Fuente: \texttt{Benchmark.ipynb}, sección 3.}
+
+Tres hallazgos:
+\begin{itemize}
+\item \textbf{El código del motor no es un activo exclusivo.} Al estar bajo licencia MIT, cualquier tercero puede usarlo, modificarlo o bifurcarlo. Esto favorece la adopción por desarrolladores, pero elimina el código como fuente de moat \ev{D}.
+\item \textbf{La IA vive en la nube de Abstra.} Las funciones \texttt{prompt}, \texttt{classify}, \texttt{extract\_text}, \texttt{run\_agent} y los parsers llaman a la API de la compañía; el paquete no importa SDKs de OpenAI, Anthropic ni Google. El modelo subyacente, su costo y su dependencia de un proveedor no son observables \ev{D}.
+\item \textbf{El contenido empaquetado es brasileño.} Los parsers de NF-e, NFS-e, boleto y extracto, junto con 43 repositorios públicos con plantillas (p.\,ej.\ Nota Carioca) y un servidor MCP para agentes \cite{github,docs}, son la parte diferencial del producto. El SDK también expone endpoints de resolución de captcha, un punto para la due diligence legal (semana 6) \ev{D}.
+\end{itemize}
+
+% ============================================================
+\section{Benchmark tecnológico (D11)}
+% ============================================================
+
+\subsection{Experimento A: Python convencional en SROIE \org{MEDIDO}}
+
+SROIE contiene recibos escaneados con cuatro campos etiquetados: emisor, fecha, dirección y total \cite{sroie_icdar}. Se usó la copia corregida del repositorio \texttt{zzzDavid/ICDAR-2019-SROIE} (626 recibos con transcripción por línea) \cite{sroie_repo}. Las reglas (expresiones regulares y heurísticas de posición, sin IA) se escribieron sobre 313 recibos de desarrollo y se evaluaron una sola vez sobre 313 recibos reservados. La transcripción es manual, por lo que el resultado es una \emph{cota superior} para reglas con OCR real.
+
+\begin{center}
+\begin{minipage}{0.47\textwidth}
+\small
+\begin{tabularx}{\textwidth}{@{}YR{1.1cm}R{1.9cm}@{}}
+\toprule\rowcolor{Pale}\textbf{Campo}&\textbf{Test}&\textbf{IC 95\%}\\\midrule
+Emisor & 87.2\% & 83.4--90.7\\
+Fecha & 89.1\% & 85.6--92.3\\
+Dirección & 51.8\% & 46.3--57.5\\
+\quad aproximada ($\geq$0.90) & 62.0\% & 56.5--67.4\\
+Total & 65.2\% & 59.7--70.3\\\midrule
+\textbf{Documento (4 campos)} & \textbf{28.1\%} & 23.3--33.2\\
+\bottomrule
+\end{tabularx}
+\end{minipage}\hfill
+\begin{minipage}{0.5\textwidth}
+\begin{tikzpicture}
+\begin{axis}[xbar, width=\textwidth, height=4.6cm, xmin=0, xmax=100, bar width=7pt,
+  symbolic y coords={Documento,Total,Dirección,Fecha,Emisor}, ytick=data,
+  tick label style={font=\scriptsize}, xlabel={\scriptsize Exactitud (\%), IC 95\% bootstrap},
+  axis lines*=left, xmajorgrids, grid style={draw=Pale}, enlarge y limits=0.15]
+\addplot[fill=Slate,draw=none,error bars/.cd,x dir=both,x explicit,error bar style={Ink}]
+ coordinates {(87.2,Emisor) +- (3.7,3.7) (89.1,Fecha) +- (3.4,3.4) (51.8,Dirección) +- (5.6,5.6) (65.2,Total) +- (5.5,5.5) (28.1,Documento) +- (4.9,4.9)};
+\draw[Alert,dashed,semithick] (axis cs:98.18,Documento) -- (axis cs:98.18,Emisor);
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\end{center}
+{\small\textit{Figura 2.} Exactitud de las reglas en el set de prueba. Línea roja: F1 publicado de GPT-4o con ejemplos seleccionados (98.2\%) \cite{sail2025}; las métricas no son idénticas. Fuente: \texttt{Benchmark.ipynb}, sección 2.}
+
+Las reglas funcionan en campos con formato fijo y fallan en los que dependen del diseño del documento. Solo uno de cada cuatro recibos sale completo, por lo que tres de cada cuatro requerirían revisión humana. Este es el escenario que Abstra y cualquier competidor dejan atrás con IA.
+
+\subsection{Resultados publicados \org{PUBLICADO}}
+
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}L{2.2cm}YL{2.0cm}R{2.2cm}L{0.9cm}@{}}
+\toprule\rowcolor{Pale}\textbf{Benchmark}&\textbf{Sistema}&\textbf{Métrica}&\textbf{Valor}&\textbf{Ev.}\\\midrule
+SROIE & LayoutLMv3-base, entrenado con el dataset \cite{sail2025} & F1 entidad & 96.9 & \ev{D}\\
+SROIE & GPT-4o con ejemplos seleccionados (SAIL), sin entrenamiento \cite{sail2025} & F1 entidad & 98.2 & \ev{D}\\
+SROIE & Gemini 2.5 Pro / GPT-5-mini, imagen nativa \cite{berghaus2025} & Exactitud por campo & 87.5 / 53.9 & \ev{D}\\
+Facturas escaneadas & Gemini 2.5 Pro / GPT-5-chat, imagen nativa \cite{berghaus2025} & Exactitud por campo & 92.7 / 88.0 & \ev{D}\\
+CORD & LayoutLMv3-large \cite{layoutlmv3} / GPT-4o + SAIL \cite{sail2025} & F1 entidad & 97.5 / 96.4 & \ev{D}\\
+FUNSD & LayoutLMv3-large \cite{layoutlmv3} / GPT-4o + SAIL \cite{sail2025} & F1 entidad & 92.1 / 84.7 & \ev{D}\\
+RVL-CDIP & LayoutLMv3-large, clasificación en 16 clases \cite{layoutlmv3} & Exactitud & 95.9 & \ev{D}\\
+DocVQA & GPT-4V Turbo + OCR \cite{borchmann2024} / Claude 3.5 Sonnet \cite{benchlm_docvqa} / humanos & ANLS & 87.4 / 95.2 / 98.1 & \ev{D}/\ev{S}\\
+FinanceBench & GPT-4-Turbo: vector store compartido / contexto largo / página correcta \cite{financebench} & \% correctas & 19 / 79 / 85 & \ev{D}\\
+\bottomrule
+\end{tabularx}}
+{\small\textit{Nota:} métricas no homogéneas entre filas. Datasets de referencia: SROIE \cite{sroie_icdar}, CORD \cite{cord}, FUNSD \cite{funsd}, RVL-CDIP \cite{rvlcdip}, DocVQA \cite{docvqa}.}
+
+Tres conclusiones: (i) un LLM comercial bien instrumentado iguala a los modelos entrenados en extracción de recibos y facturas sin datos propios, así que la extracción dejó de ser una barrera de entrada; (ii) la dispersión entre modelos y configuraciones es enorme (54\% a 98\% en el mismo dataset), de modo que el valor está en la ingeniería alrededor del modelo (elección del modelo, esquemas, ejemplos, validaciones), que es reproducible pero exige método; (iii) en razonamiento financiero sobre documentos largos los LLM siguen fallando con frecuencia, lo que justifica la aprobación humana y la auditoría que Abstra incorpora en su diseño.
+
+\subsection{Costo y calidad de un pipeline financiero \org{EXTRAPOLADO}}
+
+Simulación Monte Carlo (20,000 iteraciones) de un flujo de cuentas por pagar con documentos brasileños. Supuestos principales \ev{H}: entre 40\% y 80\% de los documentos llega como XML de NF-e (sin extracción); el resto se extrae con la exactitud medida (reglas) o con el rango publicado para LLM (70--98\% por campo); las validaciones detectan entre 50\% y 85\% de los errores. Precios de tokens de la lista pública de Anthropic \cite{anthropic_pricing} \ev{D}.
+
+\begin{center}
+{\small
+\begin{tabularx}{\textwidth}{@{}YR{2.2cm}R{2.2cm}R{2.6cm}@{}}
+\toprule\rowcolor{Pale}\textbf{P50 (P10--P90)}&\textbf{STP}&\textbf{Revisión humana}&\textbf{Errores no detectados por 10,000 docs}\\\midrule
+Reglas Python & 71\% (60--83) & 19\% (12--28) & 873 (502--1,399)\\
+Python + LLM comercial (equipo interno) & 84\% (71--92) & 11\% (6--20) & 505 (237--956)\\
+Plataforma con parsers propios (tipo Abstra) & 86\% (74--94) & 9\% (4--18) & 426 (164--867)\\
+\bottomrule
+\end{tabularx}}
+\end{center}
+{\small\textit{Nota:} la mejora de 0--5 puntos de los parsers de una plataforma es un supuesto \ev{H}, no una medición. Costo por 1,000 documentos (P50): USD 0.62 con Claude Haiku 5.5, USD 12.4 con Sonnet 5.5, USD 24.7 con Opus 5.5, frente a USD 754 de captura manual. Fuente: \texttt{Benchmark.ipynb}, sección 5.}
+
+Las dos opciones con LLM se solapan casi por completo: la diferencia de calidad entre un equipo interno y una plataforma especializada queda dentro de la incertidumbre del propio modelo. El costo de inferencia es irrelevante frente al trabajo manual. Lo que mueve el resultado es la proporción de documentos estructurados y la cobertura de las validaciones, es decir, contenido de negocio e integraciones.
+
+% ============================================================
+\section{Replicabilidad: build vs.\ buy}
+% ============================================================
+
+Se estimó el esfuerzo de replicar el alcance de Abstra con Python y LLM comerciales \ev{H}: motor de workflows (2--8 meses-ingeniero), formularios y aprobación humana (1--6), gobierno y auditoría (1.5--6), capa de IA documental brasileña con set de evaluación (2--9), observabilidad y LGPD (1--4) y ocho conectores bancarios y de ERP (0.3--2 cada uno), con un factor común de productividad del equipo (0.4--1.4) que captura la experiencia y el uso de agentes de código. El costo mensual cargado de un ingeniero senior en Brasil se deriva del rango salarial de Payscale \cite{payscale_br} \ev{S}, con cargas laborales y tipo de cambio \ev{H}. El ACV por segmento proviene de \texttt{Market\_Sizing.xlsx} \ev{H}.
+
+\begin{center}
+{\small
+\begin{tabularx}{\textwidth}{@{}YR{2.6cm}R{2.6cm}R{1.6cm}R{1.9cm}@{}}
+\toprule\rowcolor{Pale}\textbf{Cliente (ACV, workflows)}&\textbf{TCO build 3 años}&\textbf{TCO buy 3 años}&\textbf{Build / buy}&\textbf{P(build $<$ buy)}\\\midrule
+100--249 personas (USD 24 mil, 5) & USD 301 mil & USD 104 mil & 2.9x & 0\%\\
+250--499 personas (USD 48 mil, 10) & USD 363 mil & USD 208 mil & 1.8x & 2\%\\
+500 o más personas (USD 90 mil, 20) & USD 488 mil & USD 394 mil & 1.2x & 20\%\\
+\bottomrule
+\end{tabularx}}
+\end{center}
+{\small\textit{Nota:} valores P50. Replicación completa: 24 meses-ingeniero (P10--P90: 17--32); MVP de un proceso: 13 (9--19). Tiempo hasta el primer workflow en producción: 5.9 meses construyendo con tres ingenieros frente a 2.1 meses comprando. Variables con mayor influencia (Spearman con la diferencia build $-$ buy): esfuerzo del núcleo (0.72), productividad del equipo (0.70), esfuerzo de workflows (0.70) y costo del ingeniero (0.54).}
+
+\textbf{Lectura para la tesis.} Para el cliente medio de Abstra, comprar es claramente más eficiente que construir. Esa es la base de la demanda. Pero hay dos matices que limitan el moat:
+\begin{itemize}
+\item \textbf{Para un competidor, replicar el producto es barato:} unos USD 133 mil (P10--P90: 86--193 mil). Simetrik (USD 85 M en su Series B) o n8n pueden igualar la funcionalidad en meses; la barrera está en el contenido local, las referencias y la distribución.
+\item \textbf{La ventaja del cliente para comprar se estrecha con el tamaño y con la IA:} las cuentas grandes, que concentran el 70\% del SAM (D05), son las que más pueden internalizar, y cada mejora de productividad en el desarrollo con agentes de código reduce el TCO de construir.
+\end{itemize}
+
+\subsection{Barreras a la réplica, ordenadas por fortaleza}
+
+\begin{tabularx}{\textwidth}{@{}L{3.6cm}YL{1.5cm}L{1.0cm}@{}}
+\toprule\rowcolor{Pale}\textbf{Barrera}&\textbf{Evidencia y razonamiento}&\textbf{Fuerza}&\textbf{Ev.}\\\midrule
+Contenido fiscal y bancario brasileño & Parsers de NF-e, NFS-e (sistemas municipales heterogéneos, en transición al estándar nacional), boletos y extractos; la reforma tributaria (CBS/IBS, 2027--2033) obliga a mantenerlos actualizados durante siete años. & Media & \ev{D}/\ev{H}\\
+Costos de cambio de workflows críticos & Los workflows auditados se integran con ERP, bancos y aprobaciones; migrarlos implica rehacer controles. & Media & \ev{H}\\
+Operación gestionada y auditoría & Hosting, logs, permisos, SSO y versionado listos; un equipo interno debe construirlos y mantenerlos (20--30\% anual). & Media & \ev{D}\\
+Tiempo hasta el valor & 2 meses frente a 6 en la simulación; relevante para CFO con urgencia. & Media & \ev{H}\\
+Código del motor & Licencia MIT: no es barrera. & Nula & \ev{D}\\
+Modelos de IA & Comerciales y accesibles a todos; costo marginal. & Nula & \ev{D}\\
+Datos propietarios de entrenamiento & No hay evidencia pública de modelos propios ni de efectos de red de datos. & No verificada & \ev{H}\\
+\bottomrule
+\end{tabularx}
+
+% ============================================================
+\section{Riesgos tecnológicos y su traducción financiera}
+% ============================================================
+
+\begin{tabularx}{\textwidth}{@{}L{3.3cm}YL{3.6cm}@{}}
+\toprule\rowcolor{Pale}\textbf{Riesgo}&\textbf{Descripción}&\textbf{Impacto financiero}\\\midrule
+Comoditización por LLM y agentes de código & Cada mejora de los modelos reduce el costo de construir internamente y de replicar el producto. & Presión sobre precio y ACV; menor NRR en cuentas grandes.\\
+Código abierto sin cláusula comercial & La licencia MIT permite que un tercero ofrezca el motor como servicio. & Poder de fijación de precios limitado a la nube y al contenido.\\
+Dependencia de proveedores de IA & El proveedor del modelo no es observable; cambios de precio o de política afectan el servicio. & Riesgo bajo en margen bruto (inferencia $<$ USD 25 por 1,000 docs), mayor en continuidad.\\
+Procesamiento de datos en la nube & Los documentos fiscales y bancarios pasan por la API de Abstra y por terceros; no se documenta opción self-hosted. & Ciclos de venta más largos en enterprise; contingencias LGPD (semana 6).\\
+Endpoints de captcha & Automatizar portales que usan captcha puede violar sus términos de uso. & Contingencia legal y reputacional; a revisar en la semana 6.\\
+Escalabilidad de la implementación & Si cada workflow requiere especialistas, el modelo se acerca a servicios. & Margen bruto inferior al de SaaS; validar en la semana 4.\\
+\bottomrule
+\end{tabularx}
+
+% ============================================================
+\section{Conclusión y siguientes pasos}
+% ============================================================
+
+La semana 3 responde negativamente a la pregunta de si existe una ventaja tecnológica defendible en sentido estricto: el código es abierto, la IA es comercial y el producto es replicable en meses por un competidor financiado. La propuesta de valor sí es económicamente sólida para el cliente mid-market, que ahorra entre 1.2 y 2.9 veces frente a construir y obtiene resultados unas tres veces más rápido. El moat posible es de contenido y de ejecución, y su construcción depende de convertir implementaciones en plantillas y parsers reutilizables más rápido que Qive, Simetrik o n8n. La evaluación del moat (D12) y el análisis comercial (semana 4) deben medir esa reutilización.
+
+\textbf{Pendientes de la etapa posterior (refinado de datos y D10):}
+\begin{enumerate}[label=\arabic*.]
+\item Construir el dataset de documentos brasileños (NF-e, NFS-e de varios municipios, boletos, extractos OFX/CNAB) y el dataset sintético de conciliación con resultados esperados conocidos.
+\item Construir el prototipo D10 y medir Python convencional, Python + LLM, n8n y Abstra (si hay acceso) en tiempo de implementación, costo, precisión, falsos positivos, excepciones e intervención humana.
+\item Ejecutar los LLM sobre el mismo set de prueba de SROIE y del dataset brasileño para reemplazar las cifras publicadas por mediciones propias.
+\end{enumerate}
+
+\textbf{Preguntas prioritarias para la compañía:}
+\begin{enumerate}[label=\arabic*.]
+\item ¿Qué modelos de IA usa la API, con qué proveedores y contratos, y cuál es el costo de inferencia por cliente?
+\item ¿Qué exactitud miden sus parsers de NF-e, NFS-e y boletos, con qué set de evaluación?
+\item ¿Qué porcentaje de los workflows de un cliente nuevo reutiliza plantillas o conectores existentes?
+\item ¿Por qué el SDK es MIT y qué parte del producto es propietaria? ¿Hay planes de licencia comercial u opción self-hosted?
+\item ¿Para qué casos se usan los endpoints de captcha y con qué revisión legal?
+\end{enumerate}
+
+{\small\textit{Aviso:} documento académico-profesional basado en fuentes públicas, resultados publicados e hipótesis del analista; no constituye una recomendación de inversión ni una oferta de valores.}
+
+\begin{thebibliography}{99}\small
+\bibitem{abstra} Abstra. Sitio corporativo, producto y casos comerciales. \url{https://abstra.io/}. Consulta: 12 de diciembre de 2026.
+\bibitem{docs} Abstra. Documentación técnica. \url{https://www.abstra.io/docs/}. Consulta: 12 de diciembre de 2026.
+\bibitem{github} Abstra. Repositorios públicos. \url{https://github.com/abstra-app}. Consulta: 14 de diciembre de 2026.
+\bibitem{pypi_abstra} Abstra. Paquete \texttt{abstra} 3.34.15 (licencia MIT). Python Package Index. \url{https://pypi.org/project/abstra/}. Descarga: 14 de diciembre de 2026.
+\bibitem{sroie_icdar} Huang, Z. et al. \textit{ICDAR 2019 Competition on Scanned Receipt OCR and Information Extraction}. ICDAR 2019. \url{https://rrc.cvc.uab.es/?ch=13}.
+\bibitem{sroie_repo} Zhang, N., Yang, S. y Xiu, S. \textit{ICDAR-2019-SROIE} (datos corregidos, licencia MIT), commit \texttt{27be427}. \url{https://github.com/zzzDavid/ICDAR-2019-SROIE}.
+\bibitem{cord} Park, S. et al. \textit{CORD: A Consolidated Receipt Dataset for Post-OCR Parsing}. NeurIPS Document Intelligence Workshop, 2019. \url{https://github.com/clovaai/cord}.
+\bibitem{funsd} Jaume, G., Ekenel, H. K. y Thiran, J.-P. \textit{FUNSD: A Dataset for Form Understanding in Noisy Scanned Documents}. ICDAR-OST, 2019. \url{https://guillaumejaume.github.io/FUNSD/}.
+\bibitem{rvlcdip} Harley, A. W., Ufkes, A. y Derpanis, K. G. \textit{Evaluation of Deep Convolutional Nets for Document Image Classification and Retrieval}. ICDAR 2015.
+\bibitem{docvqa} Mathew, M., Karatzas, D. y Jawahar, C. V. \textit{DocVQA: A Dataset for VQA on Document Images}. WACV 2021.
+\bibitem{layoutlmv3} Huang, Y. et al. \textit{LayoutLMv3: Pre-training for Document AI with Unified Text and Image Masking}. ACM Multimedia 2022. \url{https://arxiv.org/abs/2204.08387}.
+\bibitem{sail2025} Zhang, J. et al. \textit{SAIL: Sample-Centric In-Context Learning for Document Information Extraction}. AAAI 2025. \url{https://arxiv.org/abs/2412.17092}.
+\bibitem{berghaus2025} Berghaus, D., Berger, A., Hillebrand, L., Cvejoski, K. y Sifa, R. \textit{Multi-Modal Vision vs.\ Text-Based Parsing: Benchmarking LLM Strategies for Invoice Processing}. arXiv:2509.04469, agosto de 2025. \url{https://arxiv.org/abs/2509.04469}.
+\bibitem{borchmann2024} Borchmann, Ł. \textit{Notes on Applicability of GPT-4 to Document Understanding}. arXiv:2405.18433, 2024. \url{https://arxiv.org/abs/2405.18433}.
+\bibitem{benchlm_docvqa} BenchLM. \textit{DocVQA leaderboard} (resultados autorreportados por los proveedores). \url{https://benchlm.ai/benchmarks/docvqa}. Consulta: 14 de diciembre de 2026.
+\bibitem{financebench} Islam, P., Kannappan, A., Kiela, D., Qian, R., Scherrer, N. y Vidgen, B. \textit{FinanceBench: A New Benchmark for Financial Question Answering}. arXiv:2311.11944, 2023. \url{https://arxiv.org/abs/2311.11944}.
+\bibitem{anthropic_pricing} Anthropic. \textit{Pricing} (precios por millón de tokens). \url{https://platform.claude.com/docs/en/about-claude/pricing}. Consulta: 14 de diciembre de 2026.
+\bibitem{payscale_br} Payscale. \textit{Sr.\ Software Engineer / Developer / Programmer with Python Skills Salary in Brazil}. \url{https://www.payscale.com/research/BR/Job=Sr._Software_Engineer_\%2F_Developer_\%2F_Programmer/Salary/deb4bc2c/Python}. Consulta: 14 de diciembre de 2026.
+\end{thebibliography}
+
+\end{document}

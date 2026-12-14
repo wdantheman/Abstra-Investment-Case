@@ -1,0 +1,10 @@
+opción,métrica,P10,P50,P90
+Reglas Python,STP (procesamiento directo),0.5974619252607936,0.7129240200308504,0.8270853877668758
+Reglas Python,Revisión humana,0.11669948102296104,0.19438978732923234,0.2793653302508284
+Reglas Python,"Errores no detectados por 10,000 docs",502.1441761717154,872.8192113097765,1398.5196909716153
+Python + LLM comercial (interno),STP (procesamiento directo),0.712122555734618,0.8358793099141331,0.9184447818380423
+Python + LLM comercial (interno),Revisión humana,0.05503080149090684,0.11126193733949502,0.19829494129628084
+Python + LLM comercial (interno),"Errores no detectados por 10,000 docs",236.5099709565385,504.62120668349826,956.188368700237
+Plataforma con parsers propios (tipo Abstra),STP (procesamiento directo),0.7364428587419508,0.8604492516371931,0.9436979367266591
+Plataforma con parsers propios (tipo Abstra),Revisión humana,0.037812632406902816,0.0942939230199439,0.18153220508879336
+Plataforma con parsers propios (tipo Abstra),"Errores no detectados por 10,000 docs",163.7383384444662,426.2859615298711,866.8477821172498
