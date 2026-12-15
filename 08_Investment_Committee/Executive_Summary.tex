@@ -1,0 +1,68 @@
+\documentclass[10pt,a4paper]{article}
+% D31 -- Investment Decision One-Pager
+% Ubicación: 08_Investment_Committee/Executive_Summary.tex
+% Compilar: pdflatex Executive_Summary.tex (sin recursos externos).
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+\usepackage{lmodern,microtype}
+\usepackage[a4paper,top=1.45cm,bottom=1.45cm,left=1.65cm,right=1.65cm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{booktabs,tabularx,array,ragged2e}
+\usepackage[hidelinks]{hyperref}
+\definecolor{Navy}{HTML}{24435D}
+\definecolor{Slate}{HTML}{527A9B}
+\definecolor{Pale}{HTML}{EDF3F7}
+\definecolor{Ink}{HTML}{28313A}
+\hypersetup{pdftitle={Abstra -- Investment Decision One-Pager},pdfsubject={D31 -- Investment Committee}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.06}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcommand{\head}[1]{\par\vspace{2pt}{\color{Navy}\bfseries #1}\par\vspace{1pt}}
+\newcommand{\metric}[2]{\begin{minipage}[t]{\linewidth}\raggedright{\color{Slate}\scriptsize #1}\par{\large\bfseries\color{Navy} #2}\end{minipage}}
+\begin{document}
+\color{Ink}\small
+{\small\color{Slate}\textsc{Investment Committee | D31 -- Investment Decision One-Pager}\hfill Diciembre 2026}\par
+{\color{Navy}\rule{\linewidth}{1.2pt}}\par
+{\LARGE\bfseries\color{Navy} Abstra}\par
+{\large Automatización programable de operaciones financieras}\par
+{\small Brasil $\vert$ Enterprise software / AI $\vert$ YC S21 $\vert$ Fundada en 2020}\par
+\vspace{2pt}
+\noindent\colorbox{Pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\textbf{\color{Navy}RECOMENDACIÓN: PROCEED TO DUE DILIGENCE}\par
+Autorizar diligencia confirmatoria, \textbf{no el desembolso}. El problema es atractivo, pero la escala VC exige convertir servicios especializados en producto reutilizable. A USD 15 M pre-money, el retorno esperado del waterfall no alcanza el objetivo del modelo.}}
+\vspace{2pt}
+\begin{tabularx}{\linewidth}{@{}YYYY@{}}
+\metric{Ticket propuesto [H]}{USD 2 M}&\metric{Pre / post-money [H]}{15 / 20 M}&\metric{Ownership inicial / final [H]}{10\% / 7\%}&\metric{MOIC esperado [H]}{2.76x / 3x objetivo}\\
+\end{tabularx}
+\head{01 | Oportunidad y tesis de inversión}
+Abstra, fundada por Bruno Vieira Costa, integra Python, IA, aprobaciones humanas y registros auditables para conciliar, aprobar y reportar operaciones financieras. Seed anunciada de USD 2.3 M (2022); capital histórico reportado de USD 3.12 M, no reconciliado. Elegibilidad preliminar: origen latinoamericano, límite de USD 10 M y ausencia de vínculo público con Avalancha Ventures; requiere confirmación.\par
+\textbf{Tesis:} capturar el ahorro operativo del cliente mediante suscripción y uso recurrente, transformando conectores, contenido fiscal brasileño y workflows en activos reutilizables. La ventaja potencial reside en la ejecución y el conocimiento operativo, no en el SDK MIT ni en los LLM comerciales.
+\head{02 | Mercado y economía del negocio}
+El sizing inicial [H] estima TAM/SAM de USD 2,156/810 M en Brasil y USD 4,037/1,554 M en LatAm (ACV de lista). El análisis comercial revisa el ACV de software a USD 19 mil: SOM brasileño limitado por capacidad de USD 3.65 M (suscripción, referencia D17), frente a USD 8.53 M en el archivo D07 aún no reconciliado. El modelo híbrido estima margen bruto unitario de 58\% y 4.3 especialistas por USD 1 M de ingresos; no son métricas auditadas. Competencia: Simetrik, Qive, n8n y desarrollo interno.
+\head{03 | Escenarios financieros y retorno del fondo [H]}
+\begin{tabularx}{\linewidth}{@{}Yrrrrr@{}}
+\toprule\rowcolor{Pale}Escenario & ARR 2031 & Margen bruto & Equity salida & MOIC & Peso\\
+\midrule
+Bear & 1.22 & 14\% & 3.51 & 0.08x & 30\%\\
+Base & 7.56 & 51\% & 29.92 & 0.71x & 45\%\\
+Bull & 31.05 & 77\% & 207.93 & 7.28x & 20\%\\
+Escala VC & 63.99 & 78\% & 545.18 & 19.08x & 5\%\\
+\bottomrule
+\end{tabularx}
+{\scriptsize ARR y equity en USD M. D17/D19: proyecciones 2031; D27: waterfall a 7 años (equity 2031 como proxy, no proyección 2033). Pesos de juicio, no probabilidades empíricas.}\par
+\textbf{Lectura:} el caso base pierde capital; solo Escala VC supera USD 62.5 M de ARR requeridos para EV de USD 500 M a 8x. MOIC esperado 2.76x; pérdida de capital en escenarios con peso agregado de 75\%. D19 sugiere USD 14.45 M pre-money ponderado (modelo simplificado, 5 años); no es un precio aprobado ni sustituye el waterfall. Para 10x se requiere equity de USD 285.7 M a 7\% de participación, en el modelo proporcional.
+\head{04 | Riesgos críticos, condiciones y decisión}
+\begin{tabularx}{\linewidth}{@{}p{3.3cm}Y@{}}
+\toprule\rowcolor{Pale}\textbf{Riesgo} & \textbf{Evidencia o condición para avanzar}\\\midrule
+Escalabilidad / moat & ARR, NRR, margen por línea, ACV realizado y reutilización por cohorte; validar ahorro y capacidad de entrega con clientes. Benchmark propio no mide Abstra directamente; D10 pendiente.\\
+Legal / operativo & Identificar emisor y cap table; validar titularidad de IP, datos, perímetro de pagos, seguridad, SLA y responsabilidad contractual.\\
+Precio / retorno & Reconciliar D07, D17, D19 y D27; renegociar precio o términos para alcanzar el umbral esperado de 3x, con supuestos defendibles.\\\bottomrule
+\end{tabularx}
+\textbf{Estructura indicativa [H]:} ronda primaria USD 5 M, fondo hipotético USD 50 M (ticket 4\%), preferencia 1x no participativa, pro-rata y antidilución ponderada de base amplia. Sin follow-on comprometido. Resolver \textit{Pass} si la transición a software no es viable o existen contingencias materiales no mitigables.
+\vfill
+{\color{Navy}\rule{\linewidth}{0.6pt}}\par
+{\scriptsize\textbf{Trazabilidad:} Company Report D01; Market Report / Market Sizing D05--D07; Technical Report D09--D12; Business Model / Customer ROI D13--D16; Financial Model (Escenarios, Que\_debe\_ser\_cierto), Valuation (VC\_Method) D17--D19; Legal Report / Data Room D21--D23; Term Sheet / Cap Table / Fund Returns (10\_Risk\_Weighted, 15\_Dashboard) D25--D28. [H] hipótesis o resultado de modelo. Caso académico-profesional, sin acceso a data room; no oferta de valores.}
+\end{document}
