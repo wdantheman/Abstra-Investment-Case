@@ -1,0 +1,118 @@
+\documentclass[10pt,a4paper]{article}
+% D26 -- Proposed Term Sheet | 07_Deal_Structuring/Term_Sheet.tex
+% Compilador: pdfLaTeX. Documento autónomo, sin archivos externos.
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{lmodern,microtype}
+\usepackage[a4paper,margin=2.05cm]{geometry}
+\usepackage[compact]{titlesec}
+\usepackage[table]{xcolor}
+\usepackage{booktabs,tabularx,array,fancyhdr,hyperref}
+\definecolor{Navy}{HTML}{24435D}
+\definecolor{Slate}{HTML}{527A9B}
+\definecolor{Pale}{HTML}{EDF3F7}
+\definecolor{Ink}{HTML}{28313A}
+\definecolor{Alert}{HTML}{B5484A}
+\hypersetup{colorlinks=true,linkcolor=Navy,pdftitle={Abstra -- Proposed Term Sheet}}
+\titleformat{\section}{\large\bfseries\color{Navy}}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{9pt}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\headheight}{14pt}
+\renewcommand{\arraystretch}{1.12}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textsc{Abstra | Investment Research}}
+\rhead{\small\textsc{D26 -- Proposed Term Sheet}}
+\lfoot{\footnotesize\color{Slate}Simulación académica -- no constituye oferta}
+\rfoot{\small\thepage\ / 3}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\callout}[1]{\noindent\fcolorbox{Slate}{Pale}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small #1}}}
+\newcommand{\risk}[1]{\texttt{#1}}
+\begin{document}
+{\color{Slate}\small\textsc{Venture Capital | Investment Analyst \quad·\quad Entregable D26 \quad·\quad Semana 7}}\par
+\vspace{0.12cm}{\color{Navy}\rule{\textwidth}{1.2pt}}\par
+{\LARGE\bfseries\color{Navy} Abstra --- Proposed Term Sheet}\par
+{\large Propuesta indicativa de inversión en capital preferente}\par
+\smallskip
+\textbf{Fecha de corte:} 14 de diciembre de 2026. \hfill \textbf{Versión:} 0.1 / discusión interna
+
+\callout{\textbf{Postura: Proceed to Due Diligence.} Propuesta hipotética para evaluar una inversión de venture capital; no constituye oferta, compromiso de financiación ni términos acordados con Abstra o Avalancha Ventures. Todas las condiciones son indicativas, no vinculantes y sujetas a revisión del comité, diligencia confirmatoria y documentación definitiva.}
+
+\section{Partes y objeto de la operación}
+\begin{tabularx}{\textwidth}{@{}L{3.5cm}Y@{}}
+\toprule\rowcolor{Pale}\textbf{Concepto}&\textbf{Propuesta}\\\midrule
+Emisor & Entidad del grupo Abstra por identificar; acreditar su jurisdicción, poderes y titularidad directa o indirecta de activos, contratos e ingresos relevantes.\\
+Inversionista & Fondo hipotético de venture capital de USD 50 M; vehículo y representantes por determinar. No se atribuye este tamaño a Avalancha Ventures.\\
+Operación & Suscripción primaria de capital preferente, o instrumento funcionalmente equivalente permitido por la ley del emisor. Sin compraventa secundaria ni desembolsos previos al cierre.\\
+Destino & Desarrollo de producto reutilizable, seguridad y controles, crecimiento comercial y capital de trabajo, conforme a presupuesto y runway validados. Expansión internacional condicionada a hitos.\\\bottomrule
+\end{tabularx}
+
+\section{Términos económicos y capitalización}
+\begin{tabularx}{\textwidth}{@{}L{4.3cm}Y@{}}
+\toprule\rowcolor{Pale}\textbf{Variable}&\textbf{Término indicativo}\\\midrule
+Valuación pre-money & USD 15,000,000, sujeta a diligencia financiera y actualización de D18--D19.\\
+Ronda primaria total & USD 5,000,000, de los cuales USD 3,000,000 corresponderían a otros inversionistas aún no identificados. Cierre por el importe total o modificación aprobada por el comité.\\
+Ticket del fondo & USD 2,000,000 (4\% del tamaño hipotético del fondo). Sin compromiso de follow-on.\\
+Valuación post-money & USD 20,000,000 bajo el supuesto de ronda primaria completa.\\
+Participación objetivo & 10\% del capital post-money totalmente diluido y sobre base convertida; otros nuevos inversionistas: 15\%; titulares preexistentes: 75\%, antes de ajustes adicionales.\\
+Precio y base diluida & Precio por unidad: USD 15 M dividido entre las unidades pre-money totalmente diluidas según definición acordada, incluidas opciones y conversiones que correspondan. Conciliar instrumentos y evitar doble conteo.\\
+ESOP e instrumentos previos & Tamaño del pool por acordar conforme al plan de contratación; incremento pre-money propuesto, sujeto a negociación. Convertibles según sus contratos. Recalcular precio, derechos y porcentajes antes de cerrar; cualquier desviación material del 10\% exige aprobación del comité.\\\bottomrule
+\end{tabularx}
+
+{\footnotesize\textbf{Base de evidencia:} valores económicos [H] de la semana 7 del Master Plan. D01/D02 reportan una ronda seed de USD 2.3 M (2022) y un agregado secundario de USD 3.12 M no reconciliado [S]. No se conoce la capitalización privada [P]; los porcentajes anteriores son aritmética de la ronda, no una cap table real.}
+
+\newpage
+{\color{Slate}\small\textsc{Derechos económicos y gobierno corporativo}}
+\section{Derechos económicos de la clase preferente}
+\begin{tabularx}{\textwidth}{@{}L{3.55cm}Y@{}}
+\toprule\rowcolor{Pale}\textbf{Cláusula}&\textbf{Término propuesto [H]}\\\midrule
+Preferencia de liquidación & 1x no participativa: en liquidación, venta de control u otro evento de liquidación pactado, derecho al mayor entre el importe original de suscripción pendiente de recuperación y el producto de convertir a capital ordinario, sujeto a los fondos distribuibles y al waterfall. Sin doble participación.\\
+Prelación & Preferencia sobre capital ordinario; pari passu con la nueva clase de la ronda. Prelación respecto de series previas por verificar y pactar; no se presume subordinación de derechos existentes. Sin garantías sobre activos ni rendimiento garantizado.\\
+Conversión & Inicialmente 1:1 sobre base equivalente, ajustable conforme a derechos antidilución y reorganizaciones. Conversión voluntaria; automática en IPO calificada o aprobación de mayoría de clase, bajo umbrales por acordar.\\
+Dividendos & No acumulativos ni obligatorios; participación sobre base convertida en dividendos ordinarios válidamente declarados. Sin cupón ni rescate obligatorio.\\
+Antidilución & Promedio ponderado de base amplia (broad-based weighted average) ante emisiones por debajo del precio de conversión; exclusiones negociadas para ESOP aprobado, splits y otras emisiones autorizadas. No full ratchet.\\
+Pro-rata & Derecho, no obligación, de participar en futuras rondas para mantener la proporción totalmente diluida inmediatamente anterior, sujeto a exclusiones acordadas, ley aplicable y disponibilidad de capital.\\\bottomrule
+\end{tabularx}
+
+\section{Gobierno, información y protección de la inversión}
+\begin{tabularx}{\textwidth}{@{}L{3.55cm}Y@{}}
+\toprule\rowcolor{Pale}\textbf{Cláusula}&\textbf{Término propuesto [H]}\\\midrule
+Órgano de gobierno & Un asiento para el fondo, sujeto al diseño y negociación del órgano; alternativa: observador sin voto y acceso a información, con excepciones por privilegio y conflictos. Derechos mientras conserve un umbral de participación por acordar.\\
+Materias reservadas & Consentimiento de la mayoría de la clase preferente (sin veto individual automático) para modificar sus derechos, emitir valores con prelación igual o superior, liquidar, vender el control, distribuir capital o alterar sustancialmente el ESOP. Endeudamiento extraordinario, activos esenciales y operaciones vinculadas: autorización del órgano competente con umbrales materiales por pactar.\\
+Información & Estados financieros trimestrales y KPIs dentro de 45 días; cuentas anuales y presupuesto dentro de 120 días del cierre del ejercicio, más presupuesto aprobado antes del ejercicio siguiente cuando sea viable. Acceso razonable a registros bajo confidencialidad, sujeto a ley y protección de datos. KPIs: ARR reconciliado, churn/NRR, margen por línea, burn y runway.\\
+Fundadores y equipo & Revisar vesting, incentivos y retención; eventual reverse vesting sobre participación no consolidada, reconociendo servicios previos. Cesión válida de IP y confidencialidad; sin imponer restricciones incompatibles con la ley aplicable.\\\bottomrule
+\end{tabularx}
+
+\section{Transferencias y mecanismos de salida}
+Derecho de primera negativa (ROFR) y acompañamiento (tag-along) en transferencias relevantes de fundadores, con excepciones pactadas. Arrastre (drag-along) mediante mayorías de capital y clase por acordar; respeto de preferencias y trato consistente por clase, responsabilidad individual limitada al producto recibido salvo fraude y sin garantías operativas de inversionistas pasivos. Cooperación razonable en venta o IPO. Horizonte de siete años [H], sin fecha de salida ni comprador garantizados.
+
+\newpage
+{\color{Slate}\small\textsc{Condiciones precedentes y ejecución}}
+\section{Condiciones precedentes al cierre}
+La satisfacción de los siguientes criterios deberá documentarse en D23 y ser aprobada por el comité. P0 identifica evidencia indispensable, no una infracción comprobada. Referencias a D21/D22 (riesgos) y D23 (solicitudes):
+
+\begingroup\small
+\begin{tabularx}{\textwidth}{@{}L{3.4cm}YL{2.65cm}@{}}
+\toprule\rowcolor{Pale}\textbf{Riesgo / evidencia}&\textbf{Condición o criterio de resolución}&\textbf{Tratamiento}\\\midrule
+\risk{COR-001/002} \newline DR-001--005, 026 & Emisor, beneficiarios, poderes, activos, pactos, cap table y convertibles reconciliados; confirmar elegibilidad según límite de capital histórico levantado de USD 10 M y ausencia de conflicto de portafolio. & No cierre sin acreditación.\\
+\risk{IP-001/002} \newline DR-006--009 & Cadena de titularidad, cesiones, inventario de licencias y derechos de reutilización suficientes; remediar faltantes materiales. & Condición; repricing si limita el moat.\\
+\risk{REG-001} \newline DR-014, 015, 024 & Opinión jurídica brasileña sobre rol efectivo en pagos; verificar permisos, autorizaciones y viabilidad de actividades materiales. & Descarte si regularización inviable.\\
+\risk{DAT-001/002} \newline DR-010--013, 023 & DPA, suboperadores, usos de IA y transferencias de datos acreditados; remediar brechas materiales. & Condición; covenant residual.\\
+\risk{AI-001/CYB-001} \newline DR-016, 017, 019, 020, 024 & Verificar controles de pago, alcance del cifrado, gestión de secretos, incidentes, recuperación y pérdida retenida; seguro adecuado si disponible. & Remediación material; hitos posteriores.\\
+\risk{CON-001/002} \newline DR-009, 022, 027 & Revisar contratos enterprise, SLA, exposición y economía por línea; reconciliar ARR, retención, márgenes y caja. & Repricing o protección específica.\\
+\risk{OPS-001/DEP-001} \newline DR-015, 020, 023, 025 & Permisos de acceso, proveedores críticos y alternativas de continuidad verificadas. & Sustituir flujos no autorizados.\\
+\risk{GEO/TAX/LAB/LIT} \newline DR-018, 021, 026, 028, 029 & Revelar y cuantificar contingencias fiscales, laborales y litigiosas; validar presupuesto de expansión. & Regularizar, indemnidad específica o hitos.\\\bottomrule
+\end{tabularx}
+\endgroup
+
+\section{Garantías y obligaciones posteriores}
+Declaraciones del emisor, sujetas a anexos de revelación, sobre existencia, autorización, capitalización, estados financieros, IP, contratos materiales, cumplimiento, datos, seguridad, impuestos, empleo y litigios. Remedios e indemnidades específicas sujetos a materialidad, límites, plazos y ley aplicable; no se presume garantía personal de fundadores. Dentro de 30 días del cierre: aprobar plan de remediación residual con responsables, presupuesto y fechas; revisión trimestral, reporte inicial de incidentes materiales al fondo dentro de 72 horas desde conocimiento (sin sustituir avisos legales) y actualización del impacto. No diferir deficiencias materiales que impidan un cierre lícito o económicamente viable.
+
+\section{Documentación, decisión y vigencia}
+Acuerdos de suscripción, estatutos o contrato social modificado, pacto de socios, anexos de revelación y aprobaciones corporativas según la jurisdicción confirmada. Ley aplicable, foro, costos, calendario y eventual NDA o exclusividad se negociarán separadamente; no se crean obligaciones vinculantes ni exclusividad mediante este borrador. Cierre condicionado a diligencia satisfactoria, ronda financiada y aprobación final. Si la exposición residual altera el retorno, renegociar precio o condiciones; si es no mitigable, resolver \textit{Pass}.
+
+{\footnotesize\color{Slate}\textbf{Trazabilidad interna:} Master Plan, semana 7 (D25--D28); Company Report y Funding History (D01/D02); Financial Model y Valuation (D17--D19); Legal Report, Risk Matrix (06\_Deal\_Protections) y Data Room Request (D21--D23). Trasladar términos a Cap\_Table.xlsx y Fund\_Returns.xlsx y reconciliar antes del IC. Las cláusulas y plazos propuestos son hipótesis de negociación, no derechos existentes.}
+\end{document}
