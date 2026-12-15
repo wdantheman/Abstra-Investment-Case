@@ -215,6 +215,41 @@ Fuera del portafolio de Avalancha & Sin vínculo público con Abstra; inversioni
 \band{\textbf{Avanzar con condiciones.} Única \emph{red flag}: modelo de negocio (¿software o servicios?). La resuelven los módulos 03 y 04.}
 \src{D01 Company Report, resumen ejecutivo; D02 Funding History; D03 Screening Scorecard, hoja Resumen.}
 \end{frame}
+% ============================================================
+% SNIPPET: diapositiva extra "Producto: el sitio oficial de Abstra".
+% Pegar en IC_Presentation.tex justo después del \end{frame} de la
+% slide "Compañía: un problema costoso, con un ángulo diferenciado"
+% (módulo 01), es decir, antes de la línea
+% "% ---------- MÓDULO 02 (a) ----------".
+% Requiere en figures/ (ruta relativa a IC_Presentation.tex):
+%   abstra_web_home.png, abstra_web_builder.png, abstra_web_flujo.png
+% Usa \fnum, así que esta slide y todas las siguientes se numeran solas.
+% graphicx ya lo carga beamer; no hace falta tocar el preámbulo.
+% ============================================================
+% ---------- MÓDULO 01 (b): producto en el sitio oficial ----------
+\begin{frame}[t]{\fnum{} / Producto: el proceso se describe y Abstra lo automatiza}
+\modtag{01}{Company Intelligence: el producto según su sitio oficial}
+\tagline{Automatiza finanzas de punta a punta: conecta sistemas, construye el flujo con IA y lo ejecuta con control.}
+\begin{columns}[T,onlytextwidth]
+\column{.295\textwidth}
+\centering{\setlength{\fboxsep}{0pt}\color{Grid}\fbox{\includegraphics[height=2.35cm,width=\dimexpr\linewidth-2pt\relax,keepaspectratio]{figures/abstra_web_home.png}}}\par\vspace{.06cm}
+\raggedright\hd{1. Conecta}
+\scriptsize Bancos (Itaú, Santander), ERPs (SAP, TOTVS, NetSuite) y portales fiscales en un mismo proceso; el sitio declara más de 200 integraciones.
+\column{.305\textwidth}
+\centering{\setlength{\fboxsep}{0pt}\color{Grid}\fbox{\includegraphics[height=2.35cm,width=\dimexpr\linewidth-2pt\relax,keepaspectratio]{figures/abstra_web_builder.png}}}\par\vspace{.06cm}
+\raggedright\hd{2. Construye con IA}
+\scriptsize El equipo describe el proceso en lenguaje natural; la IA genera scripts, jobs y paneles en Python, y cada cambio se aprueba o rechaza.
+\column{.38\textwidth}
+\centering{\setlength{\fboxsep}{0pt}\color{Grid}\fbox{\includegraphics[height=2.35cm,width=\dimexpr\linewidth-2pt\relax,keepaspectratio]{figures/abstra_web_flujo.png}}}\par\vspace{.06cm}
+\raggedright\hd{3. Ejecuta con control}
+\scriptsize Lee el documento, valida con reglas deterministas (impuestos, \emph{3-way match}, duplicados), escribe en ERP o banco y deja evidencia; las excepciones pasan a revisión humana.
+\end{columns}
+\band{\textbf{Para el comité:} vende orquestación del back office financiero; leer documentos con IA es solo el paso 1.}
+\src{abstra.io/en (portada) y abstra.io/en/product; capturas propias, 15-dic-2026. Cifras y funcionalidades son afirmaciones del sitio, no verificadas.}
+\end{frame}
+
+
+
 % ---------- MÓDULO 02 (a) ----------
 \begin{frame}[t]{\fnum{} / Mercado: suficiente solo con cuota de líder de categoría}
 \modtag{02}{Market Intelligence (D05--D08)}
