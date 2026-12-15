@@ -1,0 +1,308 @@
+\documentclass[10pt,a4paper]{article}
+% D21 -- Legal & Regulatory Due Diligence; D24 -- Founder Interview Questionnaire
+% Ubicación: 06_Legal_Due_Diligence/Legal_Report.tex
+% Compilador: pdfLaTeX (dos pasadas). No requiere archivos externos.
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{lmodern,microtype}
+\usepackage[a4paper,margin=2.1cm]{geometry}
+\usepackage[compact]{titlesec}
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+\usepackage[table]{xcolor}
+\usepackage{amsmath,amssymb,booktabs,tabularx,longtable,array,enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{fancyhdr,xurl,hyperref}
+\definecolor{Navy}{HTML}{24435D}
+\definecolor{Slate}{HTML}{527A9B}
+\definecolor{Pale}{HTML}{EDF3F7}
+\definecolor{Ink}{HTML}{28313A}
+\definecolor{Alert}{HTML}{B5484A}
+\hypersetup{colorlinks=true,linkcolor=Navy,urlcolor=Slate,citecolor=Navy,pdftitle={Abstra -- Legal and Regulatory Due Diligence}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\headheight}{14pt}
+\renewcommand{\arraystretch}{1.04}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textsc{Abstra | Investment Research}}
+\rhead{\small\textsc{D21 -- Legal Due Diligence}}
+\cfoot{\small\thepage}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\ev}[1]{\textsf{\footnotesize\textbf{[#1]}}}
+\newcommand{\risk}[1]{\texttt{#1}}
+\newcommand{\callout}[1]{\fcolorbox{Slate}{Pale}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small #1}}}
+\begin{document}
+{\color{Slate}\small\textsc{Venture Capital | Investment Analyst \quad·\quad Entregables D21 y D24 \quad·\quad Semana 6}}\par
+\vspace{0.15cm}{\color{Navy}\rule{\textwidth}{1.2pt}}\par
+{\LARGE\bfseries\color{Navy} Abstra --- Legal \& Regulatory Due Diligence}\par
+{\large Viabilidad jurídica, exposición económica y condiciones de inversión}\par\smallskip
+\par\noindent\begin{tabularx}{\textwidth}{@{}lY@{}}
+\textbf{Fecha de corte} & 14 de diciembre de 2026.\\
+\textbf{Alcance} & Brasil como mercado principal; México como opción de expansión. Revisión preliminar de fuentes públicas y entregables D01, D07--D09, D11 y D13--D16.\\
+\textbf{Evidencia} & \ev{D} fuente primaria (incluye declaraciones corporativas, no auditadas); \ev{S} secundaria; \ev{E} estimación no verificada; \ev{H} hipótesis; \ev{P} pendiente de comprobación.\\
+\end{tabularx}\par
+\section{Resumen ejecutivo}
+Abstra ofrece automatización programable de operaciones financieras mediante Python, IA e integraciones con sistemas de terceros. La tesis favorable depende de convertir implementaciones especializadas en software recurrente y reutilizable. La due diligence legal prueba si la compañía puede apropiarse de ese valor, operar sin restricciones materiales y limitar las pérdidas que podría provocar un workflow defectuoso.
+
+\callout{\textbf{Postura preliminar: avanzar a diligencia confirmatoria, no autorizar el cierre.} No se ha demostrado una infracción ni se ha acreditado cumplimiento integral. Tres condiciones esenciales son identificar al emisor y su cadena de titularidad, verificar la licitud de los flujos financieros y de datos, y conocer la responsabilidad efectiva bajo contratos enterprise. Una contingencia no mitigable que afecte el núcleo del negocio puede invalidar la tesis, aunque el modelo financiero resulte atractivo.}
+
+\par\noindent\begin{tabularx}{\textwidth}{@{}L{3.0cm}YL{3.5cm}@{}}
+\toprule\rowcolor{Pale}\textbf{Tema} & \textbf{Hallazgo / incertidumbre} & \textbf{Implicación}\\\midrule
+Corporate & Capital histórico reportado de USD 3.12 M, no reconciliado; no hay cap table privado \cite{company}. & Verificar elegibilidad y derechos preferentes.\\
+IP & SDK MIT; términos públicos distinguen plataforma y contenido del usuario \cite{technical,terms}. & Moat no exclusivo; reutilización por verificar.\\
+Datos y seguridad & Políticas públicas describen controles, con una aparente diferencia sobre cifrado de artefactos desplegados \cite{privacy,security}. & Validar alcance y eficacia; posible fricción enterprise.\\
+Regulación & Integraciones bancarias no acreditan por sí mismas servicios de pago regulados. & Obtener mapa de actividades y opinión local.\\
+Contratos & Términos web limitan responsabilidad al pago de los 12 meses previos \cite{terms}. & No extrapolar a contratos negociados.\\\bottomrule
+\end{tabularx}\par
+\section{Alcance, método y límites de evidencia}
+Se contrastan los informes internos con condiciones de uso, privacidad y seguridad de Abstra y normativa oficial. Cada hecho se separa de su interpretación y de la evidencia pendiente; las claves de riesgo y solicitud se reservan para D22 y D23. No se realizaron entrevistas, búsquedas judiciales exhaustivas, consultas registrales certificadas ni revisión de contratos firmados, logs de producción o código privado. El benchmark D11 no es una auditoría de Abstra; D10 está diferido. Las conclusiones son hipótesis de inversión sujetas a confirmación por asesores locales.
+
+\newpage
+\section{Estructura societaria y gobierno corporativo}
+\textbf{Identidad y financiación.} D01 identifica a Bruno Vieira Costa como fundador, YC S21, una ronda seed anunciada por USD 2.3 M en 2022 y un agregado secundario de USD 3.12 M. El domicilio comercial presenta discrepancias entre Río de Janeiro y São Paulo \cite{company}. Una consulta secundaria de registros brasileños asocia el CNPJ 37.405.458/0001-30 con Abstra Serviços de Tecnologia Sociedade Limitada \cite{cnpj} \ev{S}. Es una pista registral, no evidencia de que esa entidad sea el emisor de la próxima ronda o la titular de todos los activos. No se presume una holding en Delaware, ni que el capital levantado equivalga al capital social.
+
+\par\noindent\begin{tabularx}{\textwidth}{@{}L{3.0cm}YL{3.1cm}@{}}
+\toprule\rowcolor{Pale}\textbf{Riesgo} & \textbf{Prueba requerida} & \textbf{Efecto en el deal}\\\midrule
+\risk{COR-001} & Registro oficial, contrato social/estatutos, organigrama, cap table diluido, SAFEs y otros instrumentos, pactos y actas; conciliación de rondas. & Emisor, dilución, preferencias y mandato de USD 10 M.\\
+\risk{COR-002} & Titularidad de activos, ingresos y contratos por entidad; pactos intercompany, poderes, vesting y derechos de salida. & Capacidad de invertir y capturar el valor de salida.\\\bottomrule
+\end{tabularx}\par
+Para una sociedad brasileña limitada, el Código Civil regula su estructura y administración (arts. 1.052 y ss.) \cite{civil}. Si el emisor es extranjero, se requiere revisar su ley societaria y las relaciones con la operadora. Verificar beneficiarios finales, sanciones, conflictos de interés, poderes y restricciones al cambio de control. \textbf{Puerta de cierre:} no comprometer capital sin identidad, propiedad y derechos reconciliados (DR-001 a DR-005; DR-026).
+
+\section{Propiedad intelectual y licenciamiento de software}
+D09 describe un SDK y motor local MIT, servicios cloud no inspeccionados y contenido fiscal brasileño especializado \cite{technical}. La licencia permite explotación comercial del código cubierto con conservación de avisos; no convierte en abiertos todos los servicios ni resuelve la titularidad de terceros. La Lei 9.609/1998, art. 4, contempla la atribución de derechos sobre software producido en determinadas relaciones laborales o de servicios, con excepciones y pacto contrario \cite{software}. Deben comprobarse la ley aplicable y la cadena de cesiones, no presumir que todo código de un contratista pertenece a Abstra.
+
+Los términos web de noviembre de 2024 atribuyen a Abstra la IP de la plataforma y reservan al usuario su contenido, con licencia limitada a la prestación \cite{terms}. Debe reconciliarse esta redacción con MIT y con los acuerdos sobre workflows creados por especialistas de Abstra. La cláusula general no acredita derechos sobre plantillas, modelos de terceros ni reutilización comercial del código de clientes.
+
+\begin{center}\small
+\begin{tikzpicture}[node distance=2mm,layer/.style={draw=Slate,fill=Pale,rounded corners=2pt,minimum height=7mm,text width=6.4cm,align=center},arr/.style={-{Latex[length=2mm]},draw=Slate}]
+\node[layer] (a) {Workflows de cliente: titularidad contractual};
+\node[layer,below=of a] (b) {Cloud y contenido fiscal: derechos por probar};
+\node[layer,below=of b,fill=white,dashed] (c) {SDK MIT: código no exclusivo};
+\node[right=5mm of a,text width=7cm,align=left] {\risk{IP-001}: cesiones, repositorios, titularidad y licencia de reutilización (DR-006, 008, 009).};
+\node[right=5mm of c,text width=7cm,align=left] {\risk{IP-002}: SBOM, avisos, dependencias y presión competitiva (DR-007, 008).};
+\draw[arr] (c)--(b);\draw[arr] (b)--(a);
+\end{tikzpicture}\par
+{\footnotesize Figura 1. Capas jurídicas de la tecnología. Elaboración propia a partir de D09 y términos públicos; no acredita propiedad.}
+\end{center}
+\textbf{Implicación económica:} una licencia no exclusiva no constituye por sí sola un incumplimiento. Si la reutilización de implementaciones está prohibida, elevar horas por workflow y costo de ingresos; si faltan cesiones materiales, exigir regularización antes del cierre. No duplicar en D22 la presión competitiva ya incorporada en ACV o NRR.
+
+\newpage
+\section{Protección de datos y transferencias internacionales}
+\textbf{Marco.} La LGPD (Lei 13.709/2018) exige determinar su ámbito (art. 3), finalidad y principios (art. 6), base jurídica (arts. 7 y 11), derechos (art. 18), registro e instrucciones de tratamiento (arts. 37 y 39), seguridad y responsabilidad (arts. 42--48), y mecanismos de transferencia (arts. 33--36) \cite{lgpd}. Los datos financieros de personas físicas son datos personales cuando permiten identificarlas; no son automáticamente datos sensibles en el sentido del art. 5. La condición de controlador u operador depende de cada tratamiento, no solo de la etiqueta contractual.
+
+\textbf{Evidencia pública.} La política de privacidad enumera AWS y GCP, Sentry y proveedores de IA para asistencia al desarrollo; no permite inferir qué modelo procesa cada factura en producción \cite{privacy}. La página de seguridad declara que el cliente es controlador de sus datos operativos y Abstra operador, que el procesamiento de IA tiene retención cero (ZDR) y que los datos no se utilizan para entrenamiento \cite{security}. Son declaraciones, no pruebas de la configuración de cada servicio. Para telemetría, cuentas y fines propios Abstra podría actuar como controlador \ev{H}.
+
+\par\noindent\begin{tabularx}{\textwidth}{@{}L{3.1cm}YL{3.0cm}@{}}
+\toprule\rowcolor{Pale}\textbf{Flujo a verificar} & \textbf{Exigencia / evidencia} & \textbf{Riesgo}\\\midrule
+Cliente $\to$ Abstra & Inventario de categorías, finalidad, base legal, instrucciones, DPA, retención y borrado. & \risk{DAT-001}\\
+Abstra $\to$ nube / IA & Lista de suboperadores, país, región, transferencias ulteriores y mecanismos LGPD. & \risk{DAT-001}\\
+IA de desarrollo / ejecución & Consentimiento cuando corresponda, alcance ZDR, exclusión de entrenamiento, logs y excepciones por proveedor. & \risk{DAT-002}\\
+Terminación e incidentes & Exportación, borrado de backups, respuesta a derechos y comunicación de incidentes. & \risk{DAT-002}, \risk{CYB-001}\\\bottomrule
+\end{tabularx}\par
+La Resolução CD/ANPD 19/2024 desarrolla las transferencias y cláusulas estándar; cuando éstas sean el mecanismo empleado, comprobar su incorporación y el alcance de transferencias posteriores. Su plazo transitorio de doce meses para incorporar las cláusulas ya transcurrió \cite{anpd19}. No existe en la LGPD una prohibición general de alojar datos fuera de Brasil. No inferir la ubicación por el nombre del proveedor. Solicitar DR-010 a DR-013, DR-023 y mapa de datos por producto.
+
+\section{Perímetro regulatorio financiero}
+La Lei 12.865/2013 (arts. 6 y 9) y la regulación del BCB distinguen actividades de instituciones de pago, sujetas a reglas específicas. La Resolução BCB 80/2021 y sus modificaciones (incluida 494/2025) requieren analizar la modalidad concreta; la iniciación regulada de pagos exige autorización, incluso sin tenencia de fondos \cite{payments,bcb80,bcbfaq}. La Resolução Conjunta 1/2020, con modificaciones, y la BCB 406/2024 regulan Open Finance y modalidades de iniciación \cite{openfinance}.
+
+\par\noindent\begin{tabularx}{\textwidth}{@{}L{3.5cm}YY@{}}
+\toprule\rowcolor{Pale}\textbf{Actividad} & \textbf{Hipótesis jurídica} & \textbf{Prueba decisiva}\\\midrule
+Extracción y conciliación & Software de soporte, en principio. & Sin instrucciones de pago ni disposición de fondos.\\
+Preparar / transmitir órdenes & Puede ser outsourcing o actividad regulada según rol real. & Quién contrata, autoriza, transmite y responde.\\
+Iniciación / ejecución & Evaluar modalidad, autorización y participación de terceros. & Mandatos, APIs, permisos y entidad ejecutora.\\
+Custodia / administración & Mayor exposición regulatoria; no acreditada. & Titular de cuentas, control y flujos de fondos.\\\bottomrule
+\end{tabularx}\par
+\textbf{Conclusión \risk{REG-001}.} El uso de conectores bancarios no prueba que Abstra sea institución de pago ni que esté exenta. Clasificar cada flujo; obtener opinión brasileña y verificar registros BCB por entidad. Si vende a entidades reguladas, analizar obligaciones indirectas de outsourcing y nube, p. ej. CMN 4.893/2021 para instituciones de su ámbito \cite{cmn}. DR-014, DR-015 y DR-024 son prioritarias.
+
+\newpage
+\section{IA, decisiones automatizadas y responsabilidad operativa}
+La responsabilidad depende de la función contratada, el control de la operación, el daño y el nexo causal. En Brasil, los arts. 186, 389, 402--403, 421-A, 422 y 927 del Código Civil son referencias para incumplimiento, daños y asignación contractual de riesgos \cite{civil}. Si se adoptan decisiones exclusivamente automatizadas sobre datos personales que afecten intereses de titulares, examinar el derecho de revisión e información del art. 20 LGPD; no toda automatización contable queda comprendida. El PL 2338/2023 figura en el trámite de la Cámara como pendiente de parecer; se trata como riesgo de cambio normativo, no como ley vigente \cite{aibill}.
+
+D11 midió reglas convencionales sobre 313 recibos SROIE reservados: exactitud conjunta de cuatro campos de 28.1\%, y del total de 65.2\% \cite{technical}. No son tasas de error de Abstra ni probabilidades de pagos incorrectos; el benchmark no ejecutó su servicio, y el prototipo D10 está diferido. La evidencia sí justifica exigir validación por tipo de documento y medir errores que superan controles.
+
+\begin{center}\small
+\begin{tikzpicture}[node distance=4mm, n/.style={draw=Slate,fill=Pale,rounded corners=2pt,align=center,text width=3.4cm,minimum height=11mm},a/.style={-{Latex[length=2mm]},draw=Slate}]
+\node[n] (a) {Extracción\par errónea};
+\node[n,right=of a] (b) {Validación\par insuficiente};
+\node[n,right=of b] (c) {Orden o asiento\par incorrecto};
+\node[n,right=of c,fill=white,draw=Alert] (d) {Pérdida / reclamo /\par incumplimiento};
+\draw[a] (a)--(b);\draw[a] (b)--(c);\draw[a] (c)--(d);
+\end{tikzpicture}\par
+{\footnotesize Figura 2. Escenario causal hipotético \risk{AI-001}; cada transición requiere evidencia y controles independientes.}
+\end{center}
+\textbf{Controles a demostrar:} cotejo de importes y beneficiarios; revisión humana según materialidad; segregación de funciones y doble aprobación para pagos críticos; idempotencia, límites, alertas, conciliación posterior, recuperación y trazabilidad de cambios de modelo. DR-024 debe incluir diagramas de autorización y pruebas de fallos; no asumir que las funciones publicitadas están activadas en cada cliente. Para el proveedor de IA, verificar términos, continuidad, indemnidades y alternativas (DR-011, DR-023; \risk{DEP-001}).
+
+\section{Ciberseguridad y continuidad operativa}
+Abstra declara entornos segregados, MFA/SSO, auditoría, respaldos probados y pentest externo anual; ofrece un Trust Center bajo NDA \cite{security,infosec}. La política de privacidad describe código y configuraciones desplegados como almacenados sin cifrar, mientras que términos y página de seguridad anuncian cifrado en reposo \cite{privacy,terms,security}. Puede ser una diferencia de capa, alcance o versión documental: es una discrepancia que exige reconciliación, no prueba de exposición de secretos ni de incumplimiento.
+
+\par\noindent\begin{tabularx}{\textwidth}{@{}L{3.3cm}YL{2.8cm}@{}}
+\toprule\rowcolor{Pale}\textbf{Evento potencial} & \textbf{Control que debe verificarse} & \textbf{Solicitud}\\\midrule
+\risk{CYB-001}: credenciales / datos & Aislamiento, gestión de secretos, cifrado de artefactos, acceso privilegiado, revocación, pentest y remediación. & DR-016, 017, 020\\
+\risk{OPS-001}: portal externo & Autorización, términos, dependencia de proveedor y vías de acceso lícitas alternativas. & DR-015, 025\\
+\risk{DEP-001}: interrupción cloud/IA & SLAs, recuperación, RTO/RPO probados, portabilidad, sustitución de proveedor. & DR-020, 023\\\bottomrule
+\end{tabularx}\par
+La existencia de endpoints de resolución de CAPTCHA en D09 justifica revisar permisos de los portales, no afirmar uso indebido. Los términos web prohíben accesos no autorizados \cite{terms}. Bajo LGPD art. 48 y Resolução ANPD 15/2024, cuando el incidente pueda causar riesgo o daño relevante, el controlador comunica a autoridad y titulares en tres días hábiles desde el conocimiento pertinente, salvo regla específica; pactar aviso rápido del operador para posibilitarlo \cite{anpd15}. Solicitar evidencia real, historial, seguros y remediación. Una certificación de un proveedor de nube no certifica a Abstra.
+
+\newpage
+\section{Contratos comerciales y contingencias}
+Los términos web establecen, dentro de lo permitido por ley, exclusiones de daños indirectos, lucro cesante, pérdida de datos e interrupciones y un límite equivalente a lo pagado por el cliente durante los doce meses anteriores al hecho \cite{terms}. No se conoce su prevalencia frente a MSA, DPA, órdenes de compra o anexos negociados, ni su exigibilidad en cada supuesto. El límite contractual no elimina obligaciones legales frente a terceros o autoridades. D13--D16 documentan venta consultiva e implementación por especialistas, sin pricing contractual ni retención verificada \cite{commercial}. El alcance de obligaciones de entrega es determinante para distinguir software de servicios.
+
+\par\begingroup\small\noindent\begin{tabularx}{\textwidth}{@{}L{3.0cm}YY@{}}
+\toprule\rowcolor{Pale}\textbf{Cláusula} & \textbf{Revisión de acuerdos firmados} & \textbf{Driver económico}\\\midrule
+Responsabilidad / indemnidad & Cap agregado o por evento, excepciones por IP, privacidad, dolo, indemnidades y reclamaciones de terceros. & Pérdida retenida y riesgo de cola.\\
+SLA / continuidad & Uptime, créditos, exclusiones, RTO/RPO, plazos y remedios. & Costo de soporte y devoluciones.\\
+Implementación / IP & Aceptación, cambios de alcance, titularidad, reuso, horas incluidas y garantías de resultados. & Margen bruto y capacidad.\\
+Precio / renovación & Compromiso mínimo, descuentos, consumo, terminación, cesión y cambio de control. & ACV, churn, NRR y salida.\\
+Proveedores & Cap y SLA de terceros comparados con los ofrecidos a clientes, costos de cambio, retención de datos. & Riesgo no recuperable y COGS.\\\bottomrule
+\end{tabularx}\endgroup\par
+\textbf{Prueba de consistencia contractual.} Tomar muestra de clientes por ACV, vertical y modalidad de implementación (incluidos los de mayor exposición); reconciliar contratos con facturas y cobros. Solicitar DR-009, DR-011, DR-019, DR-022, DR-023 y DR-027. Revisar también el sustento de afirmaciones de ROI de marketing, sin considerar testimonios como garantías (\risk{CON-002}).
+
+\section{Expansión geográfica y portabilidad regulatoria}
+D08 prioriza Brasil en 2027--2028 y México en 2028--2029 como opción de crecimiento, no como base del caso; EE. UU. es secundario \cite{market}. La reforma brasileña (LC 214/2025, texto compilado) introduce IBS/CBS y cambios fiscales: demanda potencial, pero también obligaciones de actualización de parsers, pruebas y contratos \cite{taxbr}.
+
+\par\begingroup\small\noindent\begin{tabularx}{\textwidth}{@{}L{2.6cm}YY@{}}
+\toprule\rowcolor{Pale}\textbf{Dimensión} & \textbf{Brasil} & \textbf{México: hipótesis de entrada}\\\midrule
+Datos & LGPD y ANPD; mapa de flujos. & LFPDPPP publicada 20-03-2025; validar avisos, transferencias, derechos y contratos locales \cite{mxprivacy}.\\
+Fiscal & NF-e/NFS-e; adaptación a IBS/CBS. & CFDI y Anexo 20; integración con SAT/PAC según actividad, sin presumir certificación propia \cite{sat}.\\
+Financiero & Ley 12.865, BCB y Open Finance. & Calificar actividad ante marco financiero, Banxico/CNBV según función; distinguir software de servicios sujetos a autorización.\\
+Estructura & Emisor y operadora por verificar. & Comparar venta transfronteriza con filial: impuestos, facturación, contratación y soporte.\\\bottomrule
+\end{tabularx}\endgroup\par
+\risk{GEO-001}: supeditar ingresos mexicanos a validación de pilotos, permisos, costos de localización, asesoría local y términos de clientes. En EE. UU., revisar leyes estatales de privacidad y licencias de pagos si procede; no presupuestar entrada sin tesis comercial. DR-028.
+
+\section{Litigios, trabajo, fiscalidad y seguros}
+No existe revisión exhaustiva de procedimientos judiciales ni de pasivos. Solicitar litigios, investigaciones, notificaciones, certidões fiscales, nómina, contratos de trabajo y prestación de servicios, obligaciones intercompany, declaraciones y pólizas con deducibles, límites, exclusiones y vigencia (DR-018, 019, 021, 026, 029). Revisar dependencia del fundador, derechos laborales e IP de contratistas, clasificación laboral y fiscal de ingresos; \risk{LIT-001}, \risk{LAB-001}, \risk{TAX-001}. La ausencia de evidencia pública no equivale a ausencia de contingencias.
+
+\newpage
+\section{Implicaciones para la inversión y protecciones}
+\textbf{Priorización.} P0 identifica evidencia indispensable para resolver la decisión, no una probabilidad alta de infracción. Una deficiencia material que no pueda corregirse o asegurarse puede ser causa de descarte. Las propuestas son condicionales y se calibrarán con tamaño de ronda, poder de negociación y asesores; no se han acordado términos con la compañía.
+\par\begingroup\small\noindent\begin{tabularx}{\textwidth}{@{}L{2.5cm}YL{4.5cm}@{}}
+\toprule\rowcolor{Pale}\textbf{Riesgo} & \textbf{Criterio de resolución} & \textbf{Tratamiento propuesto}\\\midrule
+COR-001/002 & Emisor, cap table, derechos, activos y financiación reconciliados. & Condición de cierre; declaraciones y garantías.\\
+IP-001/002 & Cesiones, licencias y posibilidad de reutilización acreditadas. & Cesiones faltantes como condición; ajustar hipótesis de margen y moat.\\
+REG-001 & Opinión local y flujos autorizados; sin actividad material incompatible. & Condición de cierre; descarte si no es viable regularizar.\\
+DAT-001/002 & Mecanismo de transferencias, DPA, suboperadores y términos IA verificables. & Remediar brechas materiales antes de cierre; covenant para otras.\\
+AI-001 / CYB-001 & Controles probados; cuantificar y limitar pérdidas. & Hitos de seguridad, seguro adecuado y reporte de incidentes.\\
+CON-001/002 & Exposición contractual y reuso compatibles con margen previsto. & Revisión de contratos, ajuste de valuación y protecciones específicas.\\
+OPS-001 / DEP-001 & Permisos de acceso y alternativas de continuidad. & Sustituir flujos no autorizados; plan de continuidad y presupuesto.\\
+GEO-001 / TAX-001 & Costos y estructura fiscal verificables. & Hitos de expansión; ajustar caja y timing.\\
+LAB-001 / LIT-001 & Pasivos e investigaciones revelados, estimados y gestionables. & Disclosure, regularización o indemnidad específica si procede.\\\bottomrule
+\end{tabularx}\endgroup\par
+\subsection{Traducción cuantitativa (D22 y D17--D20)}
+El registro distinguirá probabilidad e impacto ordinales (1--5), evidencia y riesgo residual. No se asignarán probabilidades numéricas sin base. Para un evento anual binario y una pérdida condicional $L_i$ en USD, $EL_i=p_i\mathbb{E}[L_i\mid evento]$. La pérdida retenida se estima como daños exigibles, defensa, remediación e impacto de margen/caja, menos recuperaciones efectivamente cobrables, respetando caps, deducibles y exclusiones; no asumir que el cap alcanza multas, terceros o indemnidades exceptuadas.
+
+\textit{Ejemplo exclusivamente sintético:} si un incidente anual tiene probabilidad supuesta de 5\% y pérdida retenida de USD 350 mil, el valor esperado es USD 17,500 por año. No representa una estimación de Abstra. El escenario de cola conserva USD 350 mil de exposición condicional; si el evento interrumpe el negocio, modelar además runway y necesidad de capital, no solo la media.
+
+\par\begingroup\small\noindent\begin{tabularx}{\textwidth}{@{}L{4.2cm}Y@{}}
+\toprule\rowcolor{Pale}\textbf{Destino} & \textbf{Variable / acción}\\\midrule
+\texttt{Financial\_Model.xlsx} & Horas de implementación, COGS, CAC/ciclo enterprise, churn, G\&A de cumplimiento, caja y capital requerido.\\
+\texttt{Risk\_Simulation.ipynb} & Eventos discretos, severidad y dependencia (p. ej. incidente de datos y churn); escenarios de cola.\\
+\texttt{Valuation.xlsx} & Flujos ajustados y múltiplo coherente con mezcla SaaS/servicios; no duplicar pérdidas en tasa y cash flow.\\
+\texttt{Cap\_Table.xlsx} / \texttt{Term\_Sheet.tex} & Instrumentos, derechos y waterfall; condiciones, garantías y covenants.\\\bottomrule
+\end{tabularx}\endgroup\par
+\section{Conclusión}
+La viabilidad jurídica de Abstra es plausible como proveedor tecnológico, no demostrada. El riesgo central no es simplemente la regulación: es la posibilidad de que IP no reutilizable, contratos asimétricos, tratamiento de datos no verificable o ejecución financiera fuera del perímetro permitido impidan escalar con márgenes de software. Avanzar a revisión confirmatoria de los P0; si un riesgo material no tiene solución económica y jurídica razonable, reestructurar o descartar el deal. No emitir una autorización de inversión con la evidencia actual.
+
+\newpage
+\appendix
+\section{Founder Interview Questionnaire (D24)}
+\small
+\textit{Guion propuesto, no entrevista realizada.} Solicitar al fundador y a las funciones responsables respuestas verificables, documentos y ejemplos anonimizados. Registrar fecha, interlocutor, evidencia y seguimiento; mantener confidencialidad. Todas las solicitudes se encuentran pendientes de envío por tratarse de un case study público.
+\begin{longtable}{@{}L{1.1cm}L{8.4cm}L{2.6cm}L{3.0cm}@{}}
+\toprule\rowcolor{Pale}\textbf{ID}&\textbf{Pregunta / evidencia de respuesta}&\textbf{Riesgo}&\textbf{Data room}\\\midrule\endfirsthead
+\toprule\rowcolor{Pale}\textbf{ID}&\textbf{Pregunta / evidencia de respuesta}&\textbf{Riesgo}&\textbf{Data room}\\\midrule\endhead
+Q01 & ¿Qué entidad emitirá los títulos? ¿Qué entidades facturan, poseen IP y contratan personal? Mostrar organigrama y documentos. & COR-002 & DR-001, 005, 026\\
+Q02 & ¿Cuál es el capital total recibido por instrumento y ronda? ¿Existen SAFEs, deuda convertible, opciones o compromisos no reflejados? & COR-001 & DR-002--004\\
+Q03 & ¿Qué preferencias, vetos, derechos de información, anti-dilución o restricciones de salida tienen inversionistas? & COR-001 & DR-002, 003\\
+Q04 & ¿Qué ocurre si el fundador se separa? ¿Cómo se delegan poderes y se mantiene continuidad técnica? & COR-002, LAB-001 & DR-026, 029\\
+Q05 & ¿Quién posee el código cloud, parsers, datasets, marcas e integraciones? Mostrar cesiones y licencias de terceros. & IP-001 & DR-006--008\\
+Q06 & ¿Qué parte de los workflows de especialistas puede reutilizarse? Mostrar MSA y ejemplos de cesiones. & IP-001 & DR-008, 009\\
+Q07 & ¿Cómo distinguen el SDK MIT de la plataforma propietaria y verifican licencias de dependencias? & IP-002 & DR-007, 008\\
+Q08 & ¿Qué datos de facturas, bancos y empleados se reciben, dónde residen y quién determina fines? & DAT-001 & DR-010, 012, 013\\
+Q09 & ¿Qué proveedores reciben datos en desarrollo frente a ejecución? ¿Qué contratos garantizan ZDR y no entrenamiento? & DAT-002 & DR-011--013, 023\\
+Q10 & ¿Qué mecanismos de transferencia internacional utilizan y cómo prueban borrado y atención de derechos? & DAT-001 & DR-010, 013\\
+Q11 & ¿La plataforma puede iniciar, autorizar o ejecutar pagos? ¿En nombre de quién? Mostrar flujo de permisos y fondos. & REG-001 & DR-014, 015, 024\\
+Q12 & ¿Qué opinión o autorizaciones regulatorias existen? ¿Qué obligaciones trasladan clientes bancarios? & REG-001 & DR-009, 014, 015\\
+Q13 & ¿Cómo previenen duplicados, errores de importe y beneficiarios? ¿Cuándo se requiere aprobación humana? & AI-001 & DR-024\\
+Q14 & ¿Quién paga ante un error y qué pérdidas han observado? ¿Hay reclamaciones, reversión y seguro? & AI-001, CON-001 & DR-009, 016, 019\\
+Q15 & ¿Cómo se cifra el código desplegado y se gestionan secretos? Explicar la diferencia entre las políticas públicas. & CYB-001 & DR-017, 020\\
+Q16 & ¿Qué incidentes, pentests y pruebas de recuperación existen? Mostrar remediación y tiempos de aviso. & CYB-001, DEP-001 & DR-016, 017, 020\\
+Q17 & ¿Qué portales automatizan con autorización y qué alternativas tienen si cambian sus condiciones? & OPS-001 & DR-015, 025\\
+Q18 & ¿Cuáles son caps, excepciones, SLA y compromisos de implementación de los mayores clientes? & CON-001 & DR-009, 027\\
+Q19 & ¿Cómo sustentan ROI anunciado, churn, NRR y márgenes por línea? & CON-002 & DR-022, 027\\
+Q20 & ¿Cuál es el plan de sustitución de proveedores de IA y cloud y sus costos? & DEP-001 & DR-011, 020, 023\\
+Q21 & ¿Qué litigios, pasivos fiscales, laborales o investigaciones existen? ¿Qué cubren las pólizas? & LIT-001, TAX-001, LAB-001 & DR-018, 019, 021, 029\\
+Q22 & ¿Qué permisos, localización fiscal y presupuesto requiere México? ¿Qué clientes lo demandan? & GEO-001 & DR-028\\
+\bottomrule
+\end{longtable}
+
+\normalsize
+\newpage
+\section{Marco normativo y autoridades: mapa de verificación}
+\par\noindent\begin{tabularx}{\textwidth}{@{}L{3.2cm}YL{4.0cm}@{}}
+\toprule\rowcolor{Pale}\textbf{Autoridad / registro} & \textbf{Base / materia} & \textbf{Acción}\\\midrule
+Receita Federal / Junta Comercial & CNPJ, contrato social y registros; Código Civil para Ltda. & Obtener comprobantes oficiales y validar representación.\\
+INPI / titulares de derechos & Lei 9.609/1998 y licencias aplicables. & Cotejar IP, marcas y contratos de cesión.\\
+ANPD & LGPD; Res. 19/2024 y 15/2024. & Mapear tratamiento, transferencias y respuesta.\\
+BCB / CMN & Lei 12.865; BCB 80 y modificaciones, Open Finance, CMN 4.893. & Verificar actividad, registros y outsourcing.\\
+Congresso Nacional & PL 2338/2023, en trámite según ficha consultada. & Monitorizar cambios sin tratar propuesta como obligación.\\
+Receita / autoridades fiscales BR & LC 214/2025 y normas técnicas fiscales. & Revisar actualización de parsers y contingencias.\\
+SAT / autoridades financieras MX & CFDI Anexo 20 y marco financiero por actividad. & Validar pilotos y obligaciones antes de entrada.\\
+Autoridad de privacidad MX & LFPDPPP de 2025. & Confirmar autoridad y obligaciones vigentes con asesor local.\\\bottomrule
+\end{tabularx}\par
+\section{Solicitudes pendientes y trazabilidad D22--D23}
+Identificadores propuestos para los dos libros de la semana 6; aún no representan solicitudes enviadas. Los DR-001--025 conservan el catálogo acordado; DR-026--029 amplían gobierno, contratos, expansión y trabajo. P0: indispensable para decidir; P1: diligencia completa. Mantener los IDs estables al construir los Excel.
+\small
+\begin{longtable}{@{}L{2.1cm}L{8.2cm}L{2.7cm}L{1.6cm}@{}}
+\toprule\rowcolor{Pale}\textbf{DR}&\textbf{Documento / paquete}&\textbf{Riesgo}&\textbf{Prioridad}\\\midrule\endfirsthead
+\toprule\rowcolor{Pale}\textbf{DR}&\textbf{Documento / paquete}&\textbf{Riesgo}&\textbf{Prioridad}\\\midrule\endhead
+001--005 & Constitución, cap table diluido, pactos, instrumentos convertibles y organigrama. & COR-001/002 & P0\\
+006--008 & Cesiones IP, SBOM e inventario de componentes abiertos y propietarios. & IP-001/002 & P0/P1\\
+009--010 & MSA de clientes y DPA ejecutados. & CON-001, DAT-001 & P0\\
+011--013 & Contratos IA, suboperadores y mapa de transferencias. & DAT-001/002 & P0\\
+014--015 & Opinión regulatoria, permisos e integraciones bancarias. & REG-001 & P0\\
+016--017 & Registro de incidentes y pentests/auditorías. & CYB-001 & P0/P1\\
+018--019 & Litigios/investigaciones y pólizas. & LIT-001, CON-001 & P0/P1\\
+020--021 & Continuidad/recuperación y expedientes fiscales. & DEP-001, TAX-001 & P1\\
+022--023 & Cohortes, churn y contratos cloud/API. & CON-002, DEP-001 & P1\\
+024--025 & Controles de pagos y autorizaciones de automatización de portales. & AI-001, OPS-001 & P0/P1\\
+026 & Actas, poderes, beneficiarios, vesting y acuerdos intercompany. & COR-002 & P0\\
+027 & Muestra de órdenes, anexos SLA y facturación por línea. & CON-001/002 & P0\\
+028 & Plan jurídico, fiscal y comercial para México. & GEO-001 & P1\\
+029 & Contratos de trabajo/servicios, nómina y pasivos laborales. & LAB-001 & P1\\\bottomrule
+\end{longtable}
+\normalsize
+\textbf{Regla de evidencia:} marcar ``No solicitado -- sin acceso'' en D23; no confundir un documento público con la confirmación de un contrato privado. En D22, controles declarados no reducen automáticamente el riesgo residual. Incorporar las fuentes al registro central, con fecha, tipo, limitaciones y enlace. No publicar material confidencial, credenciales ni información personal innecesaria.
+
+\newpage
+\begin{thebibliography}{99}\small
+\bibitem{company} Abstra Investment Case, \textit{Company\_Report.tex} (D01), 12 dic. 2026. Fuente interna; referencias originales en el informe.
+\bibitem{market} Abstra Investment Case, \textit{Market\_Report.tex} (D08), sección de expansión geográfica. Fuente interna.
+\bibitem{technical} Abstra Investment Case, \textit{Technical\_Report.tex} y \textit{Benchmark.ipynb} (D09/D11), 14 dic. 2026. Resultados experimentales y análisis estático del SDK; no auditoría de producción.
+\bibitem{commercial} Abstra Investment Case, \textit{Business\_Model.tex} (D13--D16), arquitectura de ingresos, servicios y riesgos comerciales. Fuente interna.
+\bibitem{cnpj} Casa dos Dados, ficha secundaria de Abstra Serviços de Tecnologia Sociedade Limitada, CNPJ 37.405.458/0001-30. \url{https://casadosdados.com.br/solucao/cnpj/abstra-servicos-de-tecnologia-sociedade-limitada-37405458000130}.
+\bibitem{terms} Abstra, \textit{Terms of Service}, actualización declarada nov. 2024, §§3--6. \url{https://www.abstra.io/en/terms-of-service}.
+\bibitem{privacy} Abstra, \textit{Privacy Policy}, secciones Editor, Cloud, Third-Party Services y Data Use. \url{https://www.abstra.io/en/privacy-policy}.
+\bibitem{security} Abstra, \textit{Security and governance}, controles, Trust Center y FAQ. \url{https://www.abstra.io/en/product/security}.
+\bibitem{infosec} Abstra, \textit{Information Security Policy}, §§2--4 y 9. \url{https://www.abstra.io/en/information-security-policy}.
+\bibitem{civil} Brasil, Lei 10.406/2002 (Código Civil), texto compilado. \url{https://planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm}.
+\bibitem{software} Brasil, Lei 9.609/1998, protección de programas de computador. \url{https://planalto.gov.br/ccivil_03/leis/l9609.htm}.
+\bibitem{lgpd} Brasil, Lei 13.709/2018 (LGPD), texto compilado. \url{https://planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm}.
+\bibitem{anpd19} ANPD, Resolução CD/ANPD 19, 23 ago. 2024, transferencias internacionales y cláusulas estándar. \url{https://www.gov.br/anpd/pt-br/acesso-a-informacao/institucional/atos-normativos/regulamentacoes_anpd/resolucao-cd-anpd-no-19-de-23-de-agosto-de-2024}.
+\bibitem{anpd15} ANPD, Resolução CD/ANPD 15, 24 abr. 2024, comunicación de incidentes. \url{https://bibliotecadigital.mj.gov.br/bitstream/1/12879/2/RES_ANPD_2024_15.html}.
+\bibitem{payments} Brasil, Lei 12.865/2013, arts. 6 y 9. \url{https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12865.htm}.
+\bibitem{bcb80} BCB, Resolução 80/2021, modificada entre otras por Resolução 494/2025. \url{https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?numero=494&tipo=Resolu%C3%A7%C3%A3o+BCB}.
+\bibitem{bcbfaq} BCB, FAQ sobre autorización de instituciones de pago. \url{https://www.bcb.gov.br/meubc/faqs/s/autorizacao-para-funcionamento}.
+\bibitem{openfinance} BCB, Resolução 406/2024 (Open Finance), con referencia a Resolução Conjunta 1/2020. \url{https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?numero=406&tipo=Resolu%C3%A7%C3%A3o+BCB}. Ver modificaciones, incluidas Res. BCB 541/2025 y Conjunta 21/2026.
+\bibitem{cmn} CMN, Resolução 4.893/2021, seguridad y contratación de procesamiento, almacenamiento y nube. \url{https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?numero=4893&tipo=Resolu%C3%A7%C3%A3o+CMN}.
+\bibitem{aibill} Câmara dos Deputados, ficha de tramitación del PL 2338/2023. \url{https://www.camara.leg.br/proposicoesWeb/fichadetramitacao/?idProposicao=2487262}.
+\bibitem{taxbr} Brasil, Lei Complementar 214/2025, texto compilado. \url{https://planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm}.
+\bibitem{mxprivacy} México, Ley Federal de Protección de Datos Personales en Posesión de los Particulares, DOF 20 marzo 2025. \url{https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf} (identificación normativa; análisis local detallado pendiente).
+\bibitem{sat} SAT, Formato de factura electrónica (Anexo 20). \url{https://wwwmatnp.sat.gob.mx/consultas/35025/formato-de-factura-electronica-%28anexo-20%29}.
+\end{thebibliography}
+{\footnotesize Fuentes web localizadas/consultadas el 14 de diciembre de 2026. Reconfirmar vigencia y versiones al cierre. Documento académico-profesional; no constituye opinión jurídica formal, recomendación de inversión ni oferta de valores.}
+\end{document}
