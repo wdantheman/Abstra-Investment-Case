@@ -151,8 +151,37 @@ Fuera del portafolio de Avalancha & Sin vínculo público con Abstra; inversioni
 \band{\textbf{Modular:} cada carpeta tiene entradas, salidas y fuentes propias; se revisa o rehace por separado sin romper el caso.}
 \src{Abstra\_Repository\_Structure.md; Master Plan, secciones 2--8 y Deliverables Tracker (D01--D32).}
 \end{frame}
+% 05 (nueva)
+\begin{frame}[t]{05 / El repositorio: el caso completo, versionado y abierto}
+\tagline{Todo el caso vive en un repositorio público de GitHub: documentos, modelos, notebooks y fuentes.}
+\begin{columns}[T,onlytextwidth]
+\column{.55\textwidth}
+\centering
+{\setlength{\fboxsep}{0pt}\color{Grid}\fbox{\includegraphics[height=4.6cm,width=\dimexpr\linewidth-2pt\relax,keepaspectratio]{figures/repo_github.png}}}\par
+\vspace{.05cm}
+{\tiny\color{Muted}Captura de la página principal del repositorio, 15-dic-2026.}
+\column{.42\textwidth}
+{\scriptsize\color{Muted}REPOSITORIO}\par
+{\footnotesize\bfseries\color{Blue}\href{https://github.com/wdantheman/Abstra-Investment-Case}{github.com/wdantheman/\\Abstra-Investment-Case}}\par
+\vspace{.15cm}
+\begin{columns}[T,onlytextwidth]
+\column{.5\linewidth}\metric{Módulos}{9}{Deep}
+\column{.5\linewidth}\metric{Commits}{23}{Teal}
+\end{columns}
+\vspace{.05cm}
+\begin{itemize}\setlength{\itemsep}{1pt}\scriptsize
+\item \textbf{Una carpeta por módulo} (00--08), igual que el esquema de la slide anterior.
+\item \textbf{Ramas por módulo} (p.\,ej. \texttt{dev/project-management}) que se integran a \texttt{main} tras revisión.
+\item \textbf{Reproducible:} notebooks (benchmark, Monte Carlo) y \LaTeX{} se recompilan desde el repo.
+\item \textbf{Fuentes separadas:} información pública, supuestos, datos sintéticos y resultados propios.
+\end{itemize}
+\end{columns}
+\band{\textbf{Auditable:} cada cifra de la presentación se rastrea a su archivo, su fuente y el commit que la introdujo.}
+\src{github.com/wdantheman/Abstra-Investment-Case (rama \texttt{main}, commit fc32a36). Consulta 15-dic-2026.}
+\end{frame}
+
 % 05
-\begin{frame}[t]{05 / Control de cambios y agentes orquestados}
+\begin{frame}[t]{06 / Control de cambios y agentes orquestados}
 \tagline{Control de versiones (git): humanos y agentes proponen cambios trazables que se revisan antes de integrarse.}
 \begin{center}
 \begin{tikzpicture}[
