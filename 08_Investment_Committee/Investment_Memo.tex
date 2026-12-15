@@ -1,0 +1,257 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+\usepackage{lmodern,microtype,amsmath,amssymb}
+\usepackage[a4paper,margin=2.05cm,headheight=15pt]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{booktabs,tabularx,array,ragged2e,enumitem,titlesec,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\definecolor{Navy}{HTML}{24435D}
+\definecolor{Slate}{HTML}{527A9B}
+\definecolor{Pale}{HTML}{EDF3F7}
+\definecolor{Ink}{HTML}{28313A}
+\color{Ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\titleformat{\section}{\Large\bfseries\color{Navy}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\large\bfseries\color{Navy}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{12pt}{5pt}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\setlist{leftmargin=*,itemsep=2pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{Slate} ABSTRA | Investment Case Study}
+\fancyhead[R]{\small\color{Slate}\doccode}
+\fancyfoot[L]{\scriptsize Caso simulado | Corte documental: 14-dic-2026}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\source}[1]{\par{\footnotesize\color{Slate}\textit{Trazabilidad: #1}}\par}
+\newcommand{\callout}[1]{\par\noindent\colorbox{Pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par}
+\newcommand{\eyebrow}[1]{{\small\color{Slate}\textsc{#1}}\par}
+\newcommand{\usd}{\text{USD}}
+% D29 | 08_Investment_Committee/Investment_Memo.tex
+% Compilar dos veces con pdfLaTeX. No requiere archivos externos.
+\newcommand{\doccode}{D29 | Investment Memorandum}
+\hypersetup{pdftitle={Abstra -- Investment Committee Memorandum}}
+\begin{document}
+\eyebrow{D29 / Investment Committee Memorandum}
+{\huge\bfseries\color{Navy} Abstra}\par
+{\Large Automatización programable de operaciones financieras}\par
+{\small Brasil | Enterprise software / AI | Evaluación de inversión temprana}\par
+\section{Executive Summary}
+\callout{\textbf{Decisión solicitada: PROCEED TO DUE DILIGENCE.} Autorizar diligencia confirmatoria y negociación indicativa; no aprobar el cierre ni comprometer capital. La oportunidad depende de la transición de un negocio híbrido de software y servicios a ingresos recurrentes con menor esfuerzo marginal de entrega.}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}Y r Y r@{}}
+\toprule\rowcolor{Pale}\multicolumn{4}{l}{\textbf{Snapshot indicativo [H] -- USD millones salvo porcentajes}}\\\midrule
+Ticket & 2.00 & Fondo hipotético & 50.00\\
+Pre / post-money & 15 / 20 & Ronda primaria & 5.00\\
+Participación inicial / final & 10 / 7\% & Horizonte contractual & 7 años\\
+MOIC esperado D27 & 2.76x & Objetivo esperado & 3.00x\\
+Proceeds esperados & 5.51 & Aporte bruto al fondo & 11.02\%\\\bottomrule
+\end{tabularx}\end{center}
+\textbf{Por qué investigar.} Abstra (fundada en 2020; YC S21) aborda procesos financieros costosos, repetitivos y auditables. La oferta de Python, IA e integraciones permite resolver casos complejos sin desarrollar desde cero la plataforma. Los casos públicos dan señales de valor y expansión dentro de cuentas, aunque no permiten conocer ARR, NRR ni rentabilidad reales. La demanda regional puede ser suficiente; el cuello de botella está en precio, entrega y reutilización.
+
+\textbf{Por qué no invertir todavía.} El SDK MIT y los modelos comerciales de IA limitan la exclusividad tecnológica. D14--D17 sugieren que la intensidad de servicios restringe margen y escala. En el caso Base el ARR proyectado de 2031 es USD 7.56 M y el MOIC contractual es 0.71x. Con los pesos de juicio de D19, el waterfall de D27 arroja 2.76x esperados, inferior a 3x. Además, no se ha verificado el emisor, capitalización, contratos, IP ni el perímetro de pagos y datos.
+
+\textbf{Solicitud al comité.} Obtener evidencia P0 y entrevistas, reconciliar D07/D17/D19/D27, validar el presupuesto y el precio con el waterfall actualizado; volver al comité con decisión Invest o Pass. No existe una ronda abierta, precio aceptado ni acceso a data room acreditados en los archivos.
+\source{Master Plan, semana 8; D01--D28; Executive Summary D31 (recomendación y parámetros).}
+\vfill
+{\footnotesize\textbf{Convención de evidencia.} [D] dato documental público consignado en los informes; [S] fuente secundaria; [M] medición propia del proyecto; [H] hipótesis, extrapolación o resultado de modelo; [P] información privada pendiente. Las fuentes externas no se revalidaron para este memo. Los resultados no constituyen datos financieros reales ni una oferta de valores.}
+\newpage
+\section{Investment Thesis}
+La inversión sería una apuesta sobre productividad de entrega y economía de distribución, no sobre exclusividad del motor de código. El mecanismo causal propuesto es: reutilización de conectores y workflows $\rightarrow$ menos horas de implementación y soporte $\rightarrow$ mayor margen y capacidad $\rightarrow$ mayor ARR y valor de salida. Cada eslabón debe ser medido; un aumento de ventas sin productividad puede agravar el burn.
+\begin{tabularx}{\linewidth}{@{}L{2.6cm}Y Y@{}}
+\toprule\rowcolor{Pale}Hipótesis & Evidencia y estado & Refutación / prueba exigida\\\midrule
+H1 Mercado & D07: demanda amplia [H]; ACV revisado a la baja. Parcial. & Contratos no soportan precios; recalcular SAM y captura.\\
+H2 Producto & Casos públicos y ventaja build/buy estimada. Parcial. & TCO, precisión y tiempo sin ventaja en prueba equivalente.\\
+H3 Escala & D14 modela 4.3 especialistas por USD 1 M. No acreditada. & Esfuerzo por cliente no disminuye por cohortes.\\
+H4 Moat & Contenido fiscal y operación potencialmente reutilizables. Parcial. & Código y contenido replicables sin costo de cambio material.\\
+H5 Expansión & LatAm amplía demanda; Brasil aporta especificidad. No acreditada. & Localización y venta anulan economías de escala.\\
+H6 Retorno & D27: 2.76x esperado frente a 3x. No satisfecha al precio modelado. & No existe precio/términos viables que superen umbral.\\\bottomrule
+\end{tabularx}
+\section{Company Overview}
+\textbf{Historia y equipo.} Fundada por Bruno Vieira Costa en 2020, Abstra pasó de no-code para aplicaciones internas a low-code programable y automatización financiera. YC S21 y el financiamiento de 2022 aportan señales externas de selección, no garantía de desempeño. D01 identifica clientes enterprise y casos como Jusbrasil, ClickBus, Stays y BeFly. No hay evidencia de contratos vigentes ni de composición actual completa del equipo directivo.
+
+\textbf{Financiamiento y mandato.} Seed documentada de USD 2.3 M en enero de 2022 [D]; agregado histórico de USD 3.12 M [S] sin conciliación. El origen brasileño, capital reportado inferior a USD 10 M y ausencia de vínculo público con el portafolio de Avalancha permiten elegibilidad preliminar. Confirmar todas las rondas, convertibles, cap table y conflicto de portafolio. No atribuir los USD 50 M hipotéticos al fondo real.
+
+\textbf{Screening.} D03 asigna 2.95/5; ajustado por confianza 2.54/5. Solo un tercio de criterios cuenta con evidencia primaria según el registro; la alerta de modelo de negocio motiva investigación adicional, no aprobación.
+\source{D01 Company Report, D02 Funding History, D03 Screening Scorecard, hoja Resumen; D09--D20.}
+\newpage
+\section{Market Opportunity}
+\subsection{Definición y sizing}
+El comprador económico es el CFO, controller o responsable de operaciones financieras de empresas medianas y grandes; el champion puede ser un analista técnico o un equipo de ingeniería. El problema cruza ERP, bancos, facturación y controles, con especial relevancia en Brasil. D07 utiliza un modelo bottom-up por número de empresas, elegibilidad, precio y capacidad. Para segmentos $s$:
+\[TAM=\sum_s N_s p_s,\qquad SAM=\sum_s N_s q_s p_s,\qquad SOM_{cap}=N_{activos,cap}\,\overline p.\]
+Aquí $q_s$ es la fracción servible; $p_s$ es ACV hipotético. El SOM de demanda se restringe por vendedores, capacidad de implementación y churn.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule\rowcolor{Pale}D07 original [H], USD M & TAM & SAM & SOM 2031\\\midrule
+Brasil & 2,156 & 810 & 14.6\\
+LatAm (Brasil + México + resto) & 4,037 & 1,554 & 18.1\\
+Brasil limitado por capacidad & -- & -- & 8.53\\\bottomrule
+\end{tabularx}\end{center}
+El universo brasileño de D05 es de 85,441 empresas con al menos 50 personas; la estimación servible es de unas 21,496. El segmento de 250 o más concentra cerca del 70\% del SAM original. No confundir número de empresas con cuentas alcanzables ni TAM con ingresos previstos.
+\subsection{Revisión de precio y restricción de capacidad}
+El libro D07 conserva 192.1 clientes activos y ACV medio de USD 44,419; D14 triangula USD 19,000 de software a partir de valor económico, precios y señales de clientes. Al conservar el número de clientes, el SOM de suscripción cae a $192.1\times19,000\simeq\usd\,3.65$ M (referencia en D17). D14 afirma adoptar esa revisión, pero el archivo D07 entregado aún muestra USD 8.53 M. No son dos estimaciones independientes ni debe trasladarse mecánicamente el ajuste a todo TAM/SAM sin rehacer los segmentos. D17 usa ARR de suscripción más uso y un plan de plantilla distinto, por lo que su Base de USD 7.56 M no contradice por sí solo aquel SOM restringido.
+\subsection{Timing y expansión}
+La transición fiscal brasileña, la disponibilidad de IA documental y la presión por automatizar controles son catalizadores plausibles; también reducen las barreras para los competidores. México puede ampliar el mercado, pero requiere adaptación fiscal, bancaria, contractual y comercial. Priorizar prueba de repetibilidad doméstica y luego pilotos internacionales con costos y demanda verificables.
+\callout{\textbf{Implicación VC.} Un EV de USD 500 M a 8x ARR exige USD 62.5 M de ARR. Con el SAM original representa 7.7\% de Brasil o 4.0\% de LatAm; bajo la revisión de precio, la exigencia aumenta. A 4x serían USD 125 M. Mercado amplio no equivale a distribución viable.}
+\source{D05 Market Report; D07 Market Sizing, Viabilidad B11:B13; D14 Business Model; D17 Que\_debe\_ser\_cierto.}
+\newpage
+\section{Competitive Position}
+\begin{tabularx}{\linewidth}{@{}L{3cm}YY@{}}
+\toprule\rowcolor{Pale}Alternativa & Amenaza & Respuesta que Abstra debe acreditar\\\midrule
+Simetrik & Conciliación especializada y capacidad comercial. & Mayor flexibilidad en procesos heterogéneos y TCO.\\
+Qive & Datos y documentos fiscales brasileños. & Conectores y control transversal, sin perder profundidad fiscal.\\
+n8n / RPA & Orquestación flexible, ecosistema y menor dependencia. & Menor esfuerzo total, gobierno y soporte enterprise.\\
+Python + LLM interno & Control del código y costo marginal de inferencia bajo. & Menor tiempo hasta producción y costo de mantenimiento.\\\bottomrule
+\end{tabularx}
+La ventaja potencial es la combinación de programabilidad, trazabilidad y contenido localizado. Ningún atributo aislado demuestra moat. Solicitar win/loss, motivos de renovación, sustituciones, contratos perdidos, exportación de workflows y referencias de clientes. Medir costo de cambio sin confundirlo con fricción contractual artificial.
+\section{Product \& Technology}
+\textbf{Arquitectura observable.} D09 describe workflows en Python (forms, jobs, hooks), integración de datos y ERP, extracción con IA, aprobaciones y operación gestionada. Es una lectura del producto y el SDK público, no una auditoría de arquitectura interna. El SDK está bajo MIT; no se conocen plenamente los activos propietarios, proveedores, licencias ni datos de producción.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}Y r L{2.5cm}@{}}
+\toprule\rowcolor{Pale}Indicador D11 & Resultado & Origen\\\midrule
+Reglas Python, SROIE, 313 recibos: exactitud por campo & 73.3\% & Medido [M]\\
+Cuatro campos correctos por recibo & 28.1\% & Medido [M]\\
+LLM comercial con ejemplos seleccionados: F1 & 98.2\% & Publicado [D]\\
+Extracción LLM, 1,000 documentos & USD 0.6--25 & Extrapolado [H]\\
+Réplica: costo mediano / esfuerzo & USD 133 mil / 24 meses-ing. & Extrapolado [H]\\
+TCO build/buy 3 años (250--499 empleados) & 1.8x & Extrapolado [H]\\\bottomrule
+\end{tabularx}\end{center}
+No comparar F1 con exactitud como si fueran la misma métrica. No se ejecutó Abstra: el notebook mide reglas y analiza estáticamente el SDK; el resto combina resultados publicados y simulaciones. D10 sigue pendiente. La prueba decisiva es conciliación con documentos brasileños y etiquetas conocidas, mismas entradas y criterios para Python, LLM, n8n y Abstra si se obtiene acceso. Medir precisión, falsos positivos, intervención humana, latencia, auditoría, mantenimiento y TCO.
+\textbf{Implicación.} El código es replicable; el contenido fiscal, los conectores, las plantillas y la operación pueden crear una ventaja económica, condicionada a derechos de reutilización y velocidad de ejecución. No capitalizar una supuesta patente o barrera exclusiva sin prueba.
+\source{D06 Competitors; D09 Technical Report; D11 Benchmark, secciones 2--5; D12 evaluación de moat.}
+\newpage
+\section{Business Economics}
+\subsection{Captura de valor y modelo híbrido}
+D13 identifica suscripción, uso, implementación y servicios recurrentes de mantenimiento/sustentación. La estructura comercial observada es híbrida, pero la mezcla contable efectiva está pendiente. Separar ingresos de software de servicios; ARR incluye suscripción y uso recurrente conforme a D17, no proyectos puntuales. El valor para el cliente puede surgir de horas liberadas, contrataciones evitadas, cierre más rápido y controles. Las horas liberadas no siempre se convierten en caja.
+\[B_1=12hwa,\qquad C_1=12p+I,\qquad ROI_1=(B_1-C_1)/C_1.\]
+Con $h$ horas mensuales, $w$ costo por hora, $a$ fracción automatizada, $p$ cuota e $I$ implementación. Agregar supervisión, mantenimiento, ramp-up y errores. D14 utiliza costo cargado brasileño de USD 13.26/h; al precio de lista de D07, solo Onfly recupera en un año bajo los supuestos de casos modelados; al ACV triangulado también Jusbrasil y CMM. Los casos son afirmaciones comerciales y no pruebas independientes de ROI.
+\subsection{Unit economics [H]}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule\rowcolor{Pale}Cliente ponderado en régimen & Bear & Base & Bull\\\midrule
+ACV software (USD) & 13,300 & 19,000 & 44,420\\
+Ingresos por cliente (USD/año) & 31,988 & 30,275 & 57,041\\
+Servicios / ingresos & 58\% & 31\% & 7\%\\
+Margen bruto & 13\% & 58\% & 82\%\\
+Especialistas por USD 1 M ingresos & 11.5 & 4.3 & 0.6\\
+Payback CAC (meses) & No recupera & 9.4 & 2.8\\
+LTV 5 años / CAC & 0.5x & 5.2x & 17.2x\\\bottomrule
+\end{tabularx}\end{center}
+D16 estima CAC Base de USD 13,890 y churn de 10\%; no son KPIs de la empresa. El margen de software cercano a 80\% es una hipótesis del análisis. El margen consolidado depende del esfuerzo de construcción y mantenimiento, no solo del volumen. D14 estima unos 16 especialistas para sostener la escala de USD 3.65 M con su aproximación Base; no extrapolar esa relación de ingresos totales a ARR sin reconciliar mezclas.
+\subsection{Go-to-market y escalabilidad}
+Land-and-expand: ocho de nueve casos publicados muestran expansión según D16 (p. ej., Stays de un proceso a más de 20); no hay NRR observado. El ICP técnico puede construir sus workflows, mientras que el comprador sin ese perfil demanda especialistas. El camino Bull exige que el cliente o un partner asuma más construcción y que las plantillas reduzcan el esfuerzo. Pedir cohortes por tipo de implementación, ACV contratado, horas, utilización, margen por línea y churn; contrastar CAC plenamente cargado y retención con facturación. Si el servicio es imprescindible y no se cobra a costo completo, una valuación SaaS no es defendible.
+\source{D13--D16 Business Model, Customer Analysis y Customer ROI (Economía, Unit\_Economics).}
+\newpage
+\section{Financial Projections}
+D17 proyecta 2027--2031 con detalle mensual. La adquisición está acotada por demanda comercial y capacidad de entrega; la base de clientes se ajusta por churn y expansión. Ingresos de software y servicios, plantilla, costos, capital de trabajo y caja se modelan por drivers. Los insumos iniciales (76 clientes, ARR USD 1.59 M y caja USD 1 M) son supuestos, no balances observados.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
+\toprule\rowcolor{Pale}2031 [H] & Bear & Base & Bull & Escala VC\\\midrule
+ARR (USD M) & 1.22 & 7.56 & 31.05 & 63.99\\
+Ingresos (USD M) & 1.84 & 9.29 & 29.10 & 58.34\\
+Clientes activos (aprox.) & 71 & 316 & 748 & 1,358\\
+NRR suscripción & 81\% & 104\% & 116\% & 120\%\\
+Margen bruto & 14\% & 51\% & 77\% & 78\%\\
+Margen EBITDA & $-50$\% & $-3$\% & 33\% & 27\%\\
+Caja final (USD M) & 1.19 & 4.82 & 18.00 & 26.23\\
+Especialistas (aprox.) & 16 & 40 & 38 & 69\\
+Ronda nueva (USD M) & 3 & 5 & 5 & 10\\\bottomrule
+\end{tabularx}\end{center}
+\textbf{Base.} El ARR pasa de USD 2.16 M (2027) a 7.56 M (2031); margen bruto 51\%, EBITDA negativo. D14 (58\% por cliente en régimen) no equivale al margen consolidado del modelo. La caja positiva supone financiamiento; no acredita runway actual. Escala VC requiere más capital inicial que la ronda indicativa: actualizar cap table y waterfall si se necesita ese importe. El modelo de D27 usa una estructura común de financiamiento, por lo que el retorno Escala VC no incorpora automáticamente todo el capital operativo adicional.
+\subsection{Sensibilidades y escala requerida}
+D17 estima que para alcanzar USD 62.5 M con ARR por cliente Base (USD 23,937) se necesitan unos 2,611 clientes, frente a 316 modelados. Con los mismos clientes, el ARR por cuenta tendría que alcanzar USD 197,847. El caso Escala VC combina mayor adquisición, expansión, churn menor y productividad, no una sola palanca. Con 40 especialistas como tope y la estructura Base, el esfuerzo tendría que caer a aproximadamente 0.087x el actual en el ejercicio univariado. D20 muestra que incluso cinco veces la plantilla y esfuerzo 0.28x no bastan con ACV Base (ARR máximo cercano a USD 37 M en esa matriz).
+
+\textbf{Riesgo de financiación.} D20 simula 10,000 iteraciones con supuestos triangulares independientes. Con plantilla Base, ARR P50 USD 8.72 M y necesidad adicional en 7.7\% de corridas; con plantilla Escala VC y supuestos de esa escala, ARR P50 USD 32.46 M, necesidad adicional 66\% y P95 USD 22.88 M. Son resultados condicionales, no frecuencias predictivas verificadas; no sumar esas probabilidades a los pesos discretos D19. Recalcular liquidez mensual, runway y dilución con datos reales y escenarios de financiamiento fallido.
+\source{D17 Financial Model, Escenarios, Supuestos y Que\_debe\_ser\_cierto; D20 Risk Simulation, secciones 5--9; D27 11\_Risk\_Simulation.}
+\newpage
+\section{Legal \& Risk Assessment}
+D21--D24 establecen una diligencia jurídica brasileña pendiente de confirmación local. No se ha acreditado infracción ni cumplimiento integral. D22 registra 17 riesgos candidatos; 15 vinculados a solicitudes P0 y 17 sin score inherente ni residual sustentado. Cero riesgos calificados como altos no significa ausencia de riesgos altos. No agregar pérdidas esperadas sin probabilidades justificadas ni dependencias.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}L{3.25cm}YY@{}}
+\toprule\rowcolor{Pale}Riesgo / evidencia & Impacto económico & Mitigación / condición\\\midrule
+COR-001/002; DR-001--005, 026 & Titularidad, derechos previos, dilución o ineligibilidad. & Acreditar emisor, poderes, beneficiarios y cap table conciliado. No cierre sin ello.\\
+IP-001/002; DR-006--009 & Pérdida de reutilización y mayor costo marginal. & Cesiones, inventario de licencias y contratos; remediar antes del cierre.\\
+REG-001; DR-014, 015, 024 & Actividad de pago no autorizada, suspensión o cambio de modelo. & Mapa de flujos y opinión local sobre rol efectivo y permisos. Descartar si no regularizable.\\
+DAT-001/002; DR-010--013, 023 & Restricciones LGPD, transferencia y pérdida de clientes. & DPA, suboperadores, usos de IA y mecanismos de transferencia; remediar brechas materiales.\\
+AI/CYB; DR-016, 017, 019, 020, 024 & Pagos erróneos, filtración, interrupción y pérdidas. & Aprobación humana, acceso mínimo, registros, recuperación, seguro si viable. Verificar eficacia.\\
+CON-001/002; DR-009, 022, 027 & SLA, indemnidades, reconocimiento de ingresos. & Contratos enterprise, límites de responsabilidad y finanzas reconciliadas.\\
+OPS/DEP; GEO/TAX; LAB/LIT & Dependencias, litigios y adaptación; costo y runway. & Proveedores críticos, continuidad, contingencias y presupuesto; protecciones específicas.\\\bottomrule
+\end{tabularx}\end{center}
+\textbf{Perímetro regulatorio.} Integrar bancos o automatizar pagos no demuestra por sí mismo una actividad financiera regulada. Debe verificarse quién ordena, autoriza, ejecuta y custodia fondos, si la compañía actúa por cuenta propia o ajena y qué licencias resultan necesarias. Validar LGPD, tratamiento de datos por proveedores de IA, transferencias y medidas de seguridad con asesoría local. Los límites públicos de responsabilidad (pagos de 12 meses previos) no sustituyen contratos enterprise negociados.
+
+\textbf{Traducción a términos.} Condiciones precedentes para asuntos materiales, ajuste de precio si se reduce el valor, declaraciones y garantías con anexos de revelación, indemnidades específicas cuando proceda, derechos de información y plan de remediación residual. No usar garantías contractuales para encubrir inviabilidad operativa o legal.
+\source{D21 Legal Report; D22 Risk Matrix, 07\_Dashboard y 06\_Deal\_Protections; D23 Data Room Request; D24 Founder Interview; D26 Term Sheet.}
+\newpage
+\section{Deal Structure}
+\subsection{Precio e instrumento propuestos [H]}
+\begin{tabularx}{\linewidth}{@{}L{4.5cm}Y@{}}
+\toprule\rowcolor{Pale}Término & Propuesta y rationale\\\midrule
+Emisor / instrumento & Entidad por identificar; suscripción primaria de capital preferente o equivalente permitido por su ley.\\
+Pre-money / ronda / ticket & USD 15 M / 5 M / 2 M. Otros USD 3 M sin inversionistas identificados. Fondo USD 50 M hipotético; concentración inicial 4\%.\\
+Capitalización FD & 10\% fondo, 15\% otros nuevos, 75\% previos, antes de ajustes; ESOP y convertibles deben conciliarse.\\
+Preferencia & 1x no participativa; mayor entre preferencia recuperable y conversión, sujeto a prelación y fondos distribuibles.\\
+Antidilución / pro-rata & Promedio ponderado de base amplia; derecho, no obligación, de mantener participación. Sin follow-on comprometido.\\
+Gobierno & Asiento u observador negociado, materias reservadas por clase, información trimestral y presupuesto anual.\\
+Cierre y salida & Condiciones precedentes D23, documentación definitiva y aprobación IC; ROFR, tag y drag negociados.\\\bottomrule
+\end{tabularx}
+\[\alpha_0=\frac{I}{V+R}=\frac2{15+5}=10\%,\qquad \alpha_T=\alpha_0(1-0.30)=7\%.\]
+D25 simula dilución acumulada de 30\%; la propiedad real depende de instrumentos, ESOP, precios y futuras rondas. Los porcentajes no describen accionistas reales. La preferencia de 1x no garantiza recuperar 1x: depende de los fondos distribuibles y demás series.
+\subsection{Valuation y disciplina de precio}
+D19 separa software de servicios, aplica múltiplos según crecimiento/margen y ajusta EV por caja/deuda para obtener equity. Los comparables públicos alrededor de 2x ingresos y la referencia de FloQast de alrededor de 8x son anclas del archivo, no múltiplos directamente intercambiables (ingresos vs. ARR, escala, fecha y mezcla). Un negocio intensivo en personal merece un múltiplo distinto del SaaS de alto crecimiento.
+
+El VC Method simplificado a cinco años usa equity esperado USD 83.36 M y dilución 30\%. Para objetivo esperado 3x, post-money teórico $83.36\times0.70/3=19.45$ M; pre-money USD 14.45 M tras restar la ronda. Esa cifra no es un máximo contractual: D19 simplifica las preferencias y D27 calcula la distribución por clases. El precio de USD 15 M es un escenario de negociación, no una aprobación. Reoptimizar precio, ticket, participación y términos con el waterfall y financiación coherentes. No compensar el déficit subiendo pesos o múltiplos sin evidencia.
+\source{D19 Valuation, Comparables, Múltiplos y VC\_Method; D25 Cap Table; D26 Term Sheet; D27 Fund Returns.}
+\newpage
+\section{Exit \& Fund Returns}
+D27 usa el equity de 2031 de D19 como proxy de salida contractual a siete años. No es una proyección a 2033. El waterfall considera preferencias sintéticas de las series y conversión; no representa derechos privados comprobados. Con capital total invertido USD 2 M, sin follow-on, $MOIC=P/I$ y $IRR=MOIC^{1/7}-1$ para una entrada y una salida. La contribución bruta es $P/50$, no DPI ni retorno neto a LPs.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}Yrrrrr@{}}
+\toprule\rowcolor{Pale}Caso D19 & Equity & Proceeds & MOIC & IRR anual & Peso\\\midrule
+Bear & 3.51 & 0.17 & 0.08x & $-29.9$\% & 30\%\\
+Base & 29.92 & 1.42 & 0.71x & $-4.7$\% & 45\%\\
+Bull & 207.93 & 14.55 & 7.28x & 32.8\% & 20\%\\
+Escala VC & 545.18 & 38.16 & 19.08x & 52.4\% & 5\%\\\bottomrule
+\end{tabularx}\end{center}
+{\footnotesize Importes USD M; IRR calculada del MOIC contractual no redondeado, no de la columna benchmark simple. Pesos de juicio, no probabilidades observadas.}
+\[\mathbb E[P]=5.5105\ \text{M},\qquad \mathbb E[MOIC]=2.7552\text{x}.\]
+Pérdida de capital en 75\% del peso asignado, probabilidad discreta de MOIC $\geq10$x de 5\%; ninguno devuelve el fondo. El esperado no es una TIR esperada. D19 (preferencia simplificada) presenta 3.053x; D27 reduce a 2.755x por distribución entre series. Es el criterio más completo disponible, pero las preferencias son hipotéticas.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule\rowcolor{Pale}Stress de salida (USD M) & MOIC simple & MOIC waterfall & Aporte fondo\\\midrule
+0 & 0.00x & 0.00x & 0.0\%\\
+30 & 1.05x & 0.71x & 2.86\%\\
+100 & 3.50x & 3.06x & 12.24\%\\
+300 & 10.50x & 10.50x & 42.0\%\\
+500 & 17.50x & 17.50x & 70.0\%\\
+1,000 & 35.00x & 35.00x & 140.0\%\\\bottomrule
+\end{tabularx}\end{center}
+Con 7\% de propiedad al exit, en el modelo proporcional, $E_{10x}=20/0.07=285.7$ M y $E_{1xF}=50/0.07=714.3$ M. Son umbrales de equity, no EV. El objetivo de escala de EV 500 M no es idéntico a devolver el fondo. El déficit de proceeds esperados para 3x es USD 0.49 M; no se resuelve necesariamente con una rebaja lineal de precio.
+
+\textbf{Salida.} D28 propone investigar ERP (TOTVS, SAP), software financiero, automatización, BPO y private equity. Validar adquisiciones comparables, integración, escala y recurrencia; no hay evidencia de interés de compradores ni IPO como caso base. Incorporar nuevas rondas, preferencias, impuestos, fees, carry y flujos reales antes de comprometer capital.
+\source{D19 VC\_Method; D27 05\_Investment\_Returns, 08\_Return\_Thresholds, 10\_Risk\_Weighted y 15\_Dashboard; D28 13\_Exit\_Mapping.}
+\newpage
+\section{Investment Decision}
+\callout{\textbf{PROCEED TO DUE DILIGENCE.} La oportunidad merece recursos acotados de investigación por su problema medible y potencial de producto. No supera aún el criterio de retorno esperado y no se ha acreditado la escalabilidad ni la situación jurídica. No se solicita desembolso ni exclusividad.}
+\subsection{Condiciones para regresar al comité}
+\begin{tabularx}{\linewidth}{@{}L{2.4cm}YY@{}}
+\toprule\rowcolor{Pale}Frente & Evidencia / acción requerida & Criterio de decisión\\\midrule
+Mandato y corporate & D23 P0: emisor, cap table, historia de rondas y conflicto. & Elegibilidad y derechos acreditados; si no cumple, Pass.\\
+Comercial & Facturas, contratos y cohortes; ARR/NRR, margen por línea y esfuerzo de entrega. & Reutilización demostrada, precio realizado y crecimiento compatible con margen.\\
+Producto & Piloto D10 y comparables con datos etiquetados; referencias de clientes. & TCO y calidad aceptables; controles y derechos de reutilización verificados.\\
+Finanzas & Reconciliar D07/D17/D19/D27, caja, plan de rondas y múltiples; ampliar a siete años. & 3x esperado como mínimo del modelo, escenario de éxito defendible y capital suficiente.\\
+Legal & Cerrar evidencias P0 materiales, opinión brasileña, contratos y plan residual. & Riesgos materiales lícitos y mitigables antes del cierre; si no, Pass.\\\bottomrule
+\end{tabularx}
+\subsection{Agenda propuesta (no acordada)}
+Primero: solicitar data room y entrevistar fundador/CFO sobre composición de ingresos, cohortes y financiación; en paralelo validar emisor e IP. Segundo: obtener referencias y piloto; recalibrar demanda, capacidad y modelo mensual con datos observados. Tercero: modelar ronda real, preferencias, financiamiento adicional y cash flows; negociar precio y condiciones sin obligación. Cuarto: comité de confirmación, con decisión expresa, evidencia restante y responsable de cierre por asignar. No se inventan fechas, presupuestos ni contrapartes comprometidas.
+\subsection{Reglas de reversión}
+\textbf{Invest}: todas las condiciones materiales satisfechas, retorno al precio negociado por encima del umbral y comparación favorable con alternativas reales del pipeline. \textbf{Pass}: ineligibilidad, actividad esencial no regularizable, falta de derechos materiales, dependencia de servicios no convertible, o ningún precio/estructura negociable compatible con el retorno y la financiación. \textbf{Proceed}: persisten brechas resolubles y el valor de la información justifica el costo de diligencia.
+\subsection{Control de consistencia y fuentes}
+D07 conserva ACV de lista y SOM USD 8.53 M; D14/D17 usan USD 19 mil y USD 3.65 M de suscripción. D19 cinco años vs. D27 siete: actualizar proyecciones y bridge EV-equity. Escala VC D17 incorpora ronda USD 10 M vs. USD 5 M indicativos: recálculo de propiedad y waterfall obligatorio. D10 no ejecutado y scores D22 no sustentados. No se han modificado archivos de origen ni ejecutado de nuevo los notebooks.
+\source{D01--D28, registros de fuentes de cada informe y workbook; D29--D32, Master Plan semana 8. Los umbrales y agenda de confirmación son criterios de este caso simulado, no políticas acreditadas de Avalancha Ventures.}
+\end{document}

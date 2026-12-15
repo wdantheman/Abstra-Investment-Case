@@ -1,0 +1,362 @@
+% D30 | 08_Investment_Committee/IC_Presentation.tex
+% pdflatex IC_Presentation.tex (dos pasadas). Una página por frame, sin overlays.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+\usepackage{lmodern,booktabs,tabularx,array,ragged2e,tikz,pgfplots}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\pgfplotsset{compat=1.18}
+\definecolor{Night}{HTML}{10233C}
+\definecolor{Deep}{HTML}{163D69}
+\definecolor{Blue}{HTML}{1769C2}
+\definecolor{Teal}{HTML}{007F78}
+\definecolor{Mint}{HTML}{4BE0C5}
+\definecolor{Amber}{HTML}{E99B26}
+\definecolor{Red}{HTML}{C43B50}
+\definecolor{Ink}{HTML}{142C42}
+\definecolor{Muted}{HTML}{4C6175}
+\definecolor{Pale}{HTML}{EAF1F7}
+\definecolor{Grid}{HTML}{D6E1EB}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=0.65cm,text margin right=0.65cm}
+\setbeamercolor{normal text}{fg=Ink,bg=white}
+\setbeamercolor{frametitle}{fg=white,bg=Night}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamertemplate{frametitle}{\nointerlineskip\begin{beamercolorbox}[wd=\paperwidth,sep=0.28cm,leftskip=0.37cm]{frametitle}\insertframetitle\end{beamercolorbox}}
+\setbeamertemplate{footline}{\leavevmode\hbox{\begin{beamercolorbox}[wd=.88\paperwidth,ht=2.5ex,dp=1ex,leftskip=.65cm]{normal text}\tiny\color{Muted} ABSTRA / D30 \quad | \quad CASO SIMULADO \quad | \quad DICIEMBRE 2026\end{beamercolorbox}\begin{beamercolorbox}[wd=.12\paperwidth,ht=2.5ex,dp=1ex,center]{normal text}\tiny\color{Muted}\insertframenumber/\inserttotalframenumber\end{beamercolorbox}}}
+\setbeamertemplate{itemize item}{\color{Teal}\small\raise.15ex\hbox{\textbullet}}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcommand{\tagline}[1]{\par{\small\color{Muted}#1}\par\vspace{0.12cm}}
+\newcommand{\src}[1]{\par\vfill{\tiny\color{Muted}Fuente: #1}\par}
+\newcommand{\metric}[3]{\begin{minipage}[t]{\linewidth}{\scriptsize\color{Muted}#1}\par\vspace{0.04cm}{\fontsize{22}{24}\selectfont\bfseries\color{#3}#2}\par\end{minipage}\par}
+\newcommand{\band}[1]{\par\vspace{0.1cm}\noindent\colorbox{Pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small #1}}\par}
+\newcommand{\labelbar}[5]{\node[anchor=east,font=\small] at (-.08,#1) {#2};\fill[Pale] (0,#1-.15) rectangle (#5,#1+.15);\fill[#4] (0,#1-.15) rectangle (#3,#1+.15);}
+\pgfplotsset{baseaxis/.style={axis line style={Grid},tick style={Grid},tick label style={font=\scriptsize},label style={font=\scriptsize},legend style={draw=none,font=\scriptsize,fill=none},grid=major,grid style={Grid!75},ymin=0,axis lines=left}}
+\title{Abstra: Investment Committee}
+\author{Investment Case Study}
+\date{Diciembre 2026}
+\begin{document}
+% 01
+{\setbeamercolor{background canvas}{bg=Night}\setbeamercolor{normal text}{fg=white,bg=Night}\setbeamercolor{itemize/enumerate body}{fg=white}\setbeamercolor{itemize item}{fg=Mint}
+\begin{frame}[plain]
+\vspace{.28cm}
+{\small\color{Mint}\textbf{D30 / INVESTMENT COMMITTEE PRESENTATION}}\par
+\vspace{.9cm}
+{\fontsize{40}{44}\selectfont\bfseries\color{white} Abstra}\par
+\vspace{.15cm}
+{\LARGE\color{white} De automatización financiera\par a software escalable}\par
+\vspace{.6cm}
+{\color{Mint}\rule{2.3cm}{1.5pt}}\par
+\vspace{.25cm}
+{\large\bfseries\color{Mint} PROCEED TO DUE DILIGENCE}\par
+{\small\color{white} Autorizar diligencia confirmatoria, no desembolso.}\par
+\vfill
+{\scriptsize\color{white!75} Brasil | Enterprise software / AI | Caso simulado para Avalancha Ventures\hfill Diciembre 2026}
+\end{frame}}
+% 02
+\begin{frame}[t]{02 / Decisión y estructura indicativa}
+\tagline{El precio propuesto no alcanza el retorno esperado requerido por el modelo.}
+\begin{columns}[T,onlytextwidth]
+\column{.25\textwidth}\metric{Ticket (USD) [H]}{2 M}{Blue}
+\column{.25\textwidth}\metric{Pre-money (USD) [H]}{15 M}{Blue}
+\column{.25\textwidth}\metric{Ownership inicial}{10\%}{Teal}
+\column{.25\textwidth}\metric{MOIC esperado}{2.76x}{Red}
+\end{columns}
+\vspace{.25cm}
+\begin{columns}[T,onlytextwidth]
+\column{.56\textwidth}
+\textbf{Retorno esperado: umbral de 3x}\par
+\begin{tikzpicture}[x=1.65cm,y=.9cm]
+\fill[Pale] (0,0) rectangle (3.5,.52);
+\fill[Blue] (0,0) rectangle (2.75524,.52);
+\draw[Red,very thick] (3,-.13)--(3,.75) node[above,font=\scriptsize\bfseries] {3.00x};
+\node[white,font=\small\bfseries] at (1.37,.26) {2.76x};
+\node[anchor=west,font=\scriptsize,color=Muted] at (0,-.36) {Waterfall contractual; USD 5.51 M esperados};
+\end{tikzpicture}
+\column{.42\textwidth}
+\textbf{Solicitamos al comité}\par
+\begin{itemize}\setlength\itemsep{3pt}
+\item Verificar escala, retención y economía de entrega.
+\item Obtener evidencia privada y revisar precio.
+\item Regresar al IC antes de comprometer capital.
+\end{itemize}
+\end{columns}
+\band{\textbf{Postura:} la oportunidad merece investigación, pero todavía no una inversión aprobada. Fondo, ronda y métricas financieras son hipótesis del caso [H].}
+\src{Master Plan, semana 8; Term Sheet D26; Fund Returns, 10\_Risk\_Weighted y 15\_Dashboard.}
+\end{frame}
+% 03
+\begin{frame}[t]{03 / Tesis: financiar la productización del servicio}
+\tagline{La ventaja debe provenir de la economía de ejecución, no de la exclusividad de Python o de la IA.}
+\begin{center}
+\begin{tikzpicture}[node distance=.32cm, every node/.style={font=\small}, stepbox/.style={rounded corners=2pt,text=white,minimum height=1.06cm,text width=2.38cm,align=center,inner sep=4pt}]
+\node[stepbox,fill=Deep] (a) {Conectores y\\workflows reutilizables};
+\node[stepbox,fill=Blue,right=of a] (b) {Menos horas por\\implementación};
+\node[stepbox,fill=Teal,right=of b] (c) {Mayor margen\\y capacidad};
+\node[stepbox,fill=Night,right=of c] (d) {ARR escalable\\y retorno VC};
+\foreach \u/\v in {a/b,b/c,c/d}{\draw[-{Stealth},thick,Muted] (\u)--(\v);}
+\end{tikzpicture}
+\end{center}
+\vspace{.05cm}
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}\textbf{Hipótesis a confirmar}\par\small
+\begin{itemize}\item Mercado y ROI sostienen el ACV.\item Reutilización reduce esfuerzo marginal.\item Retención y expansión sostienen ARR.\end{itemize}
+\column{.48\textwidth}\textbf{Pruebas que pueden refutarla}\par\small
+\begin{itemize}\item Servicios crecen al ritmo de ingresos.\item Replicación barata y escaso switching cost.\item Precio y estructura no permiten retorno.\end{itemize}
+\end{columns}
+\band{Cada eslabón es una hipótesis causal. Validar horas, margen y retención por cohorte antes de atribuir una prima SaaS.}
+\src{D09--D12 Technical Report; D13--D16 Business Model; D17 Financial Model.}
+\end{frame}
+% 04
+\begin{frame}[t]{04 / Compañía: elegibilidad preliminar, tracción por verificar}
+\tagline{Abstra evoluciona desde no-code hacia automatización programable de operaciones financieras.}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[very thick,Grid] (0,0)--(12.8,0);
+\foreach \x/\yr/\txt in {0.9/2020/{Fundación\\Bruno Vieira Costa},4.4/2021/{Y Combinator\\S21},8.0/2022/{Seed anunciada\\USD 2.3 M},11.5/Actual/{Foco en operaciones\\financieras}}{\fill[Blue] (\x,0) circle (3pt);\node[above=3pt,font=\bfseries\small,text=Deep] at (\x,0){\yr};\node[below=4pt,align=center,font=\scriptsize] at (\x,0){\txt};}
+\end{tikzpicture}
+\end{center}
+\vspace{.25cm}
+\begin{columns}[T,onlytextwidth]
+\column{.34\textwidth}\metric{Screening D03}{2.95/5}{Blue}\small Ajustado por confianza: 2.54/5.
+\column{.32\textwidth}\metric{Capital reportado [S]}{3.12 M}{Teal}\small USD; agregado no reconciliado.
+\column{.30\textwidth}\textbf{Casos públicos}\par\small Jusbrasil, ClickBus, Stays y BeFly: señales de uso, no ARR auditado.
+\end{columns}
+\band{\textbf{Mandato:} origen latinoamericano, máximo USD 10 M levantados y sin vínculo público con Avalancha. Confirmar rondas, convertibles y conflicto de portafolio.}
+\src{D01 Company Report; D02 Funding History; D03 Screening Scorecard, Resumen.}
+\end{frame}
+% 05
+\begin{frame}[t]{05 / Problema: procesos costosos, repetitivos y críticos}
+\tagline{Comprador económico: CFO, controller o head de operaciones financieras de empresas medianas y grandes.}
+\begin{columns}[T,onlytextwidth]
+\column{.60\textwidth}
+\begin{tikzpicture}[node distance=.3cm, box/.style={rounded corners=2pt,minimum height=.75cm,text width=2.15cm,align=center,font=\small,fill=Pale},outputbox/.style={rounded corners=2pt,minimum height=.75cm,text width=2.15cm,align=center,font=\small,fill=Deep,text=white}]
+\node[box] (a) {Bancos y ERP};
+\node[box,below=of a] (b) {Facturas y NF-e};
+\node[box,below=of b] (c) {Hojas de cálculo};
+\node[outputbox,right=.6cm of b] (d) {Conciliar y validar};
+\node[outputbox,right=.45cm of d] (e) {Aprobar y reportar};
+\foreach \u in {a,b,c}{\draw[-{Stealth},Muted,thick] (\u.east)--(d.west);}
+\draw[-{Stealth},Muted,thick] (d)--(e);
+\end{tikzpicture}
+\column{.37\textwidth}
+\textbf{Valor económico}\par\small
+\begin{itemize}\item Horas y contrataciones evitadas.\item Menos errores, controles y auditoría.\item Cierre y aprobaciones más rápidos.\end{itemize}
+\end{columns}
+\vspace{.25cm}
+\band{ROI del cliente $=(\text{beneficio anual}-\text{costo anual})/\text{costo anual}$. Las horas liberadas no siempre equivalen a ahorro de caja.}
+\src{D05 Market Report, cliente objetivo; D13--D16 Business Model y Customer ROI. Diagrama conceptual.}
+\end{frame}
+% 06
+\begin{frame}[t]{06 / Producto: programabilidad, IA y control humano}
+\tagline{Arquitectura funcional observable a partir de documentación y SDK; no es una auditoría interna.}
+\begin{columns}[T,onlytextwidth]
+\column{.57\textwidth}
+\begin{tikzpicture}[node distance=.18cm, layer/.style={rounded corners=2pt,text width=7.4cm,minimum height=.64cm,align=center,font=\small\bfseries,text=white}]
+\node[layer,fill=Deep] (a) {Entradas: ERP, bancos, documentos};
+\node[layer,fill=Blue,below=of a] (b) {Python: jobs, forms, hooks, integraciones};
+\node[layer,fill=Teal,below=of b] (c) {IA documental, reglas y validaciones};
+\node[layer,fill=Night,below=of c] (d) {Aprobaciones, registros y ejecución};
+\foreach \u/\v in {a/b,b/c,c/d}{\draw[-{Stealth},Muted,thick] (\u)--(\v);}
+\end{tikzpicture}
+\column{.40\textwidth}
+\textbf{Potencial diferencial}\par\small
+\begin{itemize}\item Flexibilidad para procesos complejos.\item Contenido fiscal y conectores locales.\item Trazabilidad y operación gestionada.\end{itemize}
+\textbf{Pendiente:} titularidad de IP, reutilización, SLA, incidentes y eficacia de controles.
+\end{columns}
+\band{El SDK MIT y los LLM comerciales son replicables. El moat debe probarse en activos reutilizables y costos totales.}
+\src{D09 Technical Report, arquitectura observable; D12 moat; D21 Legal Report.}
+\end{frame}
+% 07
+\begin{frame}[t]{07 / Mercado: demanda amplia, captura limitada por capacidad}
+\tagline{Sizing bottom-up original D07 [H], USD millones. La revisión de precio todavía no está reconciliada.}
+\begin{columns}[T,onlytextwidth]
+\column{.53\textwidth}
+\begin{tikzpicture}
+\begin{axis}[baseaxis,width=7.0cm,height=4.25cm,ybar,enlarge x limits=0.52,bar width=14pt,symbolic x coords={Brasil,LatAm},xtick=data,ymax=4700,ylabel={USD M},legend style={at={(.5,1.01)},anchor=south,legend columns=2},nodes near coords,point meta=y,every node near coord/.append style={font=\tiny},scaled y ticks=false,ytick={0,1000,2000,3000,4000}]
+\addplot[fill=Blue,draw=none] coordinates {(Brasil,2156)(LatAm,4037)};
+\addplot[fill=Teal,draw=none] coordinates {(Brasil,810)(LatAm,1554)};
+\legend{TAM,SAM}
+\end{axis}\end{tikzpicture}
+\column{.45\textwidth}
+\textbf{SOM Brasil: capacidad, no demanda}\par\small
+\begin{tikzpicture}[x=.062cm,y=.8cm]
+\labelbar{3}{ACV lista}{8.53}{Blue}{62.5}\node[anchor=west,font=\scriptsize\bfseries] at (8.53,3){8.53};
+\labelbar{2}{ACV revisado}{3.65}{Teal}{62.5}\node[anchor=west,font=\scriptsize\bfseries] at (3.65,2){3.65};
+\labelbar{1}{Meta ARR}{62.5}{Amber}{62.5}\node[anchor=east,font=\scriptsize\bfseries] at (61.5,1){62.5};
+\end{tikzpicture}
+\par\scriptsize 192 clientes $\times$ USD 44.4 mil vs. USD 19 mil. Meta: EV USD 500 M a 8x ARR.
+\end{columns}
+\band{No trasladar el ACV revisado a todo TAM/SAM sin rehacer los segmentos. D17 usa ARR de suscripción + uso y otra capacidad.}
+\src{D05 Market Report; D07 Market Sizing, Viabilidad; D14 Business Model; D17 Que\_debe\_ser\_cierto.}
+\end{frame}
+% 08
+\begin{frame}[t]{08 / Competencia: cuatro amenazas de nivel alto}
+\tagline{Índice de amenaza 1--5: solapamiento ICP (45\%), capacidad (30\%) y momentum (25\%). Juicio del analista.}
+\begin{columns}[T,onlytextwidth]
+\column{.56\textwidth}
+\begin{tikzpicture}[x=.77cm,y=.62cm]
+\foreach \y/\name/\val in {6/Simetrik/4.13,5/n8n/4.03,4/{Python + LLM}/3.86,3/Qive/3.76,2/TOTVS/3.61,1/{Power Automate}/3.45}{\node[anchor=east,font=\scriptsize] at (-.08,\y){\name};\fill[Pale](0,\y-.24) rectangle (5,\y+.24);\pgfmathsetmacro{\isHigh}{\val>=3.75?1:0}\ifdim\isHigh pt>0pt\fill[Red](0,\y-.24) rectangle (\val,\y+.24);\else\fill[Blue](0,\y-.24) rectangle (\val,\y+.24);\fi\node[anchor=west,font=\scriptsize\bfseries] at (5.06,\y){\val};}
+\draw[Amber,dashed,thick] (3.75,.6)--(3.75,6.4);\node[font=\tiny,anchor=north] at (3.75,.5){Alta $\geq$ 3.75};
+\end{tikzpicture}
+\column{.41\textwidth}
+\textbf{¿Por qué Abstra?}\par\small
+\begin{itemize}\item Simetrik: amplitud fuera de conciliación.\item Qive: integración de fiscal con bancos y ERP.\item n8n / build: menor TCO y gobierno, si se demuestra.\end{itemize}
+\textbf{Prueba:} win/loss, referencias, tiempo de entrega, costo total y renovaciones.
+\end{columns}
+\src{D06 Competitors.xlsx, Amenazas, filas 11--23. Seis índices seleccionados; cuatro amenazas altas.}
+\end{frame}
+% 09
+\begin{frame}[t]{09 / Benchmark: el núcleo es replicable; la economía decide}
+\tagline{D11 combina medición propia, evidencia publicada y extrapolaciones. No se ejecutó Abstra.}
+\begin{columns}[T,onlytextwidth]
+\column{.51\textwidth}
+\textbf{Reglas Python: 313 recibos SROIE [M]}\par
+\begin{tikzpicture}[x=.029cm,y=1.0cm]
+\labelbar{2}{Exactitud campo}{73.3}{Blue}{100}\node[anchor=west,font=\scriptsize\bfseries] at (101,2){73.3\%};
+\labelbar{1}{4 campos correctos}{28.1}{Teal}{100}\node[anchor=west,font=\scriptsize\bfseries] at (101,1){28.1\%};
+\end{tikzpicture}
+\par\small LLM publicado: F1 98.2\% [D]. No es la misma métrica ni un resultado de nuestra prueba.
+\column{.46\textwidth}
+\metric{Réplica estimada [H]}{USD 133k}{Red}\small 24 meses-ingeniero; no barrera exclusiva.
+\vspace{.22cm}
+\metric{TCO build / buy, 3 años [H]}{1.8x}{Teal}\small Cliente de 250--499 personas; extrapolación.
+\end{columns}
+\band{\textbf{D10 pendiente:} comparar Python, n8n y Abstra con entradas y criterios comunes, datos brasileños etiquetados, precisión, excepciones, horas, control y costo.}
+\src{D09 Technical Report, resumen; D11 Benchmark.ipynb; D12 moat. [M] medido; [D] publicado; [H] extrapolado.}
+\end{frame}
+% 10
+\begin{frame}[t]{10 / Economía comercial: el margen depende de la mezcla}
+\tagline{Escenarios D14 de cliente ponderado en régimen [H], no métricas financieras observadas.}
+\begin{columns}[T,onlytextwidth]
+\column{.54\textwidth}
+\begin{tikzpicture}\begin{axis}[baseaxis,width=7.2cm,height=4.3cm,ybar,enlarge x limits=0.32,bar width=12pt,symbolic x coords={Bear,Base,Bull},xtick=data,ymax=100,ylabel={Porcentaje},legend style={at={(.5,1.01)},anchor=south,legend columns=2},nodes near coords,every node near coord/.append style={font=\tiny}]
+\addplot[fill=Amber,draw=none] coordinates {(Bear,58)(Base,31)(Bull,7)};
+\addplot[fill=Teal,draw=none] coordinates {(Bear,13)(Base,58)(Bull,82)};
+\legend{Servicios / ingresos,Margen bruto}
+\end{axis}\end{tikzpicture}
+\column{.43\textwidth}
+\textbf{Especialistas por USD 1 M de ingresos}\par
+\begin{tikzpicture}[x=.37cm,y=.7cm]
+\labelbar{3}{Bear}{11.5}{Red}{12}\node[anchor=west,font=\scriptsize] at (12.1,3){11.5};
+\labelbar{2}{Base}{4.3}{Blue}{12}\node[anchor=west,font=\scriptsize] at (12.1,2){4.3};
+\labelbar{1}{Bull}{.6}{Teal}{12}\node[anchor=west,font=\scriptsize] at (12.1,1){0.6};
+\end{tikzpicture}
+\par\small Base: ACV software USD 19 mil; payback CAC 9.4 meses; LTV/CAC 5.2x.
+\end{columns}
+\band{La escala exige que clientes o partners construyan más workflows y que plantillas reduzcan las horas de entrega.}
+\src{D14 Customer ROI, Economía y Unit\_Economics; D13--D16 Business Model.}
+\end{frame}
+% 11
+\begin{frame}[t]{11 / Proyecciones: solo Escala VC alcanza el ARR objetivo}
+\tagline{Proyecciones D17 de ARR (suscripción + uso), USD M, 2027--2031 [H].}
+\begin{columns}[T,onlytextwidth]
+\column{.63\textwidth}
+\begin{tikzpicture}\begin{axis}[baseaxis,width=8.8cm,height=4.75cm,xmin=2027,xmax=2031,xtick={2027,2028,2029,2030,2031},xticklabel style={/pgf/number format/1000 sep=},ymax=72,ylabel={USD M},legend style={at={(.02,.84)},anchor=north west,legend columns=2,fill=white,fill opacity=.9,text opacity=1}]
+\addplot[Red,thick,mark=*] coordinates {(2027,1.36)(2028,1.29)(2029,1.26)(2030,1.24)(2031,1.22)};
+\addplot[Blue,thick,mark=*] coordinates {(2027,2.16)(2028,3.07)(2029,4.30)(2030,5.80)(2031,7.56)};
+\addplot[Teal,thick,mark=*] coordinates {(2027,3.15)(2028,6.01)(2029,11.14)(2030,19.14)(2031,31.05)};
+\addplot[Deep,very thick,mark=*] coordinates {(2027,3.86)(2028,9.06)(2029,19.42)(2030,37.21)(2031,63.99)};
+\addplot[Amber,dashed,thick] coordinates {(2027,62.5)(2031,62.5)};
+\legend{Bear,Base,Bull,Escala VC,Meta 62.5}
+\end{axis}\end{tikzpicture}
+\column{.34\textwidth}
+\textbf{2031 [H]}\par\small
+\begin{tabular}{lrr}\toprule Caso & ARR & Margen\\\midrule Bear&1.22&14\%\\Base&7.56&51\%\\Bull&31.05&77\%\\Escala VC&63.99&78\%\\\bottomrule\end{tabular}
+\vspace{.2cm}\par\textbf{Brecha Base:} USD 54.94 M de ARR.\par\textbf{Ronda:} Base USD 5 M; Escala VC USD 10 M. Recalcular dilución y waterfall.
+\end{columns}
+\src{D17 Financial Model, Escenarios y Que\_debe\_ser\_cierto. Meta: EV 500 M a 8x ARR.}
+\end{frame}
+% 12
+\begin{frame}[t]{12 / Valuación: 15 M pre-money requiere revisión}
+\tagline{D19 simplifica la preferencia; D27 incorpora clases y waterfall. No son precios aprobados.}
+\begin{columns}[T,onlytextwidth]
+\column{.53\textwidth}
+\textbf{MOIC esperado [H]}\par
+\begin{tikzpicture}[x=1.26cm,y=.94cm]
+\labelbar{3}{D19}{3.053}{Teal}{3.5}\node[anchor=west,font=\scriptsize\bfseries] at (3.55,3){3.05x};
+\labelbar{2}{D27}{2.755}{Blue}{3.5}\node[anchor=west,font=\scriptsize\bfseries] at (3.55,2){2.76x};
+\draw[Red,dashed,thick] (3,1.6)--(3,3.4) node[above,font=\scriptsize]{3x};
+\end{tikzpicture}
+\par\small Diferencia atribuible a la distribución entre series bajo supuestos sintéticos.
+\column{.44\textwidth}
+\metric{Pre-money ponderado D19 [H]}{USD 14.45 M}{Blue}
+\vspace{.15cm}\small VC Method a cinco años; no precio máximo contractual.
+\vspace{.18cm}\par\textbf{Disciplina:} separar software y servicios; distinguir EV y equity; no aumentar múltiplos o probabilidades para alcanzar el umbral.
+\end{columns}
+\band{D19 usa equity de 2031; D27 lo toma como proxy a siete años. Extender proyecciones y renegociar precio/términos antes de aprobar.}
+\src{D19 Valuation, VC\_Method B5:F28; D27 Fund Returns, 10\_Risk\_Weighted.}
+\end{frame}
+% 13
+\begin{frame}[t]{13 / Riesgo legal y operativo: sin score no significa bajo riesgo}
+\tagline{D22 identifica escenarios candidatos, no infracciones comprobadas. No hay heatmap cuantitativo sustentado.}
+\begin{columns}[T,onlytextwidth]
+\column{.38\textwidth}
+\metric{Riesgos identificados}{17}{Blue}\vspace{.15cm}
+\metric{Vinculados a evidencia P0}{15}{Amber}\vspace{.15cm}
+\metric{Sin score inherente / residual}{17 / 17}{Red}
+\column{.59\textwidth}
+\small\begin{tabularx}{\linewidth}{@{}p{2.45cm}Y@{}}
+\toprule\textbf{Frente material}&\textbf{Condición de diligencia}\\\midrule
+Corporate & Identificar emisor, titularidad y cap table.\\
+IP & Cesiones, licencias y reutilización.\\
+Datos / seguridad & LGPD, transferencias, incidentes, controles.\\
+Regulación & Rol en pagos y opinión jurídica local.\\
+Contratos & SLA, límites, indemnidades y responsabilidad.\\\bottomrule
+\end{tabularx}
+\end{columns}
+\band{\textbf{Deal-breaker:} actividad esencial no regularizable, falta de titularidad material o contingencia no mitigable. No cerrar sin evidencia P0 material.}
+\src{D21 Legal Report; D22 Risk Matrix, 07\_Dashboard; D23 Data Room Request; D26 Term Sheet.}
+\end{frame}
+% 14
+\begin{frame}[t]{14 / Estructura y retornos: alta asimetría, pérdida en el Base}
+\tagline{Ronda primaria USD 5 M | ticket 2 M | fondo hipotético 50 M | preferencia 1x no participativa [H].}
+\begin{columns}[T,onlytextwidth]
+\column{.49\textwidth}
+\textbf{MOIC por escenario, waterfall D27}\par
+\begin{tikzpicture}[x=.174cm,y=.76cm]
+\labelbar{4}{Bear (30\%)}{.0836}{Red}{20}\node[anchor=west,font=\scriptsize] at (20.1,4){0.08x};
+\labelbar{3}{Base (45\%)}{.7125}{Red}{20}\node[anchor=west,font=\scriptsize] at (20.1,3){0.71x};
+\labelbar{2}{Bull (20\%)}{7.2774}{Blue}{20}\node[anchor=west,font=\scriptsize] at (20.1,2){7.28x};
+\labelbar{1}{VC (5\%)}{19.0814}{Teal}{20}\node[anchor=west,font=\scriptsize] at (20.1,1){19.08x};
+\draw[Amber,thick,dashed] (1,.65)--(1,4.35);\node[font=\tiny,anchor=north] at (1,.55){1x};
+\end{tikzpicture}
+\par\scriptsize Pesos de juicio; 75\% en escenarios con pérdida de capital, no probabilidad observada.
+\column{.48\textwidth}
+\textbf{Ownership y umbrales proporcionales}\par
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[Deep] (0,0) circle (.68);\fill[white] (0,0) circle (.43);\fill[Mint] (0,0) -- (90:.68) arc (90:54:.68)--(54:.43) arc (54:90:.43)--cycle;\node[font=\small\bfseries] at (0,0){10\%};
+\draw[-{Stealth},thick,Muted] (.8,0)--(2.0,0) node[midway,above,font=\tiny]{Dil. 30\%};
+\fill[Deep] (2.8,0) circle (.68);\fill[white] (2.8,0) circle (.43);\begin{scope}[shift={(2.8,0)}]\fill[Mint] (0,0)--(90:.68) arc (90:64.8:.68)--(64.8:.43) arc (64.8:90:.43)--cycle;\end{scope}\node[font=\small\bfseries] at (2.8,0){7\%};\node[font=\tiny] at (0,-.88){Entrada};\node[font=\tiny] at (2.8,-.88){Exit};
+\end{tikzpicture}
+\par\small Equity para 10x: USD 285.7 M. Para devolver el fondo: USD 714.3 M. Sin preferencia ni follow-on en este cálculo proporcional.
+\end{columns}
+\band{Proceeds esperados USD 5.51 M (11.02\% del fondo bruto, no DPI). Ningún escenario discreto devuelve el fondo.}
+\src{D25 Cap Table; D26 Term Sheet; D27 Fund Returns, 10\_Risk\_Weighted y 15\_Dashboard; D19 VC\_Method.}
+\end{frame}
+% 15
+{\setbeamercolor{background canvas}{bg=Night}\setbeamercolor{normal text}{fg=white,bg=Night}\setbeamercolor{itemize/enumerate body}{fg=white}\setbeamercolor{itemize item}{fg=Mint}
+\begin{frame}[plain]
+\vspace{.15cm}
+{\small\color{Mint}\textbf{15 / INVESTMENT DECISION}}\par
+\vspace{.36cm}
+{\LARGE\bfseries\color{white} Proceder a diligencia confirmatoria.}\par
+{\large\color{Mint} No comprometer capital todavía.}\par
+\vspace{.4cm}
+\begin{columns}[T,onlytextwidth]
+\column{.49\textwidth}
+{\color{Mint}\textbf{Condiciones para INVEST}}\par\small\color{white}
+\begin{itemize}\color{white}\item Cohortes prueban precio, retención y productividad.\item D10 y derechos de IP validados; evidencia P0 material cerrada.\item Modelos reconciliados y retorno esperado $\geq 3$x con términos viables.\end{itemize}
+\column{.48\textwidth}
+{\color{Amber}\textbf{Condiciones para PASS}}\par\small\color{white}
+\begin{itemize}\color{white}\item Ineligibilidad o riesgo esencial no mitigable.\item Servicios no desacoplables de ingresos.\item Ningún precio negociable permite financiar la escala y el retorno.\end{itemize}
+\end{columns}
+\vspace{.3cm}
+{\color{Mint}\rule{\linewidth}{.6pt}}\par
+{\small\color{white}\textbf{Próxima decisión:} revisar data room y piloto; actualizar D07/D17/D19/D27 y comparar oportunidades reales del pipeline.}\par
+\vfill
+{\tiny\color{white!75} Caso académico-profesional. Cifras de inversión hipotéticas. Fuentes: D01--D28 y Master Plan semana 8; no revalidadas externamente.\hfill 15/15}
+\end{frame}}
+\end{document}
