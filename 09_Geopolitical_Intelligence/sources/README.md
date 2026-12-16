@@ -1,0 +1,2 @@
+# Evidence register — v0.1
+`Sources_Register.csv` contains source IDs shared by workbooks. Access date 2026-12-16. URLs identify public pages, not downloaded archival copies. No private company data. Sources document policy announcements and institutional context, not causal effects on Abstra. For the next version archive primary documents with publication date, version and page/section reference. G7/OPEC sources pending.
