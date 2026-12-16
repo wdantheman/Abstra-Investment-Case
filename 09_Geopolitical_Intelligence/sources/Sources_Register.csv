@@ -1,0 +1,28 @@
+﻿ID,Emisor,Documento,URL,Alcance,Consulta
+S01,MDIC,Nova Indústria Brasil — misión 4,https://www.gov.br/mdic/pt-br/assuntos/sdic/inovacao,"Metas de transformación digital industrial: 25% en 2026 y 50% en 2033; metas, no resultados.",2026-12-16
+S02,MDIC,Brasil Mais Produtivo,https://www.gov.br/mdic/pt-br/assuntos/sdic/inovacao/brasilmais,"Programa de productividad de MIPYMES, reestructurado en 2023.",2026-12-16
+S03,BNDES,Mais Inovação – Investimento Automático,https://www.bndes.gov.br/wps/portal/site/home/financiamento/produto/bndes-mais-inovacao-investimento-automatico,Crédito para transformación digital dentro de Brasil Mais Produtivo; verificar elegibilidad y condiciones.,2026-12-16
+S04,Comisión Europea,European Digital Innovation Hubs,https://digital-strategy.ec.europa.eu/en/policies/edihs,"Servicios de prueba, asesoría y acceso a capacidades digitales.",2026-12-16
+S05,Comisión Europea,DIGITAL Europe Programme,https://digital-strategy.ec.europa.eu/en/factpages/digital-europe-programme,Programa de despliegue digital; no equivale a subsidio universal a software.,2026-12-16
+S06,Casa Blanca,America’s AI Action Plan,https://www.whitehouse.gov/releases/2025/07/white-house-unveils-americas-ai-action-plan/,"Plan anunciado 23-07-2025, incluye exportaciones de tecnología IA.",2026-12-16
+S07,Casa Blanca,American AI Technology Stack,https://www.whitehouse.gov/presidential-actions/2025/07/promoting-the-export-of-the-american-ai-technology-stack/,Orden de crear programa de exportación de paquetes tecnológicos.,2026-12-16
+S08,BIS,Controles de semiconductores avanzados,https://www.bis.gov/press-release/commerce-strengthens-export-controls-restrict-chinas-capability-produce-advanced-semiconductors-military,Medidas anunciadas en 2024; alcance vigente por verificar por partida y usuario.,2026-12-16
+S09,Consejo de Estado de China,Pilotos de digitalización de pymes,https://english.www.gov.cn/news/202306/15/content_WS648a5d9dc6d0868f4e8dcdce.html,Programa piloto 2023–2025; no extrapolar su vigencia.,2026-12-16
+S10,"Secretaría de Economía, México",Plan México,https://podecobi.economia.gob.mx/plan-mexico,"Política industrial, apoyo a MIPYMES y facilitación de inversiones.",2026-12-16
+S11,Nafin,Plan México — financiamiento,https://www.gob.mx/nafin/acciones-y-programas/plan-mexico-421359,Crédito para sectores elegibles; no demuestra cobertura SaaS.,2026-12-16
+S12,ANPD,Transferencia internacional de datos,https://www.gov.br/anpd/pt-br/assuntos/assuntos-internacionais/transferencia-internacional-de-dados,Resolución 19/2024; mecanismos de transferencia conforme LGPD.,2026-12-16
+S13,Banco Central do Brasil,Open Finance,https://www.bcb.gov.br/en/financialstability/open_banking,Intercambio de datos entre entidades reguladas conforme autorización del cliente.,2026-12-16
+S14,USTR,USMCA — comercio digital,https://ustr.gov/issue-areas/services-investment/telecom-e-commerce/e-commerce-fta-chapters,Capítulo 19 de T-MEC; revisar excepciones y texto jurídico.,2026-12-16
+S15,MERCOSUR,Países,https://www.mercosur.int/acerca-del-mercosur/paises,Composición institucional y categorías de participantes.,2026-12-16
+S16,Banco Central do Brasil,BRICS,https://www.bcb.gov.br/en/about/brics-en,Foro de cooperación; distingue participación e incorporación formal.,2026-12-16
+S17,Comisión Europea,Single market,https://commission.europa.eu/topics/single-market_en,"Libre circulación de bienes, servicios, capital y personas.",2026-12-16
+S18,ASEAN,Economic Community,https://asean.org/our-communities/economic-community-2/,Integración económica regional; no equivale a mercado único plenamente unificado.,2026-12-16
+S19,ASEAN,Firma de DEFA,https://asean.org/secretary-general-of-asean-attends-the-signing-ceremony-of-the-asean-digital-economic-framework-agreement-defa/,Firma informada el 14-11-2026; entrada en vigor y aplicación por verificar.,2026-12-16
+S20,"CMA, Reino Unido",Cloud services market investigation,https://www.gov.uk/cma-cases/cloud-services-market-investigation,Investigación de competencia del mercado británico; AWS y Microsoft como mayores proveedores.,2026-12-16
+S21,Abstra,End-to-end finance automation,https://www.abstra.io/en/,"Posicionamiento comercial declarado; no verifica proveedores, ventas ni clientes elegibles.",2026-12-16
+S22,NIST,MEP funding opportunity 2026,https://www.nist.gov/news-events/news/2026/07/nist-announces-funding-opportunity-14-mep-centers-advance-small-and-0,Convocatoria de julio 2026 para centros MEP y adopción industrial avanzada.,2026-12-16
+S23,MDIC,Nova Indústria Brasil — apoyo a inversión,https://janelaunica.mdic.gov.br/portal/apoio-ao-investimento/nova-industria-brasil,"Marco industrial lanzado enero 2024, horizonte 2033; financiación agregada no atribuible a SaaS.",2026-12-16
+S24,USTR,Revisión conjunta T-MEC 2026,https://ustr.gov/about/policy-offices/press-office/press-releases/2026/july/ambassador-greer-issues-statement-usmca-joint-review,Comunicado de julio 2026; no acredita resultado definitivo de revisión.,2026-12-16
+S25,Comisión Europea,Propuesta Cloud and AI Development Act,https://digital-strategy.ec.europa.eu/en/library/proposal-cloud-and-ai-development-act-cada,"Propuesta, no tratar como ley vigente.",2026-12-16
+S26,MDIC,Brasil Mais Produtivo — resultados publicados,https://www.gov.br/mdic/pt-br/assuntos/noticias/2026/dezembro/brasil-mais-produtivo-registra-ganhos-de-ate-32-na-produtividade-industrial/,Reporte institucional de ganancias de hasta 32%; no efecto causal ni software financiero específico.,2026-12-16
+S27,Comisión Europea,Propuesta Chips Act 2.0,https://digital-strategy.ec.europa.eu/en/library/proposal-chips-act-20,Propuesta para reducir dependencias en semiconductores; no legislación vigente por sí misma.,2026-12-16

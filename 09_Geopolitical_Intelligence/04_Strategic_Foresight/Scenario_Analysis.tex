@@ -1,0 +1,114 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{lmodern,microtype}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{amsmath,amssymb,booktabs,tabularx,longtable,array,enumitem}
+\usepackage{fancyhdr,xurl,hyperref}
+\definecolor{Navy}{HTML}{24435D}
+\definecolor{Slate}{HTML}{527A9B}
+\definecolor{Pale}{HTML}{EDF3F7}
+\hypersetup{colorlinks=true,linkcolor=Navy,urlcolor=Slate}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\headheight}{14pt}
+\renewcommand{\arraystretch}{1.2}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textsc{Abstra | Investment Research}}
+\rhead{\small\textsc{Strategic Foresight}}
+\cfoot{\thepage}
+\title{\color{Navy}\textbf{Scenario Analysis}\\\large Infraestructura de prospectiva geoeconómica}
+\author{Abstra Investment Case Study}
+\date{16 de diciembre de 2026 --- versión 0.1}
+\begin{document}
+\maketitle
+\textbf{Naturaleza.} Documento metodológico de trabajo. No constituye pronóstico, valuación ni recomendación de inversión. Los escenarios son hipótesis condicionales; sus parámetros son sintéticos.
+\section{Objeto y pregunta de investigación}
+Determinar cómo la competencia por productividad, control de infraestructura tecnológica y autonomía estratégica puede transformar el mercado de automatización de operaciones financieras. La unidad de análisis es el mercado accesible para un proveedor empresarial de origen brasileño, no toda la economía digital mundial.
+La hipótesis principal sostiene que las políticas de modernización pueden ampliar la demanda; la hipótesis rival sostiene que la fragmentación, la concentración tecnológica y los requisitos regulatorios pueden impedir su captura por proveedores independientes.
+\section{Variables estructurantes}
+Se distinguen dos ejes independientes en concepto, aunque correlacionados en la realidad:
+\begin{itemize}[leftmargin=*]
+\item \textbf{Impulso a la automatización:} intensidad de la adopción empresarial, programas públicos, inversión productiva y disponibilidad de financiamiento.
+\item \textbf{Fragmentación geoeconómica:} incompatibilidad de reglas, restricciones de acceso a mercados y tecnología, preferencia por proveedores nacionales y costes de cumplimiento transfronterizo.
+\end{itemize}
+No se presupone que la política anunciada produzca adopción ni que la fragmentación reduzca la demanda agregada; podría crear mercados regionales con efectos opuestos para proveedores locales y extranjeros.
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}p{2.6cm}YY@{}}
+\toprule
+\rowcolor{Pale} & \textbf{Fragmentación baja} & \textbf{Fragmentación alta}\\
+\midrule
+Impulso alto & S1: Automatización global & S2: Mercantilismo tecnológico\\
+Impulso bajo & S3: Continuidad incremental & S4: Fragmentación restrictiva\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\section{Escenarios y mecanismos}
+\subsection{S1 --- Automatización global}
+Mayor adopción y compatibilidad internacional. Los programas de difusión tecnológica podrían reducir el coste de adopción; la competencia de plataformas globales también podría aumentar. \textbf{Señales:} interoperabilidad, mayor contratación de software, servicios transfronterizos y reducción de tiempos de implementación. \textbf{Prueba contraria:} políticas restrictivas y ausencia de mejora en conversiones. \textbf{Implicación condicional:} expansión de mercado, sujeta a capacidad comercial y diferenciación.
+\subsection{S2 --- Mercantilismo tecnológico}
+Fuerte adopción dentro de ecosistemas regionales, con políticas de soberanía e incentivos selectivos. \textbf{Señales:} requisitos de origen, compras nacionales, despliegues locales y paquetes tecnológicos estatales. \textbf{Prueba contraria:} acceso comparable de proveedores externos y portabilidad efectiva. \textbf{Implicación condicional:} oportunidad doméstica y mayor coste de expansión; no necesariamente reducción del mercado mundial.
+\subsection{S3 --- Continuidad incremental}
+Adopción gradual por ROI privado, sin ampliación excepcional de incentivos ni fragmentación intensa. \textbf{Señales:} presupuestos ordinarios, ciclos comerciales estables y proyectos limitados a procesos rentables. \textbf{Prueba contraria:} aceleración sostenida de compras o restricciones abruptas. \textbf{Implicación condicional:} crecimiento ligado a ejecución comercial, retención y costes de implementación.
+\subsection{S4 --- Fragmentación restrictiva}
+Adopción débil y aumento de costes regulatorios o tecnológicos. \textbf{Señales:} aplazamientos de compras, cierre de canales, licencias restrictivas, dificultad para portar cargas y aumento de churn. \textbf{Prueba contraria:} diversificación rápida y presupuestos crecientes. \textbf{Implicación condicional:} compresión del mercado accesible y presión sobre contribución operativa.
+\section{Registro de indicadores adelantados}
+\small
+\begin{longtable}{@{}p{3.4cm}p{4.5cm}p{3.0cm}p{3.6cm}@{}}
+\toprule\rowcolor{Pale}\textbf{Indicador} & \textbf{Medición} & \textbf{Fuente candidata} & \textbf{Interpretación}\\\midrule\endfirsthead
+\toprule\rowcolor{Pale}\textbf{Indicador} & \textbf{Medición} & \textbf{Fuente candidata} & \textbf{Interpretación}\\\midrule\endhead
+Adopción digital industrial & Empresas digitalizadas / universo industrial comparable; anual & MDIC [S01] & Medir avance real frente a meta; no atribuir a Abstra.\\
+Crédito digital & Desembolsos y número de operaciones elegibles; trimestral & BNDES [S03] & Diferenciar anuncios, contratos y desembolsos; identificar software.\\
+Compras y apoyo tecnológico & Beneficiarios, pilotos, conversiones y gasto; semestral & EDIH [S04], NIST [S22] & Distinguir asistencia de compra recurrente.\\
+Reglas transfronterizas & Cambios normativos con fecha de aplicación; por evento & ANPD [S12], USTR [S14], ASEAN [S19] & Evaluar alcance, excepciones y jurisdicción.\\
+Concentración cloud & Cuotas comparables, HHI y coste de migración; anual & CMA [S20], reguladores locales & No extrapolar cuotas británicas al mundo.\\
+Controles tecnológicos & Cambios de partidas, licencias y países; por evento & BIS [S08] & Determinar exposición real del stack, no presumir prohibición SaaS.\\
+Cartera y acceso comercial & Clientes elegibles, win rate, churn y ACV recurrente; trimestral & Abstra (data room pendiente) & Calibrar transmisión de política a ventas.\\
+\bottomrule
+\end{longtable}
+\normalsize
+\section{Formalización del mecanismo de transmisión}
+Sea $N_t$ el universo candidato, $a_t$ la fracción accesible, $C_t$ los clientes activos, $d_t$ la tasa de adopción de no clientes alcanzables, $w_t$ la tasa de captura, $c_t$ el churn anual y $p_t$ el precio anual recurrente por cliente. El notebook utiliza:
+\[
+\begin{aligned}
+N_t&=N_{t-1}(1+g),\\
+S_t&=C_{t-1}(1-c_t),\\
+B_t&=\max(a_tN_t-S_t,0)d_tw_t,\\
+C_t&=S_t+B_t,\qquad ARR_t=C_tp_t.
+\end{aligned}
+\]
+Los clientes fraccionarios representan valores esperados deterministas. Se supone un contrato por cliente y plena recurrencia al cierre, sin ingresos de implementación. Una aproximación de contribución anualizada es $K_t=m ARR_t-F_t$, donde $m$ es un margen hipotético constante y $F_t$ un coste incremental de cumplimiento; $K_t$ no es EBITDA ni flujo de efectivo.
+\section{Supuestos iniciales y pruebas}
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}Yrrrrr@{}}
+\toprule\rowcolor{Pale} Escenario & Adopción & Captura & Acceso & Churn & Coste USD/año\\\midrule
+S1 & 20\% & 8\% & 90\% & 8\% & 30\,000\\
+S2 & 25\% & 7\% & 60\% & 10\% & 100\,000\\
+S3 & 10\% & 6\% & 85\% & 10\% & 20\,000\\
+S4 & 6\% & 4\% & 45\% & 16\% & 130\,000\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Base sintética: 10\,000 empresas candidatas, 100 clientes iniciales, ACV recurrente de USD 12\,000, crecimiento del universo de 6\%, margen de 75\%, horizonte de cinco años. El crecimiento del precio es 4\%, 2\%, 2\% y 0\% respectivamente. No se asignan probabilidades a escenarios. Los parámetros no se calibraron con ingresos reales.
+\section{Criterio de evidencia y conexión al comité}
+\begin{enumerate}[leftmargin=*]
+\item Confirmar cada mecanismo en \texttt{Policy\_Register.xlsx} y su elegibilidad en \texttt{Strategic\_Incentives.xlsx}.
+\item Contrastar exposición y sustituibilidad en \texttt{Dependency\_Matrix.xlsx}, separando vínculos documentados de hipótesis.
+\item Sustituir supuestos con información comercial segmentada y ejecutar \texttt{Scenario\_Model.ipynb}. Evaluar sensibilidad y contrafactual sin política.
+\item Trasladar únicamente drivers calibrados a \texttt{Financial\_Model.xlsx} y riesgos relevantes a la matriz legal y al Investment Memo. No sumar beneficios de políticas que cubran los mismos clientes.
+\end{enumerate}
+\section{Fuentes y vacíos}
+El registro maestro de este módulo está en \texttt{sources/Sources\_Register.csv}; los identificadores S01--S27 se conservan en los Excel. Anclas documentales:
+\begin{itemize}[leftmargin=*]
+\item [S01] MDIC: \url{https://www.gov.br/mdic/pt-br/assuntos/sdic/inovacao}.
+\item [S03] BNDES: \url{https://www.bndes.gov.br/wps/portal/site/home/financiamento/produto/bndes-mais-inovacao-investimento-automatico}.
+\item [S04] Comisión Europea: \url{https://digital-strategy.ec.europa.eu/en/policies/edihs}.
+\item [S07] Casa Blanca: \url{https://www.whitehouse.gov/presidential-actions/2025/07/promoting-the-export-of-the-american-ai-technology-stack/}.
+\item [S12] ANPD: \url{https://www.gov.br/anpd/pt-br/assuntos/assuntos-internacionais/transferencia-internacional-de-dados}.
+\end{itemize}
+Pendientes: flujos bilaterales de servicios digitales, inversión y datos, cuotas por mercado, programas ejecutados y beneficiarios, proveedores y contratos reales de Abstra. Una política pública documentada no demuestra demanda incremental de automatización financiera ni beneficio comercial para Abstra.
+\end{document}

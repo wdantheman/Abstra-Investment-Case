@@ -310,6 +310,135 @@ Fuera del portafolio de Avalancha & Sin vínculo público con Abstra; inversioni
 \band{\textbf{SOM 2031 = USD 3.65 M} (ACV base). Los USD 8.53 M del registro de fuentes (X02) son el mismo modelo con ACV de lista: caso alcista, no cifra principal.}
 \src{D05 Market Report; D07 Market Sizing, hojas Brasil, LatAm, Parámetros!B27 y Viabilidad!B13/B38; Sources Register X02--X03.}
 \end{frame}
+
+% 07A - Geopolitical Intelligence
+\begin{frame}[t]{\fnum{}  / Geopolítica: la automatización como imperativo estratégico}
+
+\tagline{La competencia internacional por productividad y soberanía
+tecnológica puede acelerar la demanda de automatización empresarial.}
+
+% --- Mecanismo de transmisión geoeconómica ----------------------------
+\begin{center}
+\begin{tikzpicture}[
+    node distance=.32cm,
+    stepbox/.style={
+        rounded corners=2pt,
+        text=white,
+        minimum height=1.05cm,
+        text width=2.75cm,
+        align=center,
+        font=\small,
+        inner sep=4pt
+    }
+]
+
+\node[stepbox,fill=Deep] (a)
+    {Competencia\\geoeconómica};
+
+\node[stepbox,fill=Blue,right=of a] (b)
+    {Política industrial\\y tecnológica};
+
+\node[stepbox,fill=Teal,right=of b] (c)
+    {Incentivos a la\\modernización};
+
+\node[stepbox,fill=Night,right=of c] (d)
+    {Demanda potencial\\de automatización};
+
+\foreach \u/\v in {a/b,b/c,c/d}{
+    \draw[-{Stealth},thick,Muted] (\u)--(\v);
+}
+
+\end{tikzpicture}
+\end{center}
+
+\vspace{.10cm}
+
+% --- Evidencia documental e implicaciones -----------------------------
+\begin{columns}[T,onlytextwidth]
+
+% Columna izquierda
+\column{.51\textwidth}
+
+\textbf{Los Estados como constructores de mercados}
+
+\vspace{.10cm}
+
+{\scriptsize
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+\textbf{Actor} & \textbf{Instrumento estratégico}\\
+\midrule
+EE.\,UU. & American AI Exports Program\\
+UE       & Digital Europe Programme\\
+Brasil   & Nova Indústria Brasil\\
+\bottomrule
+\end{tabularx}
+}
+
+\vspace{.18cm}
+
+\textbf{\small Brasil: metas de digitalización industrial}
+
+\begin{tikzpicture}[x=.082cm,y=.57cm]
+
+\labelbar{2}{2026}{25}{Blue}{50}
+\node[anchor=west,font=\scriptsize\bfseries]
+    at (26,2){25\%};
+
+\labelbar{1}{2033}{50}{Teal}{50}
+\node[anchor=west,font=\scriptsize\bfseries]
+    at (51,1){50\%};
+
+\end{tikzpicture}
+
+\par
+{\tiny\color{Muted}
+Metas oficiales de NIB, misión 4; no resultados alcanzados.}
+
+% Columna derecha
+\column{.46\textwidth}
+
+{\color{Teal}\textbf{UPSIDE / Expansión del mercado}}
+
+\begin{itemize}
+\small
+\setlength\itemsep{2pt}
+    \item Financiamiento de la transformación digital.
+    \item Incentivos a la productividad empresarial.
+    \item Aceleración potencial de la adopción.
+\end{itemize}
+
+\vspace{.08cm}
+
+{\color{Red}\textbf{DOWNSIDE / Fragmentación del mercado}}
+
+\begin{itemize}
+\small
+\setlength\itemsep{2pt}
+    \item Dependencia de infraestructura y modelos de IA.
+    \item Concentración tecnológica y proteccionismo.
+    \item Barreras regulatorias y de acceso.
+\end{itemize}
+
+\end{columns}
+
+% --- Investment takeaway ---------------------------------------------
+\band{
+    \textbf{Implicación para la inversión:}
+    Abstra opera en un sector potencialmente favorecido por la
+    modernización industrial. Sin embargo, la expansión del TAM
+    no garantiza mayor SAM, SOM ni ARR.
+    Validar la transmisión de estos incentivos hacia ventas efectivas.
+}
+
+\src{Geopolitical Report, dimensiones I--IV;
+MDIC (S01, S23), BNDES (S03),
+Comisión Europea (S05), Casa Blanca (S07).}
+
+\end{frame}
+
+
+
 % ---------- MÓDULO 02 (b) ----------
 \begin{frame}[t]{\fnum{} / Mercado: el CFO del mid-market y cuatro amenazas altas}
 \modtag{02}{Market Intelligence (D05--D08)}
