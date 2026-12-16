@@ -1,0 +1,397 @@
+\documentclass[10pt,a4paper]{article}
+% Abstra Investment Case | 09_Geopolitical_Intelligence/Geopolitical_Report.tex
+% Compilar dos veces con pdfLaTeX. No requiere archivos externos.
+% Síntesis de la infraestructura geopolítica v0.1, corte documental 2026-12-16.
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+\usepackage{lmodern,microtype}
+\usepackage[a4paper,margin=2.15cm]{geometry}
+\usepackage[compact]{titlesec}
+\usepackage[table]{xcolor}
+\usepackage{amsmath,amssymb,booktabs,tabularx,longtable,array,enumitem}
+\usepackage{tikz,pgfplots}
+\usetikzlibrary{arrows.meta,positioning}
+\pgfplotsset{compat=1.18}
+\usepackage{fancyhdr,xurl,hyperref}
+\definecolor{Navy}{HTML}{24435D}
+\definecolor{Slate}{HTML}{527A9B}
+\definecolor{Pale}{HTML}{EDF3F7}
+\definecolor{Mist}{HTML}{C9D7E3}
+\definecolor{Ink}{HTML}{28313A}
+\definecolor{Alert}{HTML}{B5484A}
+\hypersetup{colorlinks=true,linkcolor=Navy,urlcolor=Slate,pdftitle={Abstra -- Geopolitical Intelligence Report}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\headheight}{14pt}
+\renewcommand{\arraystretch}{1.17}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt}
+\titleformat{\section}{\large\bfseries\color{Navy}}{\thesection.}{.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{Navy}}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{9pt}{4pt}
+\titlespacing*{\subsection}{0pt}{7pt}{3pt}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\textsc{Abstra | Investment Research}}
+\rhead{\small\textsc{Geopolitical Intelligence}}
+\cfoot{\small\thepage}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\ev}[1]{\textsf{\footnotesize\textbf{[#1]}}}
+\newcommand{\src}[1]{\hyperlink{src:#1}{\textsf{[#1]}}}
+\newcommand{\note}[1]{{\small\textit{#1}}}
+\begin{document}
+{\color{Slate}\small\textsc{Venture Capital | Investment Analyst \quad--\quad Módulo 09 \quad--\quad v0.1}}\par
+{\color{Navy}\rule{\textwidth}{1.2pt}}\par
+{\LARGE\bfseries\color{Navy} Abstra --- Geopolitical Intelligence Report}\par
+{\large Poder económico, interdependencia tecnológica y política industrial}\par
+\smallskip
+\begin{tabularx}{\textwidth}{@{}lY@{}}
+\textbf{Corte documental} & 16 de diciembre de 2026; versión de trabajo.\\
+\textbf{Objeto} & Mercado de automatización de operaciones financieras; Brasil como base y expansión internacional como opción.\\
+\textbf{Base} & Cinco libros Excel, dos notebooks, un documento prospectivo y el registro de 27 fuentes del módulo geopolítico.\\
+\textbf{Alcance} & Síntesis de la infraestructura v0.1; sin acceso a datos privados, sin nueva verificación externa de vigencia o ejecución de políticas.\\
+\end{tabularx}
+\section{Resumen ejecutivo}
+La automatización empresarial no debe analizarse exclusivamente como una innovación comercial. También forma parte de una competencia por productividad, capacidad industrial y control de infraestructura tecnológica. El interés de este módulo consiste en identificar qué mecanismos de poder pueden transformar la demanda de software y las condiciones de acceso al mercado para Abstra, proveedor de automatización de operaciones financieras de origen brasileño según su posicionamiento público \src{S21}.
+
+\textbf{Hallazgo central.} La infraestructura contiene evidencia documental de intervención pública en digitalización, pero todavía no demuestra que exista una política coordinada mundial de automatización financiera ni un beneficio comercial incremental para Abstra. Brasil ofrece la línea de investigación más directa: combina objetivos industriales, apoyo a la adopción, financiamiento y apertura regulada de datos financieros \src{S01}\src{S02}\src{S03}\src{S13}. En contraste, las iniciativas estadounidenses de exportación de IA pueden ampliar la oferta y simultáneamente reforzar plataformas competidoras \src{S06}\src{S07}.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}L{3.3cm}YY@{}}
+\toprule\rowcolor{Pale}\textbf{Dimensión} & \textbf{Resultado preliminar} & \textbf{Implicación para la tesis}\\\midrule
+I. Morfología & 14 actores y 7 agrupaciones; distintas formas de control e integración. & No equiparar bloques a mercados accesibles ni concentración a cartel.\\
+II. Interdependencias & 14 vínculos: 2 documentados, 8 inferidos, 4 hipotéticos. & Validar primero el stack y la exposición regulatoria.\\
+III. Política industrial & 15 instrumentos y 8 canales de incentivo; sin elegibilidad comercial cuantificada. & Brasil es un candidato para contrastar demanda inducida.\\
+IV. Prospectiva & Cuatro escenarios deterministas a cinco años; ARR sintético de USD 1.07--11.41 M al cierre. & La adopción no basta si cae el acceso o sube el churn.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\textbf{Conclusión para comité.} Tratar la política industrial como una opción de crecimiento por demostrar, no como ingreso comprometido. No aplicar prima de valuación ni modificar el escenario base financiero hasta confirmar elegibilidad, contratos, causalidad y exposición efectiva. El análisis geopolítico no sustituye la diligencia comercial, técnica o legal.
+
+\note{Convención: \ev{D} contenido documental registrado; \ev{I} inferencia analítica; \ev{H} hipótesis o dato sintético. Un documento oficial demuestra su contenido, no necesariamente su implementación. Las puntuaciones del grafo son hipotéticas incluso cuando el vínculo institucional es documental.}
+\clearpage
+\setcounter{tocdepth}{1}
+\tableofcontents
+\section{Marco analítico y criterio de evidencia}
+\subsection{Objeto y unidad de análisis}
+El análisis parte de la distribución internacional de recursos y capacidades, no de la búsqueda selectiva de argumentos favorables a la startup. Se distinguen cuatro planos: la estructura de actores, sus interdependencias, los instrumentos de intervención y su transformación temporal. La unidad comercial es el segmento alcanzable por un proveedor de automatización financiera; no toda la industria de IA, ni todo el gasto público digital.
+
+\textbf{Hipótesis principal (H1).} La competencia por productividad y autonomía tecnológica incentiva políticas que pueden ampliar la demanda de automatización empresarial. \textbf{Hipótesis rival (H2).} La fragmentación, la concentración de infraestructura y la selección de proveedores pueden limitar la captura del valor por firmas independientes, incluso cuando el mercado crece. \textbf{Hipótesis nula operativa (H0).} No existe un efecto incremental medible para Abstra frente a una trayectoria de adopción impulsada por ROI privado. Las tres hipótesis son contrastables y no mutuamente excluyentes a escala de países o segmentos.
+
+\begin{center}
+\begin{tikzpicture}[n/.style={draw=Slate,fill=Pale,rounded corners=3pt,align=center,text width=3.25cm,minimum height=1.0cm,font=\small},a/.style={-{Latex[length=2mm]},draw=Navy,thick}]
+\node[n] (p) {I. Poder\\Actores y recursos};
+\node[n,right=5mm of p] (d) {II. Relaciones\\Dependencias};
+\node[n,right=5mm of d] (i) {III. Intervención\\Instrumentos};
+\node[n,right=5mm of i] (s) {IV. Dinámica\\Escenarios};
+\draw[a] (p)--(d);\draw[a] (d)--(i);\draw[a] (i)--(s);
+\end{tikzpicture}
+\end{center}
+\subsection{Protocolo y trazabilidad}
+La evidencia se identifica por los códigos A (actores), B (bloques), D (relaciones), P (políticas), I (incentivos), X (ejemplos sintéticos) y S (fuentes). Estos identificadores remiten a las hojas correspondientes, sin reclasificar los datos originales. Las relaciones D, I y H se conservan tal como se registraron en la matriz; el prefijo D de una relación no es su clase de evidencia.
+
+La investigación actual es exploratoria: no contiene series homogéneas de comercio digital, IED, propiedad corporativa, presupuestos ejecutados ni una medición de exposición contractual. Las referencias públicas se reproducen a partir del registro del módulo, cuya fecha de consulta registrada es el 16 de diciembre de 2026. No se efectuó una auditoría independiente de enlaces, fechas, contenido o vigencia para esta síntesis. Las conclusiones se restringen a lo que la infraestructura permite sostener.
+\clearpage
+\section{I. Morfología del poder económico y tecnológico}
+\subsection{Bloques, agrupaciones y centros de poder}
+La organización del mercado internacional no es una partición de países en bloques mutuamente excluyentes. Brasil participa en Mercosur y BRICS, mientras México está integrado en T-MEC; pertenencia institucional, acceso preferencial a servicios y alineamiento tecnológico son categorías distintas. Los bloques tampoco poseen competencias equivalentes para regular, financiar o intervenir.
+\begin{center}
+\small\begin{tabularx}{\textwidth}{@{}L{2.1cm}L{3.4cm}YY@{}}
+\toprule\rowcolor{Pale}\textbf{Bloque} & \textbf{Naturaleza} & \textbf{Instrumento o interés} & \textbf{Lectura para Abstra}\\\midrule
+B01 UE & Unión económica y política & Mercado único; DIGITAL y EDIH \src{S17}\src{S04} & Mercado regulado; comprobar acceso extracomunitario.\\
+B02 T-MEC & Tratado de libre comercio & Capítulo 19; revisión 2026 \src{S14}\src{S24} & México como mercado potencial; no otorga preferencia automática a Brasil.\\
+B03 Mercosur & Integración regional / unión aduanera imperfecta & Integración de economías sudamericanas \src{S15} & Proximidad institucional; acceso a servicios por verificar.\\
+B04 BRICS & Foro de cooperación & Cooperación y gobernanza global \src{S16} & Brasil conecta múltiples agrupaciones; no se presume régimen digital común.\\
+B05 ASEAN & Organización intergubernamental & Integración digital; DEFA según registro \src{S18}\src{S19} & Comparador de convergencia; entrada en vigor por verificar.\\
+B06 G7 & Foro informal & Coordinación política y económica & Comparador; fuente oficial pendiente.\\
+B07 OPEP & Organización de productores & Coordinación petrolera & Comparador de poder sectorial; fuente oficial pendiente.\\\bottomrule
+\end{tabularx}
+\end{center}
+\note{Fuente interna: Economic\_Blocs.xlsx, hoja Bloques, B01--B07. No agregar PIB o demanda de agrupaciones que se solapan.}
+\subsection{Estratos de poder en la cadena tecnológica}
+\begin{center}
+\small\begin{tabularx}{\textwidth}{@{}L{3.1cm}L{4.4cm}Y@{}}
+\toprule\rowcolor{Pale}\textbf{Estrato} & \textbf{Actores del inventario} & \textbf{Capacidad de condicionamiento}\\\midrule
+Política y capital & A01 MDIC; A02 BNDES; A09 Economía; A14 NIST & Orientación de demanda, crédito y difusión tecnológica.\\
+Datos y finanzas & A03 ANPD; A04 BCB/CMN & Transferencias de datos y acceso regulado a infraestructura financiera.\\
+Estrategia y comercio & A05 Ejecutivo EE.UU.; A06 BIS; A07 Comisión Europea; A08 Consejo de Estado chino; A13 ASEAN & Exportaciones, controles tecnológicos, soberanía y acceso a mercados.\\
+Infraestructura y distribución & A10 AWS; A11 Microsoft & Capacidad de cómputo, ecosistemas, costes de cambio y potencial competencia.\\
+Aplicaciones & A12 Abstra & Automatización financiera; poder de negociación y diferenciación por demostrar.\\\bottomrule
+\end{tabularx}
+\end{center}
+\note{Fuente interna: Strategic\_Actors.xlsx, A01--A14. Los estratos son analíticos, no una descripción exhaustiva de propiedad o control.}
+\subsection{Cárteles, oligopolios y concentración}
+La OPEP sirve como analogía institucional de coordinación de productores, no como participante en software. En cloud, la investigación británica de la CMA identifica a AWS y Microsoft como grandes proveedores \src{S20}. Es un indicio jurisdiccional de concentración, no una prueba de cartel, colusión, dominancia mundial ni suministro efectivo a Abstra. Una extensión requiere definir mercado relevante, cuotas por jurisdicción y año, barreras de entrada y contratos; sólo entonces calcular $HHI=\sum_i s_i^2$ (cuotas en puntos porcentuales) y examinar prácticas coordinadas conforme a evidencia específica. No existe HHI calculado en v0.1.
+\clearpage
+\section{II. Interrelaciones y dependencias estratégicas}
+\subsection{Modelo de red y antagonismos}
+La red de \texttt{Geoeconomic\_Network.ipynb} importa actores y relaciones de los Excel y construye un multigrafo dirigido $G=(V,E)$ con 14 nodos y 14 aristas. Cada arista apunta del actor expuesto a su contraparte condicionante; su capa distingue comercio, cómputo, datos, financiamiento o demanda. No es un grafo de flujos medidos. El peso ordinal es
+\[
+R(e)=C(e)\,S(e)\,X(e),\qquad C,S,X\in\{1,2,3\},\quad 1\leq R\leq27,
+\]
+con criticidad, dificultad de sustitución y exposición. El producto ordena prioridades de investigación; no constituye una probabilidad ni una pérdida esperada. Dos relaciones con el mismo producto no tienen necesariamente el mismo perfil de riesgo.
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}YrrY@{}}
+\toprule\rowcolor{Pale}\textbf{Evidencia} & \textbf{Aristas} & \textbf{Peso medio} & \textbf{Interpretación}\\\midrule
+D --- Documentada & 2 & 13.00 & D07, D09: marco institucional.\\
+I --- Inferida & 8 & 6.63 & Mecanismos que requieren validación.\\
+H --- Hipotética & 4 & 14.00 & Relaciones y exposición no confirmadas.\\\bottomrule
+\end{tabularx}
+\end{center}
+\note{Fuente: notebook Geoeconomic\_Network.ipynb, salida de agrupación por evidencia. Las medias de una escala ordinal compuesta son descriptivas del ejercicio, no indicadores empíricos.}
+
+D07 registra controles estadounidenses de exportación hacia China relativos a semiconductores avanzados \src{S08}; D09 representa el marco digital T-MEC entre México y EE.UU. \src{S14}. El primero ilustra capacidad de restricción y el segundo integración comercial; no son efectos cuantificados sobre SaaS brasileño. Las hipótesis D08 y D10 sobre rivalidad o difusión de stacks no prueban dependencia material. D13--D14 son canales generales de política industrial, no adjudicaciones a AWS o Microsoft.
+\subsection{Exposición específica de Abstra}
+\begin{center}
+\small\begin{tabularx}{\textwidth}{@{}L{1.05cm}L{3.0cm}c r Y@{}}
+\toprule\rowcolor{Pale}\textbf{ID} & \textbf{Contraparte} & \textbf{Ev.} & \textbf{$R$} & \textbf{Validación decisiva}\\\midrule
+D01 & AWS & H & 18 & Inventario cloud, gasto, regiones, SLA, portabilidad.\\
+D02 & Microsoft & H & 18 & Contratos, integraciones, dependencia de distribución.\\
+D04 & BCB/CMN & I & 12 & Proveedores autorizados, consentimiento y perímetro legal.\\
+D03 & ANPD & I & 9 & Mapa de datos, transferencias, contratos y base legal.\\
+D05 & MDIC & I & 4 & Clientes y gastos elegibles; conversión incremental.\\
+D06 & BNDES & I & 4 & Confirmar financiación de software y servicios.\\
+D11 & Comisión Europea & I & 4 & Elegibilidad EDIH y demanda real de back-office.\\
+D12 & Economía (México) & I & 4 & Clientes, crédito, cumplimiento y canales locales.\\\bottomrule
+\end{tabularx}
+\end{center}
+\note{Fuente: Dependency\_Matrix.xlsx, hoja Relaciones; puntuaciones reproducidas por el notebook. Una arista puede representar oportunidad, obligación o amenaza; no sumar puntuaciones como si fueran pérdidas.}
+\subsection{Resultados estructurales y límites}
+La red completa identifica ocho contrapartes directas y nueve actores alcanzables desde Abstra (incluye el Ejecutivo estadounidense por rutas indirectas). El estrés de remoción de cada nodo alcanzable reduce el conjunto en exactamente un actor, incluido el propio nodo eliminado. Por tanto, no discrimina nodos críticos ni demuestra cascadas en esta topología. En la red estrictamente documental, Abstra no tiene aristas directas; esto significa ausencia de confirmación en el inventario, no ausencia de dependencias reales. Se debe priorizar el levantamiento de contratos e infraestructura antes de convertir la red en un modelo de riesgo económico.
+\clearpage
+\section{III. Geoeconomía: doctrinas e instrumentos de intervención}
+\subsection{Comparación de estrategias estatales}
+Se distinguen tres mecanismos, que pueden coexistir: promoción de demanda (adopción y crédito), promoción de oferta (capacidad y exportaciones) y delimitación de acceso (regulación y controles). Esta tipología es una síntesis analítica, no una clasificación oficial de las jurisdicciones. El registro muestra estrategias heterogéneas, no una política industrial global unificada.
+\begin{center}
+\small\begin{tabularx}{\textwidth}{@{}L{2.0cm}YY@{}}
+\toprule\rowcolor{Pale}\textbf{Actor} & \textbf{Instrumentos del registro y estado} & \textbf{Mecanismo y límite}\\\midrule
+Brasil & P01 NIB: metas anunciadas; P02 Brasil Mais Produtivo: programa; P03 BNDES: crédito publicado; P10 ANPD y P11 Open Finance: marcos regulatorios. \src{S01}\src{S02}\src{S03}\src{S12}\src{S13} & Demanda industrial, menor fricción y acceso regulado. No se acredita cobertura de SaaS financiero.\\
+EE.UU. & P05 AI Action Plan; P06 orden de crear programa exportador; P07 controles de chips (alcance vigente por verificar); P13 convocatoria MEP 2026. \src{S06}\src{S07}\src{S08}\src{S22} & Difusión de stacks y defensa de capacidades; potencial competencia de plataformas, sin sanción directa demostrada para Abstra.\\
+China & P08 pilotos de digitalización de pymes 2023--2025; continuidad no verificada. \src{S09} & Aprendizaje industrial y adopción dirigida; comparador histórico, no fuente de ingresos.\\
+UE & P04 DIGITAL/EDIH; P14 CADA y P15 Chips Act 2.0, registradas como propuestas. \src{S04}\src{S05}\src{S25}\src{S27} & Difusión y soberanía tecnológica; no tratar propuestas como leyes ni asumir acceso a financiación.\\
+México & P09 Plan México, política industrial; financiamiento Nafin asociado según registro. \src{S10}\src{S11} & Inversión y modernización; elegibilidad sectorial y gasto SaaS pendientes.\\
+ASEAN & P12 DEFA: firma reportada el 14-11-2026; aplicación pendiente. \src{S19} & Convergencia potencial de reglas; no equivale a libre acceso efectivo.\\\bottomrule
+\end{tabularx}
+\end{center}
+\note{Fuente: Policy\_Register.xlsx, P01--P15; Sources\_Register.csv. La clasificación temporal refleja el registro v0.1, no una revisión jurídica nueva.}
+\subsection{Brasil: ¿un mercado construido políticamente?}
+Nova Indústria Brasil (NIB), lanzada en 2024 con horizonte 2033, constituye la principal evidencia de una intención estatal de modernización productiva. Su misión 4 registra como metas transformar digitalmente al 25\% de las empresas industriales en 2026 y al 50\% en 2033 \src{S01}\src{S23}. Brasil Mais Produtivo aporta un mecanismo de difusión hacia MIPYMES y BNDES Mais Inovação ofrece un posible canal de financiamiento de la transformación digital \src{S02}\src{S03}. La cifra de hasta 32\% de mejora de productividad consignada en S26 es un resultado máximo reportado institucionalmente, no una media ni una estimación causal para software financiero.
+
+El conjunto es compatible con una política industrial que busca elevar capacidad productiva, pero el salto desde automatización industrial a automatización de tesorería, conciliación y back-office debe verificarse. La población industrial objetivo puede diferir del ICP de Abstra. Tampoco se acredita preferencia nacional para la solución ni financiación directa a la startup.
+\clearpage
+\subsection{Cadena de transmisión y condiciones de captura}
+\begin{center}
+\begin{tikzpicture}[n/.style={draw=Slate,fill=Pale,rounded corners=3pt,align=center,text width=3.0cm,minimum height=1.15cm,font=\small},a/.style={-{Latex[length=2mm]},draw=Navy,thick}]
+\node[n] (p) {Política pública\\Meta / crédito};
+\node[n,right=5mm of p] (e) {Elegibilidad real\\Cliente y gasto};
+\node[n,right=5mm of e] (b) {Compra adicional\\vs. contrafactual};
+\node[n,right=5mm of b] (r) {Captura por Abstra\\Contrato recurrente};
+\draw[a] (p)--(e);\draw[a] (e)--(b);\draw[a] (b)--(r);
+\end{tikzpicture}
+\end{center}
+Cada flecha es una condición necesaria del mecanismo propuesto, no una relación causal identificada. Se requiere conocer ejecución presupuestaria, beneficiarios, gasto permitido, proceso de contratación y ventas incrementales. La política pública puede reducir el coste del capital del comprador, facilitar pilotos o aumentar capacidades de los competidores. No necesariamente aumenta el TAM y puede modificar el SAM, el SOM o el coste comercial de forma distinta.
+\begin{center}
+\small\begin{tabularx}{\textwidth}{@{}L{1.0cm}L{3.3cm}YY@{}}
+\toprule\rowcolor{Pale}\textbf{ID} & \textbf{Canal} & \textbf{Beneficiario / efecto posible} & \textbf{Condición no acreditada}\\\midrule
+I01 & BNDES crédito digital & Cliente industrial; financiación & Cobertura de SaaS e implementación.\\
+I02 & Brasil Mais Produtivo & MIPYME; diagnóstico y adopción & Sector, proveedores y solución.\\
+I03 & EDIH & Empresa elegible; pruebas y asesoría & Hub y acceso extracomunitario.\\
+I04 & AI Exports Program & Consorcio / proveedor; oferta & Selección, origen y participación.\\
+I05 & NIST MEP & Centros y fabricantes; difusión & Adjudicación y back-office elegible.\\
+I06 & Nafin & MIPYME; crédito & Sector, condiciones y gasto.\\
+I07 & Pilotos chinos & Pymes; apoyo histórico & Continuidad y condiciones.\\
+I08 & Open Finance & Entidades autorizadas; integración & Acceso vía participantes; no es subsidio.\\\bottomrule
+\end{tabularx}
+\end{center}
+\note{Fuente: Strategic\_Incentives.xlsx, I01--I08. No hay cuantías de ARR atribuibles verificadas para ninguno de los ocho canales.}
+
+Para un programa de demanda, el libro de incentivos propone:
+\[
+\Delta ARR=N\,q\,\Delta p\,ACV_{rec}.
+\]
+$N$ representa candidatos, $q$ proporción elegible, $\Delta p$ conversión adicional a contratos ganados por Abstra frente a un contrafactual sin política, y $ACV_{rec}$ precio recurrente anualizado de los contratos activos al corte. Si $\Delta p$ se mide como adopción general del mercado, debe incorporar además la captura comercial antes de atribuir ventas. En X01, un ejemplo enteramente sintético, $1000\times0.20\times0.05\times12\,000=120\,000$ USD de ARR incremental (10 contratos). No es un cálculo de un programa real ni de ingresos reconocidos del periodo.
+
+\textbf{Identificación causal.} Comparar cohortes elegibles y no elegibles con características semejantes antes y después de una intervención; controlar tendencias previas, composición, cambios de precio y otros programas. Sin datos de clientes no se estima el efecto. Debe evitarse contar dos veces los mismos clientes o sumar el ejemplo X01 al escenario financiero.
+
+\textbf{Analogía con la política solar china.} La cuestión comparable es la construcción deliberada de capacidades y demanda mediante instrumentos públicos. El módulo no contiene datos de la industria solar ni demuestra equivalencia de magnitudes, mecanismos o resultados; esa comparación histórica sería una investigación adicional. El término neomercantilismo tecnológico designa aquí una hipótesis de competencia estatal por capacidades y autonomía, no una doctrina oficial compartida por todos los bloques.
+\clearpage
+\section{IV. Dinámica estratégica y prospectiva}
+\subsection{Escenarios condicionados por dos ejes}
+Se conservan las hipótesis de \texttt{Scenario\_Analysis.tex}: intensidad del impulso a la automatización y grado de fragmentación geoeconómica. Los escenarios no son predicciones, no tienen probabilidades asignadas y no corresponden a países específicos.
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}L{3cm}YY@{}}
+\toprule\rowcolor{Pale} & \textbf{Fragmentación baja} & \textbf{Fragmentación alta}\\\midrule
+Impulso alto & S1 Automatización global: adopción y acceso elevados. & S2 Mercantilismo tecnológico: adopción alta pero ecosistemas restringidos.\\
+Impulso bajo & S3 Continuidad incremental: compra por ROI privado. & S4 Fragmentación restrictiva: menor adopción, acceso y retención.\\\bottomrule
+\end{tabularx}
+\end{center}
+\subsection{Modelo de transmisión al ARR}
+Sea $N_t$ el universo de candidatos, $C_t$ clientes activos, $x$ fracción accesible, $d$ adopción, $w$ captura de compras, $c$ churn anual, $p_t$ ACV recurrente y $g$ crecimiento del universo. El notebook aplica
+\[
+\begin{aligned}
+N_t&=N_{t-1}(1+g), & S_t&=C_{t-1}(1-c),\\
+B_t&=\max(xN_t-S_t,0)dw, & C_t&=S_t+B_t,\\
+p_t&=p_{t-1}(1+h), & ARR_t&=C_tp_t.
+\end{aligned}
+\]
+La contribución anualizada ilustrativa es $K_t=m ARR_t-F$, con margen hipotético $m$ y coste incremental anual de cumplimiento $F$. No equivale a EBITDA, resultado contable ni flujo de caja. El modelo supone un contrato por cliente, precio homogéneo, clientes nuevos activos al cierre, sin upsell ni ingresos de implementación. La caída de acceso limita nuevas ventas, pero no elimina forzosamente clientes existentes.
+\begin{center}
+\small\begin{tabularx}{\textwidth}{@{}Yrrrrrr@{}}
+\toprule\rowcolor{Pale}\textbf{Escenario} & $d$ & $w$ & $x$ & $c$ & $h$ & $F$ (USD/año)\\\midrule
+S1 Global &20\%&8\%&90\%&8\%&4\%&30,000\\
+S2 Mercantilismo &25\%&7\%&60\%&10\%&2\%&100,000\\
+S3 Incremental &10\%&6\%&85\%&10\%&2\%&20,000\\
+S4 Restrictiva &6\%&4\%&45\%&16\%&0\%&130,000\\\bottomrule
+\end{tabularx}
+\end{center}
+\note{Base sintética común: 10,000 empresas candidatas, 100 clientes iniciales, USD 12,000 de ACV recurrente, $g=6\%$, $m=75\%$, cinco años. ARR inicial: USD 1.2 M. Los parámetros no se calibraron con Abstra ni con presupuestos públicos. El universo no es el TAM del Market Report.}
+\subsection{Resultados del ejercicio}
+\begin{center}
+\small\begin{tabularx}{\textwidth}{@{}Yrrrr@{}}
+\toprule\rowcolor{Pale}\textbf{Escenario} & \textbf{Clientes año 5} & \textbf{ARR (USD M)} & \textbf{$K$ (USD M)} & \textbf{$\Delta$ vs S3}\\\midrule
+S1 Global &781.2&11.405&8.524&+180.0\%\\
+S2 Mercantilismo &559.2&7.409&5.456&+81.9\%\\
+S3 Incremental &307.4&4.073&3.035&0.0\%\\
+S4 Restrictiva &89.0&1.068&0.671&-73.8\%\\\bottomrule
+\end{tabularx}
+\end{center}
+\note{Fuente: Scenario\_Model.ipynb, resultados del año 5; clientes fraccionarios son valores esperados del ejercicio determinista. Variaciones de ARR frente a S3 calculadas con resultados sin redondear.}
+\clearpage
+\subsection{Interpretación y sensibilidad}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=.94\textwidth,height=6.9cm,xlabel={Año del escenario},ylabel={ARR sintético (USD M)},xmin=0,xmax=5,ymin=0,ymax=12,xtick={0,1,2,3,4,5},ytick={0,2,4,6,8,10,12},grid=major,grid style={draw=Mist!65},legend style={at={(.02,.98)},anchor=north west,font=\footnotesize,draw=none,fill=white},tick label style={font=\small},label style={font=\small}]
+\addplot+[Navy,thick,mark=*] coordinates {(0,1.2)(1,3.035)(2,4.957)(3,6.982)(4,9.126)(5,11.405)};\addlegendentry{S1 Global}
+\addplot+[Slate,thick,mark=square*] coordinates {(0,1.2)(1,2.445)(2,3.678)(3,4.910)(4,6.150)(5,7.409)};\addlegendentry{S2 Mercantilismo}
+\addplot+[Ink,thick,dashed,mark=triangle*] coordinates {(0,1.2)(1,1.757)(2,2.318)(3,2.889)(4,3.473)(5,4.073)};\addlegendentry{S3 Incremental}
+\addplot+[Alert,thick,densely dotted,mark=diamond*] coordinates {(0,1.2)(1,1.143)(2,1.103)(3,1.079)(4,1.068)(5,1.068)};\addlegendentry{S4 Restrictiva}
+\end{axis}
+\end{tikzpicture}
+
+\note{Figura 1. Trayectorias reproducidas con los parámetros del notebook, redondeadas a tres decimales. Año 0: base común. No son proyecciones de Abstra.}
+\end{center}
+S2 presenta una adopción superior a S1 (25\% frente a 20\%), pero termina con menor ARR bajo la combinación de acceso, captura, churn y precio seleccionada. Esto ilustra que una política de modernización puede ampliar compras dentro de un ecosistema sin ampliar proporcionalmente el mercado que una startup puede capturar. La diferencia no identifica el efecto aislado de la fragmentación: los escenarios modifican varias variables simultáneamente.
+
+El análisis de sensibilidad del notebook varía sólo adopción y acceso sobre S3, manteniendo los demás parámetros. Se reproduce un subconjunto de la matriz original:
+\begin{center}
+\small\begin{tabular}{@{}lrrrr@{}}
+\toprule\rowcolor{Pale}\textbf{Adopción / acceso} & 30\% & 60\% & 90\% & 100\%\\\midrule
+5\% &1.36&1.95&2.53&2.73\\
+10\% &1.93&3.10&4.27&4.66\\
+20\% &3.05&5.37&7.68&8.46\\
+30\% &4.15&7.59&11.03&12.18\\\bottomrule
+\end{tabular}
+\end{center}
+\note{Tabla de sensibilidad: ARR año 5 en USD M; Scenario\_Model.ipynb. Las columnas y filas son una selección de la malla de 8 por 6 valores.}
+
+Con adopción del 20\%, pasar de acceso del 60\% al 90\% eleva el resultado de USD 5.37 M a USD 7.68 M en este ejercicio. El acceso comercial puede ser un driver material; se requiere validarlo mediante regulación, capacidad de implementación, canales y datos de ventas. El modelo carece de restricciones explícitas de capacidad comercial, riesgos probabilísticos y variación de FX; tampoco modela el coste de adquisición. No sustituye el modelo financiero del case study.
+\clearpage
+\section{Implicaciones para la inversión y agenda de inteligencia}
+\subsection{Traducción a decisiones de due diligence}
+\begin{center}
+\small\begin{tabularx}{\textwidth}{@{}L{3.15cm}YY@{}}
+\toprule\rowcolor{Pale}\textbf{Cuestión} & \textbf{Implicación condicional} & \textbf{Evidencia para incorporar al caso}\\\midrule
+Brasil / demanda & Priorizar la prueba del canal NIB--B+P--BNDES. & Beneficiarios, gasto elegible, contratos, ROI y contrafactual.\\
+Infraestructura & Concentración y lock-in podrían afectar coste y continuidad. & Proveedores efectivos, gasto, SLA, prueba de migración.\\
+Datos financieros & Regulación puede habilitar integraciones y exigir controles. & Mapa de datos, acuerdos, autorización, revisión LGPD.\\
+México / expansión & Modernización y marco digital justifican investigar acceso, no presuponerlo. & Pipeline regional, localización, clientes, integración y costes.\\
+UE, China, ASEAN & Comparadores de estrategias de oferta, demanda o acceso. & Sólo elevar a mercados objetivo si existe evidencia comercial.\\\bottomrule
+\end{tabularx}
+\end{center}
+La evaluación de expansión de \texttt{Market\_Report.tex} ya trata Brasil como mercado inicial y México como posible primer mercado externo. La presente síntesis añade condiciones geoeconómicas, no modifica su sizing ni convierte los escenarios ilustrativos en proyecciones de ese informe. En particular, el universo de 10,000 candidatos y los 100 clientes de la simulación no se deben conciliar artificialmente con los datos o supuestos de los otros módulos.
+\subsection{Indicadores adelantados y pruebas de refutación}
+\begin{center}
+\small\begin{tabularx}{\textwidth}{@{}L{3.3cm}Y L{3.5cm}@{}}
+\toprule\rowcolor{Pale}\textbf{Indicador / frecuencia} & \textbf{Medición y señal a observar} & \textbf{Fuente candidata}\\\midrule
+Digitalización industrial / anual & Empresas digitalizadas sobre universo comparable; ejecución frente a metas. & MDIC \src{S01}\\
+Crédito digital / trimestral & Desembolso, número de operaciones y gasto SaaS elegible. & BNDES \src{S03}\\
+Adopción asistida / semestral & Pilotos, beneficiarios y conversiones, no sólo anuncios. & EDIH, NIST \src{S04}\src{S22}\\
+Reglas y controles / por evento & Texto vigente, fechas de aplicación y alcance por producto. & ANPD, USTR, ASEAN, BIS \src{S12}\src{S14}\src{S19}\src{S08}\\
+Concentración / anual & Cuotas locales, HHI, portabilidad y coste de cambio. & CMA y reguladores \src{S20}\\
+Captura comercial / trimestral & Elegibilidad, win rate, churn y ACV recurrente por cohorte. & Abstra; data room pendiente.\\\bottomrule
+\end{tabularx}
+\end{center}
+\note{Fuente: Scenario\_Analysis.tex, registro de indicadores adelantados. Frecuencias propuestas, no compromisos de publicación.}
+
+H1 pierde apoyo si los programas ejecutados no alcanzan los compradores de software financiero o no generan compras incrementales. H2 pierde apoyo si existe portabilidad efectiva, costes de cumplimiento bajos y acceso comparable entre ecosistemas. H0 se mantiene como posición conservadora hasta observar un efecto diferencial. Ningún indicador individual identifica por sí solo el mecanismo causal.
+\clearpage
+\subsection{Matriz de seguimiento y prioridades de investigación}
+Las prioridades siguientes son una propuesta de trabajo basada en relevancia y ausencia de evidencia, no un nuevo score empírico.
+\begin{center}
+\small\begin{tabularx}{\textwidth}{@{}L{1.8cm}L{4.2cm}Y@{}}
+\toprule\rowcolor{Pale}\textbf{Prioridad} & \textbf{Pregunta} & \textbf{Entregable / criterio de cierre}\\\midrule
+Alta & ¿Quién suministra la infraestructura crítica? & Inventario contractual, regiones y gastos; matriz D01--D02 actualizada con evidencia.\\
+Alta & ¿Cuál es la exposición a LGPD y Open Finance? & Mapa de datos, proveedores autorizados y análisis legal aplicable (D03--D04).\\
+Alta & ¿Puede una política inducir compras a Abstra? & Confirmación documental de elegibilidad, ejecución y datos comerciales por cohorte; I01--I02.\\
+Media & ¿Cómo se distribuyen los flujos internacionales? & Series bilaterales de servicios digitales, IED y dependencia tecnológica, con unidad, fecha y cobertura.\\
+Media & ¿Existe concentración relevante y capacidad de coerción? & Cuotas y HHI por mercado; fuentes oficiales G7/OPEP; investigación de prácticas, no imputación de cartel.\\
+Media & ¿Es viable la expansión regional? & Clientes potenciales, condiciones regulatorias y costes localizados; validar D12 e I06.\\\bottomrule
+\end{tabularx}
+\end{center}
+\subsection{Conexión con el resto del repositorio}
+\begin{center}
+\small\begin{tabularx}{\textwidth}{@{}L{4.5cm}YY@{}}
+\toprule\rowcolor{Pale}\textbf{Módulo destino} & \textbf{Driver o entregable} & \textbf{Regla de transferencia}\\\midrule
+02 Market Intelligence & Mercado accesible, restricciones y expansión & No sumar PIB, gasto público ni universos solapados al TAM.\\
+03 Technical Due Diligence & Dependencia cloud, conectores, portabilidad & Validar arquitectura y pruebas antes de puntuar exposición.\\
+04 Commercial Due Diligence & Elegibilidad, conversión, ROI y ACV recurrente & Usar cohortes y ventas adicionales observadas.\\
+05 Financial Model & Acceso, captura, churn, precio y costes & Calibrar drivers; conciliar ARR; no trasladar valores sintéticos como forecast.\\
+06 Legal Due Diligence & Transferencia de datos, autorizaciones, restricciones & Registrar jurisdicción, vigencia y obligaciones concretas.\\
+08 Investment Committee & Catalizadores, riesgos, hitos y tesis rival & Presentar evidencia, incertidumbre y condiciones de decisión.\\\bottomrule
+\end{tabularx}
+\end{center}
+\section{Conclusión}
+La evidencia registrada permite formular una tesis geoeconómica consistente: los Estados intervienen para orientar la digitalización y construir capacidades tecnológicas; sus instrumentos pueden generar demanda, favorecer determinados proveedores y restringir acceso de forma simultánea. Sin embargo, los ejemplos documentales son heterogéneos. No se ha demostrado un cartel sectorial, una estrategia global coordinada, una relación contractual de Abstra con los grandes proveedores cloud ni la elegibilidad de su producto para los programas considerados.
+
+El valor del módulo consiste en hacer comprobable la hipótesis de que un mercado es parcialmente construido por decisiones de poder. Para este caso, Brasil es el laboratorio natural de la tesis; México, una hipótesis de expansión; los demás bloques, comparadores de organización y competencia. La decisión de inversión debe depender de la capacidad de Abstra para transformar estas condiciones en contratos rentables y defendibles, no de la mera existencia de una política industrial. Hasta contar con esa evidencia, los efectos geopolíticos permanecen como riesgos y opciones condicionales, no como ajustes cuantificados de valuación.
+\clearpage
+\appendix
+\section{Infraestructura de soporte y reproducibilidad}
+\begin{center}
+\small\begin{tabularx}{\textwidth}{@{}L{5.7cm}Y@{}}
+\toprule\rowcolor{Pale}\textbf{Archivo relativo al módulo 09} & \textbf{Función / localización de resultados}\\\midrule
+\path{01_Power_Structure/Strategic_Actors.xlsx} & Hoja Actores; 14 registros A01--A14.\\
+\path{01_Power_Structure/Economic_Blocs.xlsx} & Hoja Bloques; siete registros B01--B07.\\
+\path{02_Interdependencies/Dependency_Matrix.xlsx} & Hoja Relaciones; 14 vínculos D01--D14, factores y fórmula.\\
+\path{02_Interdependencies/Geoeconomic_Network.ipynb} & Conteo por evidencia, centralidad y prueba de remoción.\\
+\path{03_Industrial_Policy/Policy_Register.xlsx} & Hoja Politicas (registro P01--P15); alcance y fuentes.\\
+\path{03_Industrial_Policy/Strategic_Incentives.xlsx} & Hoja Incentivos; I01--I08 y ejemplo X01.\\
+\path{04_Strategic_Foresight/Scenario_Analysis.tex} & Definición de ejes, hipótesis, indicadores y supuestos.\\
+\path{04_Strategic_Foresight/Scenario_Model.ipynb} & Motor determinista, resultados año 5 y sensibilidad.\\
+\path{sources/Sources_Register.csv} & Identificadores S01--S27, emisores, enlaces y alcance.\\\bottomrule
+\end{tabularx}
+\end{center}
+Para reproducir, ejecutar primero el notebook de red desde la carpeta 02 o la raíz del módulo, con los Excel en sus rutas originales; después ejecutar el notebook prospectivo. Este reporte contiene tablas y figura autocontenidas, reproducidas con la infraestructura v0.1; no se actualizan automáticamente al editar los modelos. Las siguientes versiones deben regenerar los resultados y revisar la trazabilidad.
+\section{Referencias documentales del registro}
+\note{Se conservan los 27 identificadores originales. Los enlaces y descripciones se reproducen del registro de fuentes; consulta registrada: 16-12-2026. Las referencias S no representan una nueva verificación de contenido. G7 y OPEP tienen fuentes pendientes en el inventario.}
+\begin{description}[leftmargin=1.25cm,labelwidth=1.0cm,itemsep=5pt]
+\item[\hypertarget{src:S01}{S01}] MDIC. \textit{Nova Indústria Brasil --- misión 4}. Metas de transformación digital industrial: 25\% en 2026 y 50\% en 2033; metas, no resultados. \\ \url{https://www.gov.br/mdic/pt-br/assuntos/sdic/inovacao}.
+\item[\hypertarget{src:S02}{S02}] MDIC. \textit{Brasil Mais Produtivo}. Programa de productividad de MIPYMES, reestructurado en 2023. \\ \url{https://www.gov.br/mdic/pt-br/assuntos/sdic/inovacao/brasilmais}.
+\item[\hypertarget{src:S03}{S03}] BNDES. \textit{Mais Inovação -- Investimento Automático}. Crédito para transformación digital dentro de Brasil Mais Produtivo; verificar elegibilidad y condiciones. \\ \url{https://www.bndes.gov.br/wps/portal/site/home/financiamento/produto/bndes-mais-inovacao-investimento-automatico}.
+\item[\hypertarget{src:S04}{S04}] Comisión Europea. \textit{European Digital Innovation Hubs}. Servicios de prueba, asesoría y acceso a capacidades digitales. \\ \url{https://digital-strategy.ec.europa.eu/en/policies/edihs}.
+\item[\hypertarget{src:S05}{S05}] Comisión Europea. \textit{DIGITAL Europe Programme}. Programa de despliegue digital; no equivale a subsidio universal a software. \\ \url{https://digital-strategy.ec.europa.eu/en/factpages/digital-europe-programme}.
+\item[\hypertarget{src:S06}{S06}] Casa Blanca. \textit{America's AI Action Plan}. Plan anunciado 23-07-2025, incluye exportaciones de tecnología IA. \\ \url{https://www.whitehouse.gov/releases/2025/07/white-house-unveils-americas-ai-action-plan/}.
+\item[\hypertarget{src:S07}{S07}] Casa Blanca. \textit{American AI Technology Stack}. Orden de crear programa de exportación de paquetes tecnológicos. \\ \url{https://www.whitehouse.gov/presidential-actions/2025/07/promoting-the-export-of-the-american-ai-technology-stack/}.
+\item[\hypertarget{src:S08}{S08}] BIS. \textit{Controles de semiconductores avanzados}. Medidas anunciadas en 2024; alcance vigente por verificar por partida y usuario. \\ \url{https://www.bis.gov/press-release/commerce-strengthens-export-controls-restrict-chinas-capability-produce-advanced-semiconductors-military}.
+\item[\hypertarget{src:S09}{S09}] Consejo de Estado de China. \textit{Pilotos de digitalización de pymes}. Programa piloto 2023--2025; no extrapolar su vigencia. \\ \url{https://english.www.gov.cn/news/202306/15/content_WS648a5d9dc6d0868f4e8dcdce.html}.
+\item[\hypertarget{src:S10}{S10}] Secretaría de Economía, México. \textit{Plan México}. Política industrial, apoyo a MIPYMES y facilitación de inversiones. \\ \url{https://podecobi.economia.gob.mx/plan-mexico}.
+\item[\hypertarget{src:S11}{S11}] Nafin. \textit{Plan México --- financiamiento}. Crédito para sectores elegibles; no demuestra cobertura SaaS. \\ \url{https://www.gob.mx/nafin/acciones-y-programas/plan-mexico-421359}.
+\item[\hypertarget{src:S12}{S12}] ANPD. \textit{Transferencia internacional de datos}. Resolución 19/2024; mecanismos de transferencia conforme LGPD. \\ \url{https://www.gov.br/anpd/pt-br/assuntos/assuntos-internacionais/transferencia-internacional-de-dados}.
+\item[\hypertarget{src:S13}{S13}] Banco Central do Brasil. \textit{Open Finance}. Intercambio de datos entre entidades reguladas conforme autorización del cliente. \\ \url{https://www.bcb.gov.br/en/financialstability/open_banking}.
+\item[\hypertarget{src:S14}{S14}] USTR. \textit{USMCA --- comercio digital}. Capítulo 19 de T-MEC; revisar excepciones y texto jurídico. \\ \url{https://ustr.gov/issue-areas/services-investment/telecom-e-commerce/e-commerce-fta-chapters}.
+\item[\hypertarget{src:S15}{S15}] MERCOSUR. \textit{Países}. Composición institucional y categorías de participantes. \\ \url{https://www.mercosur.int/acerca-del-mercosur/paises}.
+\item[\hypertarget{src:S16}{S16}] Banco Central do Brasil. \textit{BRICS}. Foro de cooperación; distingue participación e incorporación formal. \\ \url{https://www.bcb.gov.br/en/about/brics-en}.
+\item[\hypertarget{src:S17}{S17}] Comisión Europea. \textit{Single market}. Libre circulación de bienes, servicios, capital y personas. \\ \url{https://commission.europa.eu/topics/single-market_en}.
+\item[\hypertarget{src:S18}{S18}] ASEAN. \textit{Economic Community}. Integración económica regional; no equivale a mercado único plenamente unificado. \\ \url{https://asean.org/our-communities/economic-community-2/}.
+\item[\hypertarget{src:S19}{S19}] ASEAN. \textit{Firma de DEFA}. Firma informada el 14-11-2026; entrada en vigor y aplicación por verificar. \\ \url{https://asean.org/secretary-general-of-asean-attends-the-signing-ceremony-of-the-asean-digital-economic-framework-agreement-defa/}.
+\item[\hypertarget{src:S20}{S20}] CMA, Reino Unido. \textit{Cloud services market investigation}. Investigación de competencia del mercado británico; AWS y Microsoft como mayores proveedores. \\ \url{https://www.gov.uk/cma-cases/cloud-services-market-investigation}.
+\item[\hypertarget{src:S21}{S21}] Abstra. \textit{End-to-end finance automation}. Posicionamiento comercial declarado; no verifica proveedores, ventas ni clientes elegibles. \\ \url{https://www.abstra.io/en/}.
+\item[\hypertarget{src:S22}{S22}] NIST. \textit{MEP funding opportunity 2026}. Convocatoria de julio 2026 para centros MEP y adopción industrial avanzada. \\ \url{https://www.nist.gov/news-events/news/2026/07/nist-announces-funding-opportunity-14-mep-centers-advance-small-and-0}.
+\item[\hypertarget{src:S23}{S23}] MDIC. \textit{Nova Indústria Brasil --- apoyo a inversión}. Marco industrial lanzado enero 2024, horizonte 2033; financiación agregada no atribuible a SaaS. \\ \url{https://janelaunica.mdic.gov.br/portal/apoio-ao-investimento/nova-industria-brasil}.
+\item[\hypertarget{src:S24}{S24}] USTR. \textit{Revisión conjunta T-MEC 2026}. Comunicado de julio 2026; no acredita resultado definitivo de revisión. \\ \url{https://ustr.gov/about/policy-offices/press-office/press-releases/2026/july/ambassador-greer-issues-statement-usmca-joint-review}.
+\item[\hypertarget{src:S25}{S25}] Comisión Europea. \textit{Propuesta Cloud and AI Development Act}. Propuesta, no tratar como ley vigente. \\ \url{https://digital-strategy.ec.europa.eu/en/library/proposal-cloud-and-ai-development-act-cada}.
+\item[\hypertarget{src:S26}{S26}] MDIC. \textit{Brasil Mais Produtivo --- resultados publicados}. Reporte institucional de ganancias de hasta 32\%; no efecto causal ni software financiero específico. \\ \url{https://www.gov.br/mdic/pt-br/assuntos/noticias/2026/dezembro/brasil-mais-produtivo-registra-ganhos-de-ate-32-na-produtividade-industrial/}.
+\item[\hypertarget{src:S27}{S27}] Comisión Europea. \textit{Propuesta Chips Act 2.0}. Propuesta para reducir dependencias en semiconductores; no legislación vigente por sí misma. \\ \url{https://digital-strategy.ec.europa.eu/en/library/proposal-chips-act-20}.
+\end{description}
+\end{document}
