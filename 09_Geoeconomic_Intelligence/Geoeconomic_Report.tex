@@ -1,0 +1,312 @@
+\documentclass[10pt,a4paper]{article}
+% Abstra -- informe geoeconómico, módulo transversal propuesto.
+% Ubicación sugerida: 09_Geoeconomic_Intelligence/Geoeconomic_Report.tex
+% Compilación: pdflatex Geoeconomic_Report.tex (dos pasadas).
+% Buscar \slot{ para localizar los resultados por integrar.
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{lmodern,microtype}
+\usepackage[a4paper,margin=2.1cm]{geometry}
+\usepackage[compact]{titlesec}
+\titlespacing*{\section}{0pt}{9pt}{4pt}
+\titlespacing*{\subsection}{0pt}{7pt}{3pt}
+\usepackage[table]{xcolor}
+\usepackage{amsmath,amssymb,booktabs,tabularx,longtable,array,enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{fancyhdr,xurl,hyperref}
+\definecolor{Navy}{HTML}{24435D}
+\definecolor{Slate}{HTML}{527A9B}
+\definecolor{Pale}{HTML}{EDF3F7}
+\definecolor{Mist}{HTML}{C9D7E3}
+\definecolor{Ink}{HTML}{28313A}
+\definecolor{Alert}{HTML}{B5484A}
+\hypersetup{colorlinks=true,linkcolor=Navy,urlcolor=Slate,citecolor=Navy,pdftitle={Abstra -- Informe geoeconomico}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\headheight}{14pt}
+\renewcommand{\arraystretch}{1.14}
+\setlist{leftmargin=*,itemsep=2pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\textsc{Abstra | Investment Research}}
+\rhead{\small\textsc{Geoeconomic Intelligence}}
+\cfoot{\small\thepage}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\ev}[1]{\textsf{\footnotesize\textbf{[#1]}}}
+\newcommand{\slot}[3]{\par\smallskip\noindent\fcolorbox{Mist}{Pale}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small\textbf{\color{Navy}#1 --- #2}\par\textit{Resultado por incorporar:} #3\par\textcolor{Slate}{Estado: pendiente. Fuente, fecha, versión y grado de evidencia: por registrar.}\par\vspace{5mm}\hrule\vspace{1mm}}}\par\smallskip}
+\tikzset{stage/.style={draw=Slate,fill=Pale,rounded corners=3pt,align=center,text width=11.8cm,inner sep=5pt,font=\small},arr/.style={-{Latex[length=2mm]},draw=Navy,semithick}}
+\begin{document}
+{\color{Slate}\small\textsc{Venture Capital | Investment Analyst \quad\textperiodcentered\quad Módulo transversal \quad\textperiodcentered\quad Versión 0.1}}\par
+{\color{Navy}\rule{\linewidth}{1.2pt}}\par
+{\LARGE\bfseries\color{Navy} Abstra --- Informe geoeconómico}\par
+{\large Modernización institucional, formación de mercados y captura de valor en Brasil}\par
+
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\textbf{Fecha de corte} & 16 de diciembre de 2026.\\
+\textbf{Objeto} & Explicar el origen del ecosistema fintech brasileño y evaluar cómo sus condiciones institucionales, macroeconómicas y geoeconómicas pueden afectar a Abstra.\\
+\textbf{Estado} & Marco histórico y tesis preliminares; integración empírica y financiera pendiente.\\
+\textbf{Documentos de enlace} & Master Plan; informes de compañía, mercado, tecnología, negocio y legal; modelos financieros y de retorno.\\
+\end{tabularx}
+{\small\textbf{Convención de evidencia:} \ev{D} fuente primaria u oficial; \ev{S} fuente secundaria o estudio analítico; \ev{E} estimación no verificada; \ev{H} hipótesis del analista; \ev{P} integración pendiente (no equivale a cero). Una meta oficial \ev{D} no acredita su cumplimiento ni su impacto comercial.}
+
+\section{Resumen ejecutivo}
+Brasil no constituye un caso de emergencia puramente espontánea de la industria fintech. La necesidad histórica de administrar dinero bajo inflación elevada, la acumulación de capacidades bancarias, la estabilización monetaria, las fricciones del crédito, la apertura regulatoria, el capital privado y la creación de infraestructura pública interoperable ofrecen una explicación conjunta de su evolución. El Estado ha actuado tanto como regulador como diseñador de las condiciones de competencia. No se demuestra, por ello, que haya existido desde el origen una estrategia geopolítica unitaria ni que toda la expansión sea atribuible a la política pública.
+
+La oportunidad de Abstra se sitúa en un mercado de segundo orden: la automatización programable de operaciones financieras de empresas. Más actividad digital puede generar necesidades de conciliación, integración, validación, trazabilidad y control. Pero el crecimiento de estas necesidades no garantiza que el proveedor pueda apropiarse del excedente económico. Los mismos estándares que amplían el mercado pueden reducir las barreras de entrada y favorecer soluciones internas o competidores internacionales.
+
+\textbf{Tesis favorable (Bull).} Abstra puede convertir la complejidad de una economía en modernización en activos de software reutilizables, recurrentes y transferibles, con apalancamiento operativo.
+
+\textbf{Tesis adversa (Bear).} El mercado puede crecer sin que Abstra adquiera ventajas defendibles: la estandarización, la competencia, los costos de implementación y la presión de precios pueden mantenerla como proveedor híbrido intensivo en especialistas.
+
+\textbf{Pregunta central:} ¿puede Abstra transformar la complejidad operativa generada por la modernización brasileña en capital tecnológico escalable, defendible y transferible internacionalmente?
+
+\section{Alcance y metodología}
+Se distingue entre (i) formación histórica de capacidades; (ii) diseño institucional y política industrial; (iii) exposición internacional y autonomía económica; (iv) transmisión de estos factores a la demanda y los costos de Abstra. El informe amplía, sin sustituir, la hipótesis de infraestructura crítica del Master Plan. La unidad de análisis comercial es la empresa que compra automatización de operaciones financieras, no el usuario de Pix ni la fintech como categoría estadística por sí sola.
+
+
+\section{Marco histórico: génesis del ecosistema fintech brasileño}
+\subsection{Décadas de 1980 y 1990: inflación y acumulación tecnológica}
+En un entorno de inflación elevada, el tiempo transcurrido entre el cobro, la compensación y la disponibilidad de fondos tenía un costo económico considerable. Los bancos tenían incentivos para reducir los saldos improductivos y acelerar la liquidación. El BCB identifica expresamente esa presión como motivo de la automatización de los sistemas de pago antes de mediados de los años noventa \cite{bcb_spb} \ev{D}. La interpretación de este informe es que esa inversión acumuló capacidades de ingeniería, procesamiento de datos y gestión de operaciones que pudieron aprovecharse posteriormente \ev{H}. No implica que la inflación sea deseable ni suficiente para desarrollar una industria tecnológica.
+
+\subsection{1993--2002: estabilización y transformación del sistema de pagos}
+El Plano Real comenzó en 1993 y la nueva moneda entró en circulación el 1 de julio de 1994 \cite{real} \ev{D}. La estabilización cambió los incentivos de los intermediarios financieros. En 2002, la reforma del Sistema de Pagamentos Brasileiro (SPB) y la liquidación interbancaria en tiempo real contribuyeron a reducir el riesgo de liquidación \cite{bcb_spb} \ev{D}. La infraestructura previa no desapareció con la estabilización: constituye una base plausible para innovaciones posteriores (dependencia de trayectoria).
+
+\subsection{Década de 2010: fricciones bancarias, apertura y capital privado}
+La concentración bancaria y el costo del crédito dejaron espacio para nuevos modelos de negocio. La Ley 12.865/2013 incorporó un marco para los arreglos e instituciones de pago. En 2018, la Resolución CMN 4.656 introdujo las categorías de sociedades de crédito directo (SCD) y de préstamos entre personas (SEP). El BCB documenta además facilidades para la entrada de capital extranjero en estas entidades \cite{lei,fintech} \ev{D}. Estas referencias describen hitos históricos, no certifican el régimen jurídico vigente de una actividad específica.
+
+La iniciativa privada antecedió a Pix. Nubank reporta una primera ronda en 2013 con Sequoia y Kaszek, y una Serie C de USD 52 millones en enero de 2016 \cite{nu} \ev{D}. Es evidencia de formación de capital empresarial antes de la infraestructura de pagos instantáneos; no es evidencia de que todos los emprendimientos siguieran esa trayectoria. El tamaño del mercado doméstico, la concentración de talento y capital en centros financieros como São Paulo y los efectos de aprendizaje entre empresas son mecanismos complementarios que deberán contrastarse \ev{H}.
+
+\subsection{2020--2023: infraestructura pública y expansión fintech}
+Pix comenzó en noviembre de 2020. Su interoperabilidad, acceso para distintos proveedores y participación obligatoria de determinadas entidades facilitaron la adopción y los efectos de red \cite{pix,bis} \ev{D}/\ev{S}. Open Finance, implantado progresivamente desde 2021, permite compartir datos y servicios financieros entre entidades habilitadas con autorización del cliente \cite{openfinance} \ev{D}. No equivale a una base de datos pública ni concede acceso directo a cualquier proveedor de software.
+
+El BID y Finnovista contabilizaron 703 emprendimientos fintech en América Latina y el Caribe en 2017 y 3,069 en 2023; Brasil concentraba el 24\% del universo regional de 2023 \cite{bid} \ev{S}. Es una fotografía histórica del ecosistema, no una cifra actualizada a 2026 ni un TAM de Abstra. El informe de consulta del FMI de 2025 estima, con datos bancarios de 2012--2024 y una estrategia de identificación específica, que mayor exposición a competencia fintech redujo las tasas de préstamo y los márgenes de intermediación de bancos tradicionales \cite{imf} \ev{S}. El resultado no identifica el efecto individual de Pix ni mide ingresos de proveedores de automatización.
+
+\subsection{Síntesis histórica}
+\begin{center}
+\begin{tikzpicture}[node distance=4mm]
+\node[stage] (a) {Inflación y fricciones financieras $\to$ incentivos para acelerar pagos};
+\node[stage,below=of a] (b) {Capacidades bancarias acumuladas $\to$ estabilización y reforma del SPB};
+\node[stage,below=of b] (c) {Apertura regulatoria, capital privado y emprendimientos fintech};
+\node[stage,below=of c] (d) {Pix y Open Finance $\to$ interoperabilidad y competencia};
+\draw[arr] (a)--(b);\draw[arr] (b)--(c);\draw[arr] (c)--(d);
+\end{tikzpicture}
+\end{center}
+{\small\textit{Figura 1.} Síntesis interpretativa de dependencia de trayectoria; las flechas no constituyen estimaciones causales.}
+
+
+\section{Estado, política industrial y autonomía geoeconómica}
+\subsection{Construcción de mercados frente a subsidios de producción}
+El caso brasileño permite distinguir instrumentos que financian empresas de los que modifican la estructura de un mercado. Pix y Open Finance son ejemplos del segundo tipo: reducen determinadas fricciones de interoperabilidad e información. La analogía con la industria solar china es conceptual: la intervención estatal puede crear demanda y capacidades, pero no deben equipararse los incentivos a la fabricación con la provisión de infraestructura financiera digital. La experiencia brasileña combina instrumentos habilitantes y de financiamiento, sin que de ello se infiera un subsidio a Abstra.
+
+
+\begin{tabularx}{\linewidth}{@{}L{3.2cm}YY@{}}
+\toprule\rowcolor{Pale}\textbf{Instrumento} & \textbf{Canal de expansión} & \textbf{Contrapartida o límite}\\\midrule
+Pix & Menor fricción de pagos y mayor interoperabilidad. & Integraciones estandarizadas más fáciles de replicar.\\
+Open Finance & Datos autorizados, servicios y nuevos productos. & Privacidad, consentimiento y acceso regulado.\\
+Marco fintech & Entrada de nuevos agentes y capital. & Costos de cumplimiento y competencia.\\
+Nova Indústria Brasil (NIB) & Digitalización industrial y financiamiento productivo. & Elegibilidad, ejecución y destino efectivo del gasto.\\
+Plano Brasileiro de Inteligência Artificial (PBIA) & Capacidades de IA, adopción y desarrollo tecnológico. & Dependencia de infraestructura, talento y proveedores.\\\bottomrule
+\end{tabularx}
+
+\subsection{Una segunda ola: digitalización de la economía real}
+La NIB, lanzada en enero de 2024, establece una política industrial hasta 2033. La misión 4 fija como objetivos digitalizar el 25\% de las empresas industriales en 2026 y el 50\% en 2033 \cite{nib} \ev{D}. Son metas, no penetración observada. Su efecto sobre software de operaciones financieras requiere comprobar qué empresas y proyectos son elegibles, qué recursos se contratan y qué parte se convierte en compras de automatización. El PBIA 2024--2028 articula la política de desarrollo y uso responsable de IA \cite{pbia} \ev{D}. Ambos programas pueden ampliar la demanda fuera de fintech, aunque no se presupone que la compañía reciba incentivos ni que el mercado industrial sea automáticamente servible.
+
+\slot{G01}{Política industrial e incentivos}{Desde \texttt{Industrial\_Policy.xlsx}: instrumentos, beneficiarios, vigencia, recursos anunciados frente a contratados y desembolsados, condiciones de acceso, tecnologías elegibles, exposición directa o indirecta de Abstra. Identificar compras observables y no sumar presupuestos públicos al TAM.}
+\slot{G02}{Cronología institucional}{Desde \texttt{Regulatory\_Timeline.xlsx}: fecha de anuncio, entrada en vigor, modificaciones, autoridades, sujetos obligados, impacto por segmento y enlace a norma vigente; contrastar con Legal Report.}
+
+\subsection{Autonomía financiera y tensiones internacionales}
+La operación de una infraestructura nacional de pagos puede reducir ciertas dependencias de redes privadas externas y dar al Estado capacidad de fijar estándares domésticos. Es una consecuencia estratégica posible, distinta de una intención geopolítica original probada. La investigación comercial estadounidense bajo la Sección 301 iniciada el 15 de julio de 2025 incluyó servicios de pagos electrónicos entre varias materias; el USTR anunció una medida en julio de 2026 y una consulta sobre modificaciones en noviembre de 2026 \cite{ustr25,ustr26,ustrnov} \ev{D}. La existencia de esa controversia ilustra la dimensión internacional de la infraestructura digital. No establece que toda la medida se deba a Pix ni que Abstra esté directamente alcanzada. El alcance, vigencia y transmisión a costos de la empresa requieren evaluación independiente.
+
+
+\section{Transmisión a la oportunidad comercial de Abstra}
+El Master Plan y Company Report sitúan la tesis en el tránsito de herramientas programables hacia infraestructura crítica de operaciones financieras. La dimensión geoeconómica explica por qué podría ampliarse el problema económico; la técnica y la comercial deben demostrar por qué Abstra sería capaz de resolverlo y monetizarlo.
+\begin{center}
+\begin{tikzpicture}[node distance=4mm]
+\node[stage] (a) {Política pública, capital privado y modernización productiva};
+\node[stage,below=of a] (b) {Mayor actividad digital, nuevos agentes y cambios de procesos};
+\node[stage,below=of b] (c) {Demanda derivada: integración, conciliación, control y cumplimiento};
+\node[stage,below=of c] (d) {Abstra: conversión de procesos en software reutilizable};
+\node[stage,below=of d,fill=Navy,text=white] (e) {Ingresos recurrentes y margen, sujetos a capacidad de captura};
+\draw[arr] (a)--(b);\draw[arr] (b)--(c);\draw[arr,dashed] (c)--(d);\draw[arr,dashed] (d)--(e);
+\end{tikzpicture}
+\end{center}
+{\small\textit{Figura 2.} Las flechas discontinuas representan hipótesis específicas de Abstra.}
+
+
+\begin{tabularx}{\linewidth}{@{}L{3.2cm}YY@{}}
+\toprule\rowcolor{Pale}\textbf{Catalizador} & \textbf{Necesidad operativa potencial} & \textbf{Condición de monetización}\\\midrule
+Pagos instantáneos & Conciliación, excepciones y registros. & Volumen y complejidad justifican compra externa.\\
+Open Finance & Integración y validación de datos. & Acceso lícito, control y ventaja frente a APIs estándar.\\
+Crédito y banca digital & Onboarding, validación documental y reporting. & ROI medible y seguridad adecuada.\\
+Fiscalidad digital & Procesamiento documental y reconciliación. & Conectores y reglas reutilizables.\\
+Digitalización industrial & Flujos de ERP, cuentas por pagar y tesorería. & Ajuste producto--mercado fuera de fintech.\\\bottomrule
+\end{tabularx}
+\slot{G03}{Catalizadores y transmisión}{Desde \texttt{Market\_Catalysts.xlsx}: segmento, política o evento, indicador, rezago esperado, evidencia de presupuesto o compras, efecto incremental y contrafactual. Distinguir catalizador observado de hipótesis.}
+\slot{G04}{Clientes expuestos}{Desde \texttt{Customer\_Analysis.xlsx} y Business Model: proporción de clientes y pipeline por sector, tamaño, jurisdicción y exposición a cada catalizador; ACV, renovaciones y casos verificables. Si no hay entrevistas ni datos primarios, marcar no observable.}
+
+\clearpage
+\section{Tesis favorable y adversa}
+\subsection{Bull Thesis: infraestructura de la modernización institucional}
+Abstra podría capturar demanda persistente de automatización derivada de la transformación financiera y productiva de Brasil. La reutilización de conectores, reglas fiscales, plantillas, controles y workflows podría reducir el esfuerzo marginal de entrega. Los flujos críticos y auditables podrían elevar los costos de sustitución y facilitar expansión recurrente por cliente. La escala doméstica permitiría acumular experiencia antes de una expansión internacional selectiva. La hipótesis exige que el crecimiento de demanda se traduzca en contratos y que la empresa se acerque a una economía de producto, no que aumente únicamente su facturación por servicios.
+
+\subsection{Bear Thesis: modernización sin captura de valor}
+La misma infraestructura abierta podría abaratar la construcción interna y facilitar la entrada de plataformas internacionales o especialistas locales. El conocimiento de la regulación puede convertirse en costo recurrente o dependencia jurisdiccional. El menor costo laboral relativo puede reducir el precio que el cliente está dispuesto a pagar por ahorro de horas; el riesgo cambiario y las condiciones de capital pueden erosionar retornos denominados en USD. Si cada cliente exige especialistas y desarrollos a medida, el crecimiento no produce el apalancamiento operativo requerido por la tesis VC. No es necesario que Brasil fracase para que fracase la inversión.
+
+
+\subsection{Contraste de mecanismos: una misma fuerza, dos resultados}
+
+\begin{tabularx}{\linewidth}{@{}L{3.1cm}YY@{}}
+\toprule\rowcolor{Pale}\textbf{Fuerza estructural} & \textbf{Bull} & \textbf{Bear}\\\midrule
+Interoperabilidad & Ampliación de demanda servible y reutilización. & Commoditización de integraciones.\\
+Expansión fintech & Nuevos compradores y procesos. & Mayor competencia y dependencia de clientes financiados por VC.\\
+Complejidad normativa & Conocimiento codificado y barreras de entrada. & Costo de cumplimiento y localización.\\
+Capital humano & Talento técnico y clientes autosuficientes. & Alternativa interna de Python, IA y herramientas abiertas.\\
+Costo laboral & Menor costo de desarrollo. & Menor disposición a pagar por ahorro operativo.\\
+Política industrial & Diversificación sectorial y mayor adopción. & Escasa transmisión real o competencia subsidiada.\\
+Autonomía digital & Posible demanda de proveedores locales. & Fragmentación, restricciones y dependencia de nube externa.\\
+Tipo de cambio y capital & Costos locales competitivos o eficiencia de capital. & Caída de ARR en USD, costos dolarizados y financiación escasa.\\\bottomrule
+\end{tabularx}
+
+\subsection{Marco bidimensional de resultados}
+Se separa el crecimiento estructural del mercado de la capacidad de apropiación de valor. No se asigna todavía a Abstra una posición observada ni una probabilidad.
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\fill[Pale] (0,2.2) rectangle (6.1,4.4);\fill[Mist!65] (6.1,2.2) rectangle (12.2,4.4);
+\fill[Alert!8] (0,0) rectangle (6.1,2.2);\fill[Pale] (6.1,0) rectangle (12.2,2.2);
+\draw[Slate] (0,0) rectangle (12.2,4.4);\draw[Slate] (6.1,0)--(6.1,4.4) (0,2.2)--(12.2,2.2);
+\node[align=center,text width=5.6cm] at (3.05,3.3) {\textbf{II. Oportunidad desaprovechada}\\Mercado fuerte; captura débil.\\Crecimiento intensivo en servicios.};
+\node[align=center,text width=5.6cm] at (9.15,3.3) {\textbf{I. Ganador estructural}\\Mercado fuerte; captura fuerte.\\Potencial de escala VC.};
+\node[align=center,text width=5.6cm] at (3.05,1.1) {\textbf{III. Trampa de valor}\\Mercado débil; captura débil.\\Riesgo de pérdida de capital.};
+\node[align=center,text width=5.6cm] at (9.15,1.1) {\textbf{IV. Ganador de nicho}\\Mercado débil; captura fuerte.\\Escala potencialmente limitada.};
+\node[rotate=90] at (-.85,2.2) {Crecimiento estructural del mercado};
+\node[anchor=east] at (-.08,3.3) {Alto};\node[anchor=east] at (-.08,1.1) {Bajo};
+\node at (3.05,-.25) {Baja};\node at (9.15,-.25) {Alta};
+\node at (6.1,-.7) {Capacidad de captura de valor de Abstra};
+\end{tikzpicture}
+\end{center}
+\subsection{Hipótesis conjuntas y condiciones de falsación}
+\[
+\mathcal H_{\mathrm{VC}}^{(G)}=\mathcal H_G\land\mathcal H_T\land\mathcal H_E.
+\]
+$\mathcal H_G$: modernización con efecto incremental en demanda servible. $\mathcal H_T$: conversión de complejidad en activos defendibles y reutilizables. $\mathcal H_E$: monetización recurrente con capacidad de entrega, márgenes y retornos suficientes. La conjunción es una condición de esta narrativa, no un teorema de éxito ni una exclusión de rutas alternativas.
+
+\begin{tabularx}{\linewidth}{@{}L{2.5cm}YY@{}}
+\toprule\rowcolor{Pale}\textbf{Hipótesis} & \textbf{Evidencia favorable} & \textbf{Evidencia adversa}\\\midrule
+$\mathcal H_G$ & Presupuesto y compra incremental atribuibles a catalizadores. & Crecimiento de pagos sin aumento de gasto servible.\\
+$\mathcal H_T$ & Menor esfuerzo por workflow y reutilización entre clientes. & Réplica barata o adaptación intensiva por cliente.\\
+$\mathcal H_E$ & Retención, margen y expansión compatibles con el modelo. & ACV deprimido, churn alto o capacidad lineal en plantilla.\\\bottomrule
+\end{tabularx}
+\slot{G05}{Validación tecnológica y comercial}{Technical Report, Benchmark, prototipo y Business Model: comparación build vs. buy, reutilización, intervención humana, $k$ (participación de Abstra en construcción), $m$ (meses-especialista por workflow), ingresos por especialista, CAC, NRR y margen por línea. Separar resultados medidos, publicados y extrapolados.}
+
+
+\section{Traducción cuantitativa y enlace con los modelos}
+\subsection{Demanda servible, captura y restricción de capacidad}
+Se conserva la convención del Market Report: por segmento $i$ y año $t$, $N_{it}$ es el número de empresas potenciales, $s_{it}$ la fracción servible (complejidad, capacidad de pago y madurez), $c_{it}$ la fracción capturada y $ACV_{it}$ el valor anual del contrato recurrente de software. Se propone modelar el efecto geoeconómico modificando estos parámetros, no sumando un mercado independiente de fintech ni el volumen de Pix.
+\begin{align*}
+TAM_t&=\sum_i N_{it}ACV_{it},\\
+SAM_t&=\sum_i N_{it}s_{it}ACV_{it},\\
+SOM_t^{\rm demanda}&=\sum_i N_{it}s_{it}c_{it}ACV_{it}.
+\end{align*}
+La realización del SOM exige respetar simultáneamente capacidad de adquisición e implementación. Si $B_{it}$ son altas, $L_{it}$ bajas y $A_{it}$ cuentas activas:
+\[
+A_{it}=A_{i,t-1}+B_{it}-L_{it},\qquad ARR_t=\sum_i A_{it}ACV_{it}.
+\]
+Las altas totales no pueden superar las oportunidades convertibles, los cierres comerciales ni las plazas de implementación disponibles. El esfuerzo de mantenimiento de cuentas existentes también consume capacidad. Las licencias y el consumo recurrente deben definirse de forma consistente con D17; servicios de implementación no recurrentes quedan fuera del ARR. En cada escenario, los efectos de una política se incorporarán una sola vez (por ejemplo, en madurez digital dentro de $s_{it}$, no también como multiplicador independiente de adopción).
+
+\slot{G06}{Dimensionamiento reconciliado}{Market Report, \texttt{Market\_Sizing.xlsx} (D07), Competitors y Business Model: TAM/SAM/SOM por segmento y año, ACV realizado frente a lista, capacidad comercial y técnica, efecto incremental atribuible a catalizadores y estimación de mercado sin intervención. Resolver diferencias entre el sizing original y las revisiones comerciales antes de trasladar cifras.}
+
+\subsection{Sensibilidades y escenarios geoeconómicos}
+
+\begin{tabularx}{\linewidth}{@{}L{3.25cm}YY@{}}
+\toprule\rowcolor{Pale}\textbf{Variable de entorno} & \textbf{Canal financiero} & \textbf{Parámetro a contrastar}\\\midrule
+Adopción digital e inversión & Crecimiento de demanda & $N,s$, altas, rezago de adopción.\\
+Estándares y competencia & Precio y adquisición & ACV, CAC, conversión y churn.\\
+Reutilización y regulación & Costo de entrega & $k,m$, margen bruto y OPEX.\\
+Selic, inflación y crédito & Presupuesto de clientes y caja & Plazo de cobro, churn, runway.\\
+BRL/USD & Conversión monetaria y costos & Moneda de ingresos, nube y salarios.\\
+Expansión internacional & Nuevos clientes y localización & ACV por región, costos y plazo.\\\bottomrule
+\end{tabularx}
+
+Si $e_t$ expresa BRL por USD, $ARR_t^{USD}=ARR_t^{BRL}/e_t$ para ingresos íntegramente en BRL. Con ingresos mixtos se convierten por moneda; se aplica el mismo criterio a costos y no se confunde depreciación nominal con pérdida real. Una subida de $e_t$ reduce el ARR convertido, pero puede también reducir costos locales en USD. Su impacto neto requiere estructura monetaria real.
+
+\slot{G07}{Escenarios y sensibilidad}{Financial Model (D17), supuestos (D18) y Risk Simulation (D20): series macroeconómicas, elasticidades o rangos justificados, correlaciones, escenarios Bear/Base/Bull/Escala VC, ARR, margen, FCF, caja y capital adicional. Conservar el modelo original como referencia y medir el delta frente al escenario sin nueva hipótesis. No asignar pesos probabilísticos sin sustento.}
+
+
+\section{Riesgos geoeconómicos y condiciones de seguimiento}
+Los riesgos deben registrarse por canal de exposición, probabilidad, impacto, horizonte y mitigación. La existencia de una tensión internacional no demuestra exposición directa de Abstra. Los indicadores son señales de investigación, no disparadores automáticos de inversión.
+
+\begin{tabularx}{\linewidth}{@{}L{3cm}YY@{}}
+\toprule\rowcolor{Pale}\textbf{Riesgo} & \textbf{Indicador o mecanismo} & \textbf{Mitigación a evaluar}\\\midrule
+Política pública & Retrasos, cambios de normas o falta de ejecución. & Diversificación de clientes y venta basada en ROI.\\
+Dependencia tecnológica & Nube, modelos IA y precios de proveedores externos. & Portabilidad, alternativas y contratos.\\
+Fragmentación regulatoria & Cambios LGPD, supervisión financiera, datos transfronterizos. & Arquitectura y revisión legal por jurisdicción.\\
+Competencia internacional & Presión de precio o pérdida de contratos. & Especialización reusable y costo total diferencial.\\
+Moneda y financiación & BRL/USD, Selic, runway de clientes y de Abstra. & Liquidez, estructura de monedas y diversificación.\\
+Concentración doméstica & Dependencia de Brasil o de un subsegmento fintech. & Validar expansión y portabilidad comercial.\\\bottomrule
+\end{tabularx}
+\slot{G08}{Evaluación de riesgo}{Desde \texttt{Geoeconomic\_Risk\_Matrix.xlsx}, Risk Matrix y Legal Report: riesgo inherente y residual, probabilidad con fundamento, impacto financiero, señal de alerta, responsable y mitigación. Verificar régimen vigente, titularidad IP, LGPD, perímetro de pagos y dependencia de proveedores; no duplicar riesgos ya registrados.}
+
+\section{Agenda de investigación y criterios de integración}
+\subsection{Identificación del efecto incremental}
+La investigación deberá triangular: (1) series oficiales de BCB sobre pagos, participantes y Open Finance; IBGE sobre empresas y adopción digital; MDIC/BNDES sobre ejecución de instrumentos; (2) evidencia de clientes sobre presupuestos, fecha de adopción, motivos de compra y alternativas; (3) desempeño comercial y técnico de Abstra. Comparar empresas expuestas y no expuestas por segmento, tamaño y madurez digital. Cuando los datos lo permitan, estudiar cambios anteriores y posteriores a una reforma, con grupos comparables y revisión de tendencias previas; de otro modo, registrar asociaciones sin atribución causal. Considerar como explicaciones alternativas la nube, la pandemia, la competencia, los cambios de crédito y el ciclo de capital privado.
+
+\subsection{Preguntas prioritarias para la compañía}
+\begin{enumerate}
+\item ¿Qué compras concretas surgieron de nuevos sistemas de pago, regulación o modernización industrial y cuáles habrían ocurrido igualmente?
+\item ¿Qué parte del pipeline es fintech y cuál corresponde a empresas de otros sectores? ¿Cuántos contratos dependen de financiación externa del cliente?
+\item ¿Qué conectores y reglas brasileñas se reutilizan, con qué esfuerzo de adaptación y mantenimiento? ¿Qué parte del producto es transferible a México u otras jurisdicciones?
+\item ¿Qué fracción de ingresos y costos está denominada en BRL, USD u otras monedas? ¿Cuál es la exposición a proveedores de IA y nube?
+\item ¿La compañía o sus clientes han recibido incentivos públicos pertinentes? Solicitar documentación, no inferirla de la elegibilidad teórica.
+\end{enumerate}
+\slot{G09}{Evidencia confirmatoria}{Data Room Request, entrevistas y registros de fuentes: documentar contratos, métricas por cohorte, presupuestos, participación en programas, referencias de clientes y condiciones de acceso. Registrar limitaciones y evidencia contradictoria.}
+
+
+\section{Integración con valuación y comité de inversión}
+No se modifican los escenarios, la valuación ni los términos vigentes del case study en esta versión. El efecto geoeconómico solo deberá incorporarse al modelo una vez reconciliadas las premisas de mercado, tecnología y negocio. No se aplica una prima de valuación por el mero hecho de operar en Brasil ni se presume una probabilidad superior de salida.
+\slot{G10}{Valuación y retorno incremental}{Valuation (D19), Cap Table, Term Sheet, Fund Returns (D25--D28): cambios justificados de ARR, margen, múltiplo, capital requerido, dilución, valor de salida, MOIC e IRR; sensibilidad a BRL/USD. Comparar con el modelo de referencia bajo el mismo horizonte, moneda y waterfall.}
+\slot{G11}{Conclusión de inversión actualizada}{Investment Memo, Executive Summary, IC Presentation y Defense Questions: evidencia a favor y en contra de $\mathcal H_G$, $\mathcal H_T$ y $\mathcal H_E$; incertidumbres, condiciones para avanzar o descartar y efecto cuantificado sobre retornos. No confundir Proceed to Due Diligence con aprobación de inversión.}
+
+\subsection{Registro de dependencias y control de versiones}
+{\small\begin{tabularx}{\linewidth}{@{}L{1.2cm}L{5.5cm}Y@{}}
+\toprule\rowcolor{Pale}\textbf{Slot} & \textbf{Archivo o módulo de origen} & \textbf{Destino de la evidencia}\\\midrule
+G01 & \texttt{Industrial\_Policy.xlsx} & Instrumentos e incentivos.\\
+G02 & \texttt{Regulatory\_Timeline.xlsx} & Cronología y marco institucional.\\
+G03 & \texttt{Market\_Catalysts.xlsx} & Canal de demanda y rezagos.\\
+G04 & Customer Analysis / Business Model & Clientes expuestos y compras.\\
+G05 & Technical Report / Benchmark / Customer ROI & Ventajas, reutilización y economía unitaria.\\
+G06 & Market Report / Market Sizing / Competitors & Mercado y capacidad de captura.\\
+G07 & Financial Model / Risk Simulation & Proyecciones y sensibilidad.\\
+G08 & \texttt{Geoeconomic\_Risk\_Matrix.xlsx} / Legal Report & Riesgo residual y mitigación.\\
+G09 & Data Room Request / entrevistas & Validación confirmatoria.\\
+G10 & Valuation / Cap Table / Fund Returns & Retorno y estructura de la inversión.\\
+G11 & Investment Committee & Decisión y defensa de la tesis.\\\bottomrule
+\end{tabularx}}
+
+Los cuatro libros específicos de geoeconomía son nombres de trabajo propuestos, no archivos generados en esta entrega. Para completar un slot, sustituir su comando \verb|\slot| por el resultado, indicar archivo, hoja o sección, celda o identificador, versión, fecha, unidad y clasificación de evidencia. Registrar las fuentes en \texttt{Sources\_Register.xlsx} y la revisión de supuestos en el módulo financiero. No sustituir resultados ausentes por ceros ni por estimaciones sin etiqueta.
+
+\section{Conclusión provisional}
+La formación del ecosistema fintech brasileño es compatible con una combinación de dependencia de trayectoria, competencia, apertura al capital privado y construcción institucional de mercados. La dimensión internacional de las infraestructuras de pago y los programas de digitalización amplían la agenda de investigación, pero no prueban una ventaja económica de Abstra. La hipótesis más exigente consiste en demostrar que dicha transformación genera demanda incremental, que la compañía la convierte en software defendible y que puede monetizarlo con una economía compatible con retornos de venture capital. La conclusión empírica queda condicionada a G01--G11.
+
+
+\clearpage
+\begin{thebibliography}{99}\small
+\bibitem{bcb_spb} Banco Central do Brasil. \textit{Brazilian Payment System: Introduction}. Historia de la automatización y reforma de 2002. \url{https://www.bcb.gov.br/pom/spb/ing/introduction.asp?frame=1}.
+\bibitem{real} Banco Central do Brasil. \textit{Plano Real}. \url{https://www.bcb.gov.br/controleinflacao/planoreal}.
+\bibitem{lei} Brasil. Lei n.º 12.865, de 9 de outubro de 2013. \url{https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12865.htm}.
+\bibitem{fintech} Banco Central do Brasil. \textit{Fintech ecosystem}. Marco regulatorio y antecedentes de SCD/SEP. \url{https://www.bcb.gov.br/en/financialstability/fintechs_en}.
+\bibitem{nu} Nu. \textit{Conoce quiénes son los inversionistas de Nu}. Cronología corporativa de rondas. \url{https://blog.nu.com.co/inversionistas-de-nu/}.
+\bibitem{pix} Banco Central do Brasil. \textit{Pix}. \url{https://www.bcb.gov.br/en/financialstability/pix_en}.
+\bibitem{bis} Bank for International Settlements (2022). \textit{Central banks, the monetary system and public payment infrastructures: lessons from Brazil's Pix}. BIS Bulletin 52. \url{https://www.bis.org/publications/bulletin-52-central-banks-monetary-system-and-public-payment-infrastructures-lessons-brazils-pix}.
+\bibitem{openfinance} Banco Central do Brasil. \textit{Open Finance}. \url{https://www.bcb.gov.br/en/financialstability/open_banking}.
+\bibitem{bid} BID y Finnovista (2024). Cuarto informe fintech de América Latina y el Caribe; comunicado del BID con resultados de 2023. \url{https://www.iadb.org/es/noticias/estudio-ecosistema-fintech-en-america-latina-y-el-caribe-supera-las-3000-startups}.
+\bibitem{imf} Fondo Monetario Internacional (2025). \textit{Brazil: 2025 Article IV Consultation}, Country Report 25/194, Box 6. \url{https://www.elibrary.imf.org/view/journals/002/2025/194/article-A001-en.xml}.
+\bibitem{nib} Ministério do Desenvolvimento, Indústria, Comércio e Serviços. \textit{Inovação e Transformação Digital}; metas de la misión 4 de Nova Indústria Brasil. \url{https://www.gov.br/mdic/pt-br/assuntos/sdic/inovacao}.
+\bibitem{pbia} MCTI / CGEE. \textit{Plano Brasileiro de Inteligência Artificial (2024--2028)}, portal oficial. \url{https://pbia.cgee.org.br/}.
+\bibitem{ustr25} USTR (15 de julio de 2025). \textit{USTR Announces Initiation of Section 301 Investigation of Brazil's Unfair Trading Practices}. \url{https://ustr.gov/about/policy-offices/press-office/press-releases/2025/july/ustr-announces-initiation-section-301-investigation-brazils-unfair-trading-practices}.
+\bibitem{ustr26} USTR (julio de 2026). \textit{USTR Section 301 Action on Brazil's Unreasonable Acts, Policies, and Practices}. \url{https://www.ustr.gov/about/policy-offices/press-office/press-releases/2026/july/ustr-section-301-action-brazils-unreasonable-acts-policies-and-practices}.
+\bibitem{ustrnov} USTR (noviembre de 2026). \textit{USTR Invites Public Comment on Proposed Modifications of the Section 301 Action Regarding Brazil's Unreasonable Acts, Policies, and Practices}. \url{https://www.ustr.gov/about/policy-offices/press-office/press-releases/2026/november/ustr-invites-public-comment-proposed-modifications-section-301-action-regarding-brazils-unreasonable}.
+\end{thebibliography}
+{\small\textit{Consulta de fuentes públicas: 16 de diciembre de 2026. Referencias internas: Master Plan, Company Report, Market Report, Technical Report, Business Model, Legal Report y Executive Summary, versiones disponibles en el proyecto. Informe académico-profesional; no constituye recomendación de inversión ni oferta de valores.}}
+\end{document}
